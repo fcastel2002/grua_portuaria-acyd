@@ -1,0 +1,33 @@
+Equipo Docente de Cátedra 
+
+Profesor Titular:  Ing. Gabriel L. Julián  (gabriel.julian@ingenieria.uncuyo.edu.ar)
+
+
+Fundamentación
+
+Autómatas y Control Discreto es una asignatura multidisciplinaria que tiene por objeto el estudio de la teoría y práctica de los Autómatas Programables de Control (sistemas electrónicos digitales secuenciales comúnmente conocidos como “Controladores Programables”, “PLCs”, “PACs”), con aplicación específica a Sistemas de Automatización y Control Digital complejos (jerárquicos y/o distribuidos) con estados continuos y estados discretos activados por eventos; incluyendo modelado, análisis, diseño, implementación y validación.
+
+
+Expectativas de logro
+
+Al acreditar el espacio curricular, los estudiantes serán capaces de:
+
+Reconocer el comportamiento lógico secuencial (evolución discreta) de subsistemas de estados discretos activados por eventos, en interacción con la evolución temporal continua de subsistemas de estados continuos, conformando sistemas dinámicos híbridos.
+Aplicar este enfoque integrado al control y protección de sistemas mecatrónicos.
+Analizar y definir la arquitectura y el comportamiento integrado de sistemas de automatización y control complejos (jerárquicos y/o distribuidos), utilizando herramientas de modelado y especificación formal de autómatas, junto con técnicas de control digital regulatorio y simulación dinámica híbrida.
+Incorporar conceptos y prácticas de seguridad funcional.
+Implementar y validar estos sistemas de automatización y control en controladores digitales programables, aplicando metodologías de diseño basado en modelos, lenguajes modernos y funciones de seguridad bajo estándares internacionales.
+
+
+Inscripción y participación en este Espacio Curricular
+
+Para inscribirse en este Espacio Curricular en Aula Abierta y cursar la Asignatura es necesario haber realizado la Inscripción formal en SIU-Guaraní en condición de Alumno Regular, teniendo cumplido el régimen de correlatividades anteriores estipulado para esta Asignatura según Resol. CD N° 005/23:
+Correlativas Previas:  Automática y Máquinas Eléctricas (Fuerte).  Automatismos Industriales - Control y Sistemas (Débiles).
+
+
+Programa, Planificación y horarios
+
+Clases (Teoría y Práctica): días Martes, 15:00 – 19:00 h (4 h/semana), Segundo Semestre (Agosto a Diciembre).
+Consultas: días Martes, 19:00 – 20:00 h (1 h/semana), Ambos Semestres.
+
+Ver Calendario Académico 2026:  https://ingenieria.uncuyo.edu.ar/calendario-academico-20261789 

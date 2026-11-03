@@ -1,0 +1,1469 @@
+FUENTE: 00_Punto_de_partida/AyCD_00a_R. Isermann_MECHATRONIC SYSTEMS - Innovative Products with Embedded Control_IFAC 2005.pdf
+
+=== pág 1 ===
+                                   MECHATRONIC SYSTEMS
+                        – INNOVATIVE PRODUCTS WITH EMBEDDED CONTROL –
+
+                                                 Rolf Isermann
+
+
+                                        Institute of Automatic Control
+                                 Darmstadt University of Technology, Germany
+                                        risermann@iat.tu-darmstadt
+
+
+
+            Abstract: Many technical processes and products in the area of mechanical and electrical
+            engineering are showing an increasing integration of mechanics with digital electronics
+            and information processing. This integration is between the components (hardware)
+            and the information-driven functions (software), resulting in integrated systems called
+            mechatronic systems. Their development involves finding an optimal balance between
+            the basic mechanical structure, sensor and actuator implementation, automatic informa-
+            tion processing and overall control. Of major importance are the simultaneous design
+            of mechanics and electronics, hardware and software and embedded control functions
+            resulting in an integrated component or system. This technical progress has a very large
+            influence on a multitude of products in the area of mechanical, electrical and electronic
+            engineering and changes the design, for example, of conventional electromechanical
+            components, machines, vehicles and precision mechanical devices with increasing in-
+            tensity. This contribution summarizes ongoing developments for mechatronic systems,
+            shows design approaches and examples of mechatronic products and considers various
+            embedded control functions and system´s integrity. One field of ongoing developments,
+            automotive mechatronics, is described in more detail by discussing mechatronic sus-
+            pensions, mechatronic brakes, active steering and roll stabilization systems. Copyright
+             c IFAC 2005
+
+            Keywords: mechatronics, component integration, embedded control, actuators,
+            machines, automobiles, diagnosis, fault-tolerance, hardware-in-the-loop simulation,
+            mechatronic suspensions, mechatronic brakes, active steering, roll-stabilization.
+
+
+
+
+                1. INTRODUCTION                            1.1 From mechanical to mechatronic systems
+
+
+Integrated mechanical electronic systems emerge from       Mechanical systems generate certain motions or trans-
+a suitable combination of mechanics, electronics and       fer forces or torques. For an oriented command of,
+control/information processing. Thereby, these fields      e.g., displacements, velocities or forces, feedforward
+influence each other mutually. First, a shift of func-     and feedback control systems have been applied for
+tions from mechanics to electronics is observed, fol-      many decades. The control systems operate either
+lowed by the addition of extended and new functions.       without auxiliary energy (e.g., fly ball governor), or
+Finally, systems are being developed with certain in-      with electrical, hydraulic or pneumatic auxiliary en-
+telligent or autonomous functions. For these integrated    ergy, to manipulate the commanded variables directly
+mechanical electronic systems, the term “mechatron-        or with a power amplifier. Figure 1 summarizes this
+ics” has been used for several years.                      development, beginning with the purely mechanical
+
+
+=== pág 2 ===
+                                                 steam engine 1860
+ Pure mechanical systems               <1900circulardynamos 1870       increasing                                man/machine
+                                                      pumps 1880
+                     DC motor 1870       combustion engine1880         electrical                                  interface
+                     AC motor 1889                                     drives
+                                              mech. typewriter
+ Mechanical systems with
+                                       1920       tool machines                                                          reference
+ electrical drives                                       pumps                                 monitored                 variables
+                     Relays, solenoids
+                     hydraulic, pneumatic,
+                                                                                               variables
+                     electric amplifiers
+                                                      el. typewriter                                             information
+                     PI-controllers 1930                               increasing                                processing
+ Mechanical systems with                            steam turbines     automatic                                                              measured
+ automatic control                     1935                aircraft                        manipulated
+                     transistor 1948                                   control             variables          information flow                variables
+                     thyristor 1955
+ Mechanical systems with                                 electronic                                              energy flow
+ l electronic (analog) control         1955              controlled
+ l sequential control                                          lifts
+                                                                                                               mechanics and
+                     digital computer 1955                             increasing              actua-                                          sensors
+                     process computer 1959                             automation               tors          energy converter
+                     real-time software 1966
+                     micro computer 1971                               with process
+                                                                                                                    primary           consumer
+                     digital decentralized automation 1975             computers                                    energy            energy
+ Mechanical systems with                             machine tools     and miniaturi-
+ l digital continuous control          1975        industrial robots                                                flow              flow
+                                                   industrial plants   sation                 auxiliary                        energy
+ l digital sequential control                           disk drives                                           energy
+                     micro controller 1978                                                     energy         supply            con-
+                     personal computers 1980                                                   supply                          sumer
+                     process/field bus systems
+                     new actuators, sensors                            increasing                                   mechanical
+                     integration of components
+                                                                       integration                                  hydraulic
+ Mechatronic systems                                                   of processes
+ l integration: mechanics and             mobile robots                                                               thermal
+                                 1985                                  and micro-
+   electronics hardware                            CIM                                                               electrical
+ l software determines functions       magnetic bearings               computers
+ l new design tools for               automotive control
+                                            (ABS, ESP)
+   simultaneous engineering                                                             Fig. 2. Mechanical process and information process-
+ l synergetic effects
+                                                                                             ing develop towards a mechatronic system
+Fig. 1. Historical development of mechanical, elec-                                     microelectronics                                          system theory
+     tronic and mechatronic systems                                                     power electronics
+                                                                                        sensors
+                                                                                                                                                  modeling
+                                                                                                                                      information automation-technology
+                                                                                        actuators           electronics
+                                                                                                                                       technology software
+                                                                                                                                                  artificial intelligence
+                                                                                                                       MECHATRONICS
+
+
+systems of the nineteenth century to mechatronic sys-                                                                     mechanics
+                                                                                                                             and
+tems in the 1980s.                                                                                                         electro-
+                                                                                                                          mechanics
+Figure 2 shows the forward oriented energy flow of a                                                                mechanical elements
+                                                                                                                    machines
+mechanical energy converting systems (e.g., a motor)                                                                precision mechanics
+                                                                                                                    electrical elements
+and the backward oriented information flow, which is
+typical for many mechatronic systems. Herewith, the                                     Fig. 3. Mechatronics: synergetic integration of differ-
+digital electronic system acts on the process based on                                       ent disciplines
+measurements or external command variables.
+                                                                                         (1) mechanical systems (mechanical elements, ma-
+If the electronic and the mechanical systems are
+                                                                                             chines, precision mechanics);
+merged to an autonomous overall system, an inte-
+                                                                                         (2) electronic systems (microelectronics, power elec-
+grated mechanical-electronic system results, called
+                                                                                             tronics, sensor and actuator technology);
+mechatronic system from conjoining MECHAnics and
+                                                                                         (3) information technology (systems theory, control
+ElecTRONICS. The word “mechatronics” was prob-
+                                                                                             and automation, software engineering, artificial
+ably first created by a Japanese engineer in 1969,
+                                                                                             intelligence).
+(Kyura and Oho, 1996). Several definitions can be
+found in the literature, e.g., Mechatronics (1991),                                     The solution of tasks for designing mechatronic sys-
+IEEE/ASME Transactions on Mechatronics (1996).                                          tems is performed as well on the mechanical as on the
+The IFAC Technical Committee on Mechatronic Sys-                                        digital-electronic side. Herewith, interrelations during
+tems, founded in 2000, (IFAC-T.C 4.2., 2000), uses                                      the design play an important role; because the me-
+the following description: “Many technical processes                                    chanical system influences the electronic system and
+and products in the area of mechanical and electrical                                   vice versa, the electronic system has influence on the
+engineering show an increasing integration of me-                                       design of the mechanical system. This means that
+chanics with electronics and information processing.                                    simultaneous engineering has to take place, with the
+This integration is between the components (hard-                                       goal of designing an overall integrated system (“or-
+ware) and the information-driven function (software),                                   ganic system”) and also creating synergetic effects.
+resulting in integrated systems called mechatronic
+                                                                                        A further feature of mechatronic systems is the inte-
+systems. Their development involves finding an opti-
+                                                                                        grated digital information processing. Except for ba-
+mal balance between the basic mechanical structure,
+                                                                                        sic control functions, more sophisticated control func-
+sensor and actuator implementation, automatic digital
+                                                                                        tions may be realized, e.g., the calculation of non-
+information processing and overall control, and this
+                                                                                        measurable variables, the adaptation of controller pa-
+synergy results in innovative solutions.”
+                                                                                        rameters, the detection and diagnosis of faults and,
+Hence, mechatronics is an interdisciplinary field, in                                   in the case of failures, a reconfiguration to redundant
+which the following disciplines act together, Figure 3:                                 components. Hence, mechatronic systems are evolv-
+
+
+=== pág 3 ===
+                                                    Mechatronic
+                                                     systems
+
+
+    Mechatronic        Mechatronic        Mechatronic        Mechatronic
+                                             power              power         Mechatronic         Mechatronic
+      machine            motion            producing          consuming       automobiles           trains
+    components          generators          machines           machines
+  - semi-active      - integrated      - brushless DC     - integrated      - anti-lock braking - tilting trains
+    hydraulic          electrical        motor              multi-axis        system (ABS)      - active boogie
+    dampers            servo drives    - integrated AC      machine tools   - electro-          - magnetic
+  - automatic        - integrated        drives           - integrated        hydraulic           levitated
+    gears              hydraulic       - mechatronic        hydraulic         brake (EHB)         trains
+  - magnetic           servo drives      combustion         pumps           - active              (MAGLEV)
+    bearings         - integrated        engines                              suspension
+                       pneumatic                                            - active front
+                       servo drives                                           steering
+                     - robots
+                       (multi-axis,
+                       mobile)
+
+
+Fig. 4. Examples for mechatronic systems (macro-mechatronics)
+
+ing with adaptive or even learning behavior which can       the mechanical and electronic part is crucial. Some
+also be called intelligent mechatronic systems.             examples are:
+The developments up until now can be followed                 • decentralized electrical drives with microcomputer-
+in (Schweitzer, 1992), (Gausemeier et al., 1995),               control (multi-axis systems, automatic gears);
+(Harashima and Tomizuka, 1996), (Isermann, 1996),             • lightweight constructions: damping by electronic
+(Tomizuka, 2000), (VDI 2206, 2004). An insight into             feedback (drive-trains of vehicles, elastic robots,
+general aspects are given editorially in the journals           space constructions);
+(Mechatronics, 1991), (IEEE/ASME, 1996), the con-             • linear overall behavior of nonlinear mechanics
+ference proceedings of, e.g., (UK Mechatronics Fo-              by proper feedback (hydraulic and pneumatic
+rum, 1990, 1992, 1994, 1996, 1998, 2000, 2002),                 actuators, valves);
+(IMES, 1993), (DUIS, 1993), (ICRAM, 1995), (AIM,              • operator adaptation through programmable char-
+1999, 2001, 2003), (IFAC, 2000, 2002, 2004), the                acteristics (accelerator pedal, manipulators).
+journal articles by (Hiller, 1995), (Lückel, 1995), and
+the books of (Kitaura, 1986), (Bradley et al., 1991),
+(McConaill et al., 1991), (Heimann et al., 2001),           1.2.2. Operating properties. Process behavior adapted
+(Isermann, 2003), (Bishop, 2002).                           feedback control enables for example:
+
+Mechanical systems can be dedicated to a large area           • increase of mechanical precision by feedback;
+of mechanical engineering. According to their con-            • adaptive friction compensation;
+struction, they can be subdivided into mechanical             • model-based and adaptive control to allow wide-
+components, machines, vehicles, precision mechani-              range operation (flow-, force-, speed-control, en-
+cal devices and micromechanical components. Fig-                gines, vehicles, aircraft);
+ure 4 shows some examples of mechatronic compo-               • high control performance due to closer set-
+nents, machinery and vehicles. Examples for preci-              points to constraints (engines, turbines, paper
+sion mechatronic devices are gyros, laser and ink jet           machines).
+printers, hard disk drives. Mechatronic products in the
+field of microelectromechanical systems (MEMS) are
+                                                            1.2.3. New functions. Mechatronic systems make
+piezoelectric acceleration sensors, micro actuators and
+                                                            functions possible that could not be performed without
+micropumps.
+                                                            (embedded) digital computers, like:
+                                                              • control of nonmeasurable variables (tire slip,
+                                                                internal tensions or temperatures, slip angle and
+1.2 Functions of mechatronic systems                            ground speed of vehicles, damping parameters);
+                                                              • advanced supervision and fault diagnosis;
+1.2.1. Distribution of mechanical and electronic func-        • fault-tolerant systems with hardware and analyt-
+tions. Mechatronic systems permit many improved                 ical redundancy;
+and new functions. In the design of mechatronic sys-          • teleservice functions for monitoring, mainte-
+tems, the interplay for the realization of functions in         nance, repair;
+
+
+=== pág 4 ===
+                                                               Integration by information processing (software inte-
+         Integration by information processing
+                                                               gration) is mostly based on advanced control func-
+                         knowledge base                        tions. Besides a basic feedforward and feedback con-
+           information                     performance         trol, an additional influence may take place through
+           gaining:
+           -identification
+                                              criteria         the process knowledge and corresponding on-line in-
+           -state observer                                     formation processing in higher levels, see Figure 5.
+                                       design methods:         This includes the solution of tasks like supervision
+            mathematical               -control
+           process models
+                                       -supervision            with fault diagnosis, optimization and general process
+                                       -optimization
+                                                               management. The respective problem solutions re-
+                                                               sult in an on-line information processing, especially
+              on-line information processing                   by real-time algorithms, which must be adapted to
+                                                               the mechanical process properties, e.g., expressed by
+          feedforward,       supervision        adaptation
+            feedback
+                              diagnosis        optimization
+                                                               mathematical models. Therefore, a knowledge base is
+             control
+                                                               required, comprising methods for design and informa-
+                                                               tion gain, process models and performance criteria. In
+                                                               this way, the mechanical parts are governed in vari-
+                Integration of components
+                                                               ous ways through higher level information processing
+         micro-
+                                                               with intelligent properties, possibly including learn-
+        computer      actuator       process         sensors   ing, thus forming an integration by process adapted
+                                                               software.
+Fig. 5. Integration of mechatronic systems: integration
+     of components (hardware integration); integra-
+                                                                            2. DESIGN PROCEDURE
+     tion by information processing (software integra-
+     tion)
+                                                               The design of mechatronic systems requires a sys-
+  • flexible adaptation to changing boundary condi-            tematic development and use of modern software de-
+    tions;                                                     sign tools. As with any design, mechatronic design is
+  • programmable functions allow changes during                also an iterative procedure. However, it is much more
+    design, commissioning and after-sales, and shorter         involved than for pure mechanical or electrical sys-
+    time-to-market.                                            tems. In addition to the traditional domain specific en-
+                                                               gineering (mechanical, electrical/electronic, automa-
+                                                               tion, user interface) an integrated, simultaneous (con-
+                                                               current) engineering is required. It is the integration
+1.3 Integration forms                                          of engineering across traditional boundaries that is
+                                                               typical for the development of mechatronic systems.
+With increasing improvements of the miniaturization,           A representation of important design steps, which dis-
+robustness and computing power of microelectronic              tinguishes especially between the mechatronic system
+components, one can try to put more weight on the              design and system integration is depicted in Figure
+electronic side and to design the mechanical part from         6. This scheme is represented in form of a “V”-
+the beginning with a view to a mechatronic overall             model, which originates probably from software de-
+system. Then, more autonomous systems can be envis-            velopment, (STARTS GUIDE, 1989), (Bröhl, 1995),
+aged, e.g., in the form of capsular units with wireless        see also (VDI 2206, 2004).
+signal transfer or bus connections and robust micro-
+                                                               Within this V-model-development scheme only some
+electronics. The integration within a mechatronic sys-
+                                                               examples for specific mechatronic issues are consid-
+tem can be performed mainly in two ways, through the
+                                                               ered here. The system design includes the task dis-
+integration of components and through integration by
+                                                               tribution between mechanical, hydraulic, pneumatic,
+information processing.
+                                                               electrical and electronic components, the used aux-
+The integration of components (hardware integration)           iliary power, the type and placement of sensors and
+results from designing the mechatronic system as an            actuators, the electronic architecture, the software ar-
+overall system and embedding the sensors, actuators            chitecture, the control engineering design and the cre-
+and microcomputers into the mechanical process, see            ation of synergies. Because of the many varieties of
+Figure 5. This spatial integration may be limited to the       designs the advance modelling and simulation plays
+process and sensor or the process and actuator. The            an important role, also to save the number of realized
+microcomputers can be integrated with the actuator,            prototypes. Therefore, theoretical/physical modelling
+the process or sensor, or be arranged at several places.       of the heterogeneous components is required, using
+Integrated sensors and microcomputers lead to smart            general modelling principles. For this purpose object-
+sensors and integrated actuators and microcomputers            oriented software tools like DYMOLA, MODELICA,
+develop into smart actuators. For larger systems, bus          MOBILE, VHDL-AMS, 20 SIM are especially suit-
+connections will replace the many cables.                      able, see (Otter and Cellier, 1996), (Elmqvist, 1993),
+
+
+=== pág 5 ===
+                                                                     degree of maturity
+            Requirements                                                                                                      Production
+                                                                                                                              - simultaneous planning
+            - overall functions                                                                                               - technologies
+            - rated values                               validation                                                           - assembling
+            - costs & milestones                                                                                              - quality control
+
+                  Specifications                                                                                        Field testing
+                  - fulfillment of requirements                                                                         - final product
+                  - sources, limitations                                                                                - normal use
+                  - reliability, safety                          verification                                           - statistics
+                                                                                                                        - certification
+
+                        System design                                                                             System testing
+                        - partitioning                                                                            - test rigs
+                        - modules                                                                                 - stress testing, EMC
+
+
+
+
+                                                                                                                                                               n
+                        - mechanics vs. electronics                                                               - behavior testing
+
+
+
+
+                                                                                                                                                           tio
+   sy
+
+
+
+
+                        - synergies                                                                               - reliability, safety
+    ste
+
+
+
+
+                                                                                                                                                        gra
+        m
+
+
+
+
+                               Modeling & Simulation
+
+
+
+
+                                                                                                                                                      e
+                                                                                                   System integration (software)
+
+
+
+
+                                                                                                                                                   int
+        de
+
+
+
+
+                               - models of components
+                               - behavior analysis                                                 - signal analysis
+            sig
+
+
+
+
+                                                                                                                                                  tem
+                               - requirements for components                                       - filtering
+              n
+
+
+
+
+                                 design                                                            - tuning of algorithms
+
+
+
+
+                                                                                                                                              sys
+                                                                                             System integration (hardware)
+                                Component design (domain specific)                           - assembling
+                           mechanics electronics automatic human-machine                     - mutual adaptation
+                                                 control   interface                         - optimization
+                                                                                             - synergies
+
+                                            Prototypes                              Component testing / tuning
+                                            - laboratory solutions                  - hardware-in-the-loop simulation
+                                            - modifications of former products      - stress analysis                                       Engine
+                                            - prototype computers/algorithms                                                              Simulation
+              ECU
+                                                               Mechatronic components
+                                                               - mechanics - control-software
+           Bypass                                              - electronics - human-machine interface
+          Computer
+
+
+Fig. 6. “V” development scheme for mechatronic systems
+
+(Hiller, 1995), (van Amerongen, 2004), together with                                task, because the real-time process simulation must be
+simulation tools like MATLAB/SIMULINK.                                              rather precise and the sensor outputs signals have to
+                                                                                    be realized with special interface circuits. Advantages
+In this stage of development, use is made of software-
+                                                                                    of HiL are, e.g., testing in laboratory environment,
+in-the-loop simulation (SiL), i.e., components and
+                                                                                    testing under extreme operating conditions and with
+control algorithms are simulated on an arbitrary com-
+                                                                                    faults, reproductive experiments, design of human-
+puter without real-time requirements to obtain, e.g.,
+                                                                                    machine interface. The system integration comprises
+design specifications, dynamic requirements and per-
+                                                                                    the spatial integration of the hardware components by
+formance measures. The component design is domain
+                                                                                    embedding the sensors, actuators, cables and buses
+specific and uses general CASE-tools, like CAD/CAE
+                                                                                    on or into the mechanics and creation of synergetic
+for mechanics, CFD-tools for fluidics, circuit board
+                                                                                    effects and the functional integration by the software
+layout-tools (PADS), microelectronic design tools
+                                                                                    with all algorithms from control through adaptation
+(VHDL) and CADCS-tools for automatic control de-
+                                                                                    to supervision, fault diagnosis, fault tolerance and hu-
+sign. Also the reliability and safety is considered, see
+                                                                                    man/machine operation.
+Section 4. Then prototypes are build as laboratory so-
+lutions. The system integration begins with first steps
+to combine the different components. Because of the
+different development status of the components during                                3. AUTOMATIC CONTROL OF MECHATRONIC
+the simultaneous design, minimization of iterative de-                                             SYSTEMS
+velopment cycles and meeting of short time-to-market
+schedules, frequently use is made of different kind of                              3.1 Control design
+real-time simulations, Figure 7 and (VDI 2206, 2004).
+                                                                                    The applied feedforward and feedback control al-
+A first case is the rapid control prototyping (RCP)
+                                                                                    gorithms depend on the individual properties of the
+where the real process is operated together with
+                                                                                    electrical, mechanical, hydraulic, pneumatic and also
+the simulated control by a high-speed hardware and
+                                                                                    thermal processes. They can be brought into a gen-
+software other than the final electronic control unit
+                                                                                    eral knowledge-based multi-level control structure as
+(ECU) (either full-passing or partially by-passing the
+                                                                                    shown in Figure 8. The knowledge base consists of
+ECU with special software functions on the RCP-
+                                                                                    mathematical process models, identification and para-
+computer). A second case is the hardware-in-the-
+                                                                                    meter estimation algorithms, controller design meth-
+loop simulation (HiL), where the real-time simulated
+                                                                                    ods and control performance criteria. The feedback
+process runs with the real ECU hardware and also
+                                                                                    control can be organized into lower level and higher
+actuator hardware. This is an especially demanding
+                                                                                    level controllers, a reference value generation module
+
+
+=== pág 6 ===
+                                                process model                                                                              ECU model
+
+                                      qFW                  p2,stat         p2                                   SiL             p2
+
+                                                                                                                                qFW                     control u pwm
+                                                                                                                                                       algorithm
+                                                                                                                                n eng
+                                    n eng                  T2,stat         T2
+                                                                                                                                                p2, Setpoint
+
+
+                                                simulation tool                                                                          high performance
+
+
+
+
+                                                                                     H
+                                                                                                                                        real-time computer
+
+
+
+
+                                                                                                                      P
+                                                                                         iL
+
+                                                                                                                 RC
+                                                                                                                                         (full pass, bypass)
+
+
+
+
+                                                                                       integrated
+                                                                                     mechatronic
+                                                                                         system
+                                                                                    (final product)                             real ECU + real actuator
+                                            real process (engine)
+                                                                                                                                    (injection pump)
+
+Fig. 7. Various kinds of combining real and simulated parts for development: SiL: Software-in-the-loop; RCP:
+     rapid control prototyping; HiL: Hardware-in-the-loop
+
+                                                                                                                      ing), to compensate nonlinearities like friction, to re-
+                  perfor-                   controller
+                  mance                                                                                               duce parameter sensitivity and to stabilize. Some typ-
+knowledge base
+
+
+
+
+                  criteria                  adaptation
+                                                                                                                      ical examples are:
+                 controller                  reference
+                                                                                                                      Damping of high-frequency oscillations: weakly damped
+                                                                                      feedback control levels
+
+
+
+
+                  design                    generation
+                                                                      y2                                              oscillations appear, e.g., in multi-mass drivetrains or
+                 parameter     w2           higher level
+                 estimation                  controller                                                               pneumatic and hydraulic actuators. The damping can
+                                                                      y1
+                                                                                                                      generally be improved by high-pass filtering the out-
+                 mathem.       w1           lower level
+                 models                      controller
+                                                                                                                      puts and using a state variable or PD (proportional-
+                                                                                                                      derivative) feedback.
+                         u,y
+                                                                                y
+                                                                                                                      Compensation of nonlinear static characteristics: non-
+                  manual       u
+                  control
+                                    actuators       process          sensors                                          linear static characteristics are present in many sub-
+                                                                                                                      systems of mechanical processes. Figure 9 shows a
+                                                                                                                      typical example, the often required position control
+Fig. 8. Knowledge-based multi-level feedback control                                                                  for a nonlinear actuator. Frequently, a first nonlinearity
+     for mechatronic systems                                                                                          appears in the force- or torque-generating part like an
+and controller parameter adaptation. Because of the                                                                   electromagnet or a pneumatic or hydraulic actuator
+large variety of possibilities, only some control princi-                                                             where, e.g., the force FD = f (U) follows a nonlin-
+ples will be considered briefly. More methods are, for                                                                ear static characteristic. This nonlinearity can now be
+example, presented in (Spong and Vidyasagar, 1989),                                                                   compensated by an inverse characteristic U = f −1 (U ′ )
+(Morari and Zafirov, 1989), (Åström and Wittenmark,                                                                   such that the I/O behavior FD = f (U ′ ) becomes ap-
+1997), (Isidori, 1999), (Dorf and Bishop, 2001) and                                                                   proximately linear and a linear (PID-type) controller
+(Goodwin et al., 2001).                                                                                               Gc1 can be applied.
+
+Some basic design requirements are limited compu-                                                                     Friction compensation: for many mechanical systems,
+tations because of real-time constraints, nonlinearity                                                                the overall friction can be described approximately by
+of the processes, limited actuator speed and range,
+robustness, transparency of solutions, maintainability,                                                                   FF± (t) = fFC± sign Ẏ(t) + fFv± Ẏ(t) |Ẏ(t)| > 0 (1)
+etc. Of major importance is the simultaneous design of
+the mechatronic process and the control. This means
+                                                                                                                      where fFC is the Coulomb friction and fFν the linear
+that the static and dynamic behavior of the process, the
+                                                                                                                      viscous friction coefficient which may be dependent
+type and placement of the actuators, the type and posi-
+                                                                                                                      on the motion direction, indicated by + or −. The
+tion of the sensors are designed appropriately, result-
+                                                                                                                      Coulomb friction has a strong negative effect on the
+ing in an “control dynamic friendly” overall behavior.
+                                                                                                                      control performance. Different methods such as com-
+(A very important item for any control design.)
+                                                                                                                      pensating the relay function, see Figure 9, dithering,
+The goal of the lower level feedback is to provide a                                                                  feedforward compensation and adaptive friction com-
+certain dynamic behavior (e.g., enforcement of damp-                                                                  pensation are alternatives, see, e.g., (Isermann and
+
+
+=== pág 7 ===
+                        parameter estimation & controller design & supervision
+                                                                                                .
+                          Q2                   Q1    U                                         Y         Y
+
+
+                                                     U                       FL
+              r                            U                            FD                     .
+                                                                                              Y           Y
+                                                                                         m          m
+                         Gc2         Gc1                                          1
+                                                                                  m
+                                   UFC                                       FF
+
+                                                                             Fc
+                                                                                                    cM
+
+                  position        force controller       force generation         mechanical motion
+                  controller      with non-linear
+                  with            force compen-
+                  friction        sation
+                  compensation
+                             casade control                           non-linear actuator
+
+Fig. 9. Adaptive position control of a nonlinear electromechanical, hydraulic or pneumatic actuator (example)
+
+Raab, 1993), (Tomizuka, 1995) and (Canudas de Wit                model controller or a state controller with or without
+et al., 1995).                                                   state observer.
+An alternative for position control of nonlinear actua-          Parameter scheduling: parameter (or gain) scheduling
+tors is the use of a sliding mode controller. It consists        based on the measurement of, e.g., load-dependent
+of a nominal part for feedback linearization and an ad-          variables is an effective method to deal with known
+ditional feedback to compensate for model uncertain-             varying process behavior.
+ties, (Utkin, 1977), (Slotine and Weiping, 1991). The
+                                                                 Parameter-adaptive control systems: parameter-adaptive
+resulting chattering by the included switching function
+                                                                 control systems are characterized by using identifi-
+hereby generates a dither signal. A comparison with a
+                                                                 cation methods for parametric process models. This
+fixed PID-controller with friction compensation shows
+                                                                 is indicated in the adaptation level of Figures 8 and
+(Pfeufer et al., 1995).
+                                                                 9. Parameter estimation has proven to be an appro-
+Stabilization: unstable mechatronic systems like mag-            priate basis for the adaptive control of mechanical
+netic bearings, magnetic levitated trains or skidding            processes, including the adaptation to nonlinear char-
+automobiles have to be stabilized in the lower control           acteristics, Coulomb friction, and the unknown para-
+level by appropriate feedback laws. The stabilization            meters like masses, stiffness, damping, see (Isermann
+feedback usually includes derivative terms and in the            and Raab, 1993), (Isermann et al., 1992), (Åström and
+case of magnetic actuators compensating terms for the            Wittenmark, 1997).
+nonlinearities.
+                                                                 If no appropriate sensors to measure the controlled
+Switching actuator control: low-cost actuators in the            variable are available feedforward control has to be
+form of solenoids or pneumatic membrane-types are                used. Feedforward controls may be realized as simple
+usually manipulated by pulse-width-modulated input               proportional or proportional-derivative algorithms, as
+signals of higher frequency allowing approximately               static nonlinear characteristics u = f (y) or as nonlinear
+linear behavior for control of their position or fluid           look-up tables/maps u = f(y). The last case holds,
+pressure in the lower frequency band.                            e.g., for the control of internal combustion engines
+                                                                 where low-cost sensors for torque and emissions are
+The control scheme of the lower level control may
+                                                                 not available and stability problems have to be avoided
+be expanded by additional feedback controllers from
+                                                                 under all circumstances.
+a load or working process that is coupled with the
+mechanical process, resulting in a multiple-cascaded             A considerable part of the automation of mechatronic
+control system. A prerequisite for the application of            systems is performed by sequential control, e.g., for
+advanced control algorithms is the use of well-adapted           processes with repetitive operation (machine-tools,
+process models. This may lead to self-tuning or adap-            printing machines), start-up and shut-down (engines)
+tive control systems.                                            or automatic gears. Hence, mechatronic systems make
+                                                                 use of a large variety of different control methods,
+The task of the higher level controller is to generate a
+                                                                 ranging from simple proportional or on-off controllers
+good overall dynamic behavior with regard to changes
+                                                                 to internal model and adaptive nonlinear controllers.
+of the position reference r(t) and to compensate for
+                                                                 Because the process model structure is mostly known,
+external disturbances stemming, e.g., from load varia-
+                                                                 structure optimized controllers can be realized. The
+tions. This high-level controller may be realized as a
+                                                                 process model order is usually not large, but nonlin-
+parameter optimized controller of PID-type or internal
+
+
+=== pág 8 ===
+                            faults                                                          analytical symptoms are obtained. Then, a fault di-
+                                                          N
+U                                                             Y                             agnosis is performed via methods of classification or
+        actuators           process          sensors
+                                                                                            reasoning.
+
+                            process
+                                                                                            A considerable advantage is that the same process
+                            model                                                           model can be used for both the (adaptive) controller
+                                                                          signal-based      design and the fault detection. In general, continuous
+      process                                 limit-          vibration   fault detection
+      model-based            feature
+                           generation      plausibility        signal                       time models are preferred if fault detection is based
+      fault detection                         check            models
+                                                                                            on parameter estimation or parity equations. However,
+       r ,Q , x features
+                                                                                            discrete time models can also be used. Advanced su-
+           normal                       change detection
+           behavior                                                                         pervision and fault diagnosis is a basis for improv-
+                                                  s analytical symptoms                     ing reliability and safety, state-dependent maintenance
+                                         fault diagnosis                                    and triggering of redundancies and reconfiguration for
+                                                  f diagnosed faults
+                                                                                            fault-tolerant systems, (Isermann, 2005).
+
+
+Fig. 10. Scheme for model-based fault detection                                             4. RELIABILITY, SAFETY, FAULT TOLERANCE
+earities and especially the actuator behavior has to
+be taken into the design. A big advantage is that the                                       Compared to pure mechanic, hydraulic or pneumatic
+process and its control is delivered from one manu-                                         systems, mechatronic systems replace very reliable
+facturer, such that optimal controllers can be imple-                                       mechanical parts by less reliable electrical, and elec-
+mented and maintained, however, subject to consider-                                        tronic components and software. Therefore, the de-
+able real-time constraints. A detailed description can                                      sign must be paralleled by reliability analysis pro-
+be given only for concrete processes, actuation princi-                                     cedures like event tree analysis (ETA), fault-tree
+ples and measurement configurations.                                                        analysis (FTA) and failure mode and effect analy-
+                                                                                            sis (FMEA), (IEC 60812, 1985), (IEC 61508, 1997),
+                                                                                            (Storey, 1996), (Onodera, 1997). By using probability
+3.2 Supervision and fault diagnosis                                                         measures like failure rates or MTTF (mean-time-to-
+                                                                                            failure) it is tried to find weak spots of the design in
+As the right functioning of mechatronic systems de-                                         early and later stages of development.
+pends not only on the process itself, but also on
+                                                                                            For safety-related systems a hazard-analysis with risk
+the electronic and electrical sensors, actuators, cables,
+                                                                                            classification has to be performed, e.g., by stating
+plugs and electronic control units, an automatic su-
+                                                                                            quantitative risk measures based on the probability
+pervision (health monitoring) and if possible, fault
+                                                                                            and consequences of dangers and accidents. Safety
+detection and diagnosis plays an increasingly impor-
+                                                                                            integrity levels (SiL) are introduced for different kinds
+tant role, especially with regard to high reliability and
+                                                                                            of processes, like stationary machinery, automobiles,
+safety requirements.
+                                                                                            aircraft etc. After applying reliability and safety analy-
+Figure 10 shows a process influenced by faults. These                                       sis methods during design and testing and quality
+faults indicate unpermitted deviations from normal                                          control during manufacturing the development of cer-
+states and are generated either externally or inter-                                        tain faults and failures still cannot be avoided totally.
+nally. External faults are, e.g., caused by the power                                       Therefore, especially high-integrity systems require
+supply, contamination or collision, internal faults by                                      fault-tolerance. This means that faults are compen-
+wear, missing lubrication, actuator or sensor faults.                                       sated such that they do not lead to system failures.
+The classical methods for fault detection are the limit
+                                                                                            Fault-tolerance methods generally use redundancy.
+value checking or plausibility checks of a few mea-
+                                                                                            This means that in addition to the considered mod-
+surable variables. However, incipient and intermittent
+                                                                                            ule, one or more modules are connected, usually in
+faults usually cannot be detected and an in-depth fault
+                                                                                            parallel. These redundant modules are either identical
+diagnosis is not possible with this simple approach.
+                                                                                            or diverse. Such redundant schemes can be designed
+Therefore, signal- and process-model-based fault de-
+                                                                                            for hardware, software, information processing, and
+tection and diagnosis methods have been developed
+                                                                                            mechanical and electrical components like sensors,
+in recent years, allowing early detection of small
+                                                                                            actuators, microcomputers, buses, power supplies, etc.
+faults with normally measured signals, also in closed
+                                                                                            There exist mainly two basic approaches for fault-
+loops, (Isermann, 1997), (Gertler, 1998), (Chen and
+                                                                                            tolerance, static redundancy and dynamic redundancy,
+Patton, 1999). Based on measured input signals U(t),
+                                                                                            see Figure 11. Fault tolerance with dynamic redun-
+output signals Y(t) and process models, features are
+                                                                                            dancy and cold standby is especially attractive for
+generated by, e.g., vibration analysis, parameter esti-
+                                                                                            mechatronic systems where more measured signals
+mation, state and output observers and parity equa-
+                                                                                            and embedded computers are already available and
+tions, Figure 10.
+                                                                                            therefore fault detection can be improved considerably
+These features are then compared with the features for                                      by applying process model-based approaches. Follow-
+normal behavior, and with change detection methods,                                         ing steps of degradation are distinguished:
+
+
+=== pág 9 ===
+                 modules                                                                 5. AUTOMOTIVE MECHATRONICS
+                    1
+      xi                                            xo                            Mechatronic products are especially advanced in the
+                    2                     voter
+                                                                                  field of automobiles. Figure 12 gives a survey of
+                                                                                  presently realized mechatronic components and sys-
+                    3                                                             tems. The first mechatronic products for vehicles have
+                                                                                  been antilock-braking (ABS, 1979) and automatic
+                    n                                                             traction control (ATC, ASR, 1986) and the last ones
+      (a)
+                                                                                  active body control (ABC, 1999), active front steering
+                                fault               recon-
+       modules
+                              detection           figuration                      (AFS, 2003) and active anti roll bars (DDC, 2003).
+                                                                                  Mechatronic components for engines and transmis-
+                   1                                                              sions began about the same time by electronic fuel in-
+      xi                                                       xo
+                                                                                  jection (analog: 1967, digital: 1979), electrical throttle
+                   2                                                              (1979) and automatic electronically controlled hydro-
+      (b)
+                                               fault              recon-
+                                                                                  dynamic transmissions (about 1983). Recent mecha-
+                    modules
+                                             detection          figuration        tronic components are common rail injection for
+                                                                                  Diesel engines (1997), direct injection for gasoline
+                              1                                                   engines (2000), variable lift valve trains (VVT, 2001).
+      xi                                                                     xo
+                                                                                  The value of electronics, electrics and mechatronics
+                              2                                                   of today´s cars is about 20-25% of the total price, with
+      (c)
+                                                                                  a tendency towards 30-35% in 2010. A higher class
+Fig. 11. Fault-tolerant schemes for electronic hard-                              passenger car contains about 2.5 km of cables, 40 sen-
+     ware: (a) static redundancy: multiple-redundant                              sors, 100-150 electromotors, 4 bus systems with 2500
+     modules with majority voting and fault mask-                                 signals and 45-75 microelectronic control units. Ac-
+     ing, m out of n systems (all modules are ac-                                 cording to manufacturers statements about 90% of all
+     tive); (b) dynamic redundancy: standby module                                innovations for automobiles are due to electronics and
+     that is continuously active, “hot standby”; (c) dy-                          mechatronics. Recent surveys on automotive mecha-
+     namic redundancy: standby module that is inac-                               tronics are (Schöner, 2004) and (Dieterle, 2004). Vari-
+     tive, “cold standby”                                                         ous control functions for automobiles are described in
+                                                                                  (Kiencke and Nielsen, 2000), (Johansson and Rantzer,
+                                                                                  2003) and for engines in (Guzella and Onder, 2004).
+                                                                                  For a survey on mechatronic developments for trains
+                                                                                  see (Goodall, 1995).
+
+  • fail-operational (FO): one failure is tolerated,                              In the following some examples of mechatronic devel-
+    i.e., the component stays operational after one                               opments for vehicles are shown with an emphasis on
+    failure. This is required if no safe state exists                             automatic control functions.
+    immediately after the component fails;
+  • fail-safe (FS): after one (or several) failure(s),
+    the component directly possesses a safe state                                 5.1 Mechatronic suspensions
+    (passive fail-safe, without external power) or is
+    brought to a safe state by a special action (active                           The vehicle suspension system is responsible for
+    fail-safe, with external power);                                              driving comfort and safety as the suspension carries
+  • fail-silent (FSIL): after one (or several) fail-                              the vehicle-body and transmits all forces between
+    ure(s), the component is quiet externally, i.e.,                              body and road. In order to positively influence these
+    stays passive by switching off and therefore does                             properties, semi-active or/and active components are
+    not influence other components in a wrong way.                                introduced, which enable the suspension system to
+                                                                                  adapt to various driving conditions.
+Generally, a graceful degradation is envisaged, where
+less critical functions are dropped to maintain the                               The acceleration of the body z̈B is a quantity for
+more critical functions available, using priorities, (IEC                         the comfort of the passengers and the dynamic tire
+61508, 1997).                                                                     load variation Fzdyn is a measure for safety, as it
+                                                                                  indicates the applicable forces between the tire and
+For mechatronic systems fault-tolerant sensors, mi-
+                                                                                  the road. With fixed parameter suspensions usually a
+crocomputers and actuators are of interest. Especially
+                                                                                  compromise is made within the z̈B Fzdyn ) relation.
+attractive are sensors with model-based analytical re-
+dundancy and fault-tolerant actuators, where only the                             Semi-active suspensions allow to adapt the damping
+parts with lower reliability are redundant, like in hy-                           characteristic of a shock absorber to varying load and
+draulic aircraft spool-valves or the potentiometer of                             suspension deflection by, e.g., an active throttle-valve,
+electrical throttles for SI engines, see, e.g., (Isermann,                        Figure 13a, (Bußhardt and Isermann, 1993). New pos-
+2000).                                                                            sibilities emerge with electro-rheological fluids.
+
+
+=== pág 10 ===
+                                                                                      Mechatronic
+                                                                                      automobiles
+
+
+               Mechatronic                   Mechatronic                              Mechatronic                        Mechatronic                        Mechatronic
+               combustion                      drive                                  suspensions                          brakes                            steering
+                 engines                       trains
+            - electrical                 - automatic                              - semi-active                    - hydraulic anti-                     - parameter-
+              throttle                     hydrodynamic                             shock-                           lock braking                          izable power-
+            - mechatronic                  transmission                             absorbers                        (ABS)                                 assisted
+              fuel injection             - automatic                              - active hydr.                   - electronic                            steering
+            - mechatronic                  mechanic                                 suspension                       stability                           - electro-
+              valve trains                 shift transm.                            (ABC)                            program (ESP)                         mechanical
+            - variable geo-              - continuously                           - active                         - electro-                              power-
+              metry turbo-                 variable trans-                          pneumatic                        hydraulic                             assisted
+              charger (VGT)                mission (CVT)                            suspension                       brake (EHB)                           steering (EPS)
+            - emission                   - automatic                              - active anti-                   - electro-                            - active front
+              control                      traction control                         roll bars                        mechanical                            steering (AFS)
+            - evaporative                  (ATC)                                    (dynamic drive                   brake (EMB)
+              emission                   - automatic                                control (DDC)                  - electrical
+              control                      speed and                                or roll-control)                 parking brake
+            - electrical                   distance control
+              pumps & fans                 (ACC)
+
+
+
+
+Fig. 12. Survey of mechatronic components and systems for automobiles and engines
+
+                                                                                                                                                   uM, iM , ωM
+                                                                                                                               motor
+                                                                                                      hydraulic
+                                c^B , c^W , d^B , m
+                                                  ^ , F^                                                                                       M
+                                                                                                                                                                                 body
+
+
+
+                                                                                        }
+                                                   B C     computation                               acculumator                                                                             zB
+                                                                of
+           ring                                            coefficients                     adap-
+                                                                                            tation                                                                     zP
+           channel                                                  a^ i , b^i              level       hydraulic                                                                       dB
+                                                               parameter                    "slow"        line
+                                                               estimation                                                               pump        linear                                             zWB
+                       performance                                                          feed-
+                                                                                                                                                   bearing                  cB                    zR
+
+
+                I
+                       index l
+
+
+                       system
+                                   controller
+
+                                                u
+                                                           x
+                                                                      process
+                                                                      signals
+
+                                                                             vertical
+                                                                                        }   back
+                                                                                            level
+                                                                                            "fast"
+                                                                                                           ]   z WB, ref ()t
+                                                                                                                     0
+                                                                                                                               ]   ω ref (t)                         plunger
+                                                                                                                                                   i (t), u M(t), ωM (t)
+                       excitation                                            movement                         body-                      electro- M
+               valve                           suspension                                                                                                                                              zS
+                                                                                                          - controller                  hyd. susp.
+
+(a)
+                       r, FB
+
+                       (b)
+                                                                                 zB , zB , zW , zW
+                                                                                                                                                         ] ]
+                                                                                                                                                        z WB ()t
+                                                                                                                                                           z B ()t
+
+
+
+Fig. 13. Semi-active shock absorber (a) and its control                                              Fig. 14. Active hydraulic suspension system (ABC,
+     (b)                                                                                                  Mercedes CL and S-class), measured signals
+                                                                                                     fault detection of an active suspension by (Fischer et
+Active suspensions provide an extra force input in ad-                                               al., 2004).
+dition to existing passive springs. They may be real-
+ized as hydraulic, hydro pneumatic or pneumatic sys-
+tems. The required energy is for passenger cars and an
+operating range between 0 to 5 Hz about 1-2 kW and                                                   5.2 Mechatronic brake systems
+between 0-12 Hz about 2-7 kW. Figure 14 shows as
+one example a hydraulic active suspension with a hy-                                                 The conventional hydraulic brake systems with two
+draulic piston in series with the steel spring, (Merker                                              independent, redundant hydraulic circuits are the stan-
+et al., 2001). This concept is designed to reduce low                                                dard solution for passenger cars. However, due to
+frequent body motions (f < 2 Hz), due to rolling and                                                 driver assisting functions like ABS and ESP they be-
+pitching and to reduce higher frequent road excita-                                                  come more complex. In order to increase the function-
+tions (f < 6 Hz). It is controlled by a state-feedback                                               ality further, to safe space and assembling costs and to
+controller with measurement of deflection zBW be-                                                    increase the passive safety, two types of mechatronic
+tween body and wheel and body acceleration z̈B . A                                                   brake-by-wire systems were developed, the electrohy-
+recent survey on mechatronic suspensions is given                                                    draulic brake (EHB), since 2001 in series production
+by (Fischer and Isermann, 2004) and a model-based                                                    (Mercedes SL and E-class), and the electromechanical
+
+
+=== pág 11 ===
+               hydro-module                  ECU
+      piston pump
+      & motor
+
+
+
+
+      high
+      pressure
+      storage
+      (a)
+
+
+
+                                                             Fig. 18. Braking with model-based ABS- (anti-lock-
+                                                                  braking system) functions, measured on dry as-
+                                                                  phalt. Continuous nonlinear, adaptive slip con-
+                                                                  trol with EHB (electrohydraulic brake) generates
+                                                                  maximal brake froces (FL, RL: front, rear left)
+                                                             is released. Hence, a hydraulic back-up serves to fail
+      (b)                                                    safe as for conventional hydraulic brakes.
+Fig. 15. Illustration of brake-by-wire-systems: (a)          The electromechanical brake (EMB) according to Fig-
+     Electrohydraulic brake control (EHB), Bosch;            ures 16b) and 15b) does not contain hydraulics any-
+     (b) Electromechanical brake (EMB), Continental          more. The pedal possesses sensors and its signals are
+     Teves                                                   sent to a central brake control computer and wheel
+                                                             brake controllers which both act through power elec-
+                                                             tronics to the electromotors of, e.g., disc brakes. Be-
+brake (EMB), for which prototypes exist, see Figure          cause no mechanical or hydraulic connection does ex-
+15.                                                          ist a mechanical or hydraulic fail-safe is not possible.
+Figure 16 shows the different stages for brake systems       Hence, the complete electrical path must be build with
+of passenger cars or light weight trucks. In the case of     fault tolerance, see the architecture in Figure 17. Both,
+the conventional hydraulic brake, the mechanical link-       the EHB and EMB, have many advantages with regard
+age between the pedal and the hydraulic main cylin-          to control functions. One important property is the
+der is paralleled by the power supporting pneumatic          ability to continuously manipulate the brake torque
+actuator (booster). If the pneumatic actuator fails, the     during ABS actions. Figure 18 shows an example for
+mechanical linkage transfers the (larger) pedal force        full braking with ABS functions based on continu-
+from the driver. The hydraulic cylinder acts on two          ous, proportional acting slip controlled EHB-brakes,
+independent hydraulic circuits in parallel. That means       (Semmler et al., 2002). The applied controller is a
+the brake system is fault-tolerant with regard to a          feedback linearized nonlinear controller which opti-
+failure of one of the two hydraulic circuits. Failures       mizes the slip to result in maximal braking forces. Ex-
+in the electronics of brake control systems as ABS           cept EHB, the further introduction of brake-by-wire,
+bring the hydraulic actuators (e.g., magnetic valves)        like EMB, is not decided yet.
+into a fail-safe status such that the hydraulic brake gets   However, presently the introduction of complete brake-
+the pressure from the hydraulic main cylinder directly.      by-wire and steer-by-wire systems is undecided, be-
+The ABS functions are realized by switching valves,          cause many functions can also be realized with
+which have three positions for lowering, holding or          electromechanical and electrohydraulic systems, too
+increasing the fluid pressure and thus allow only a          high costs and missing 42 V-electrical system.
+discrete actuation of the brake torque, with strong
+oscillations.
+A first step towards brake-by-wire is the electrohy-         5.3 Mechatronic steering systems
+draulic brake (EHB), Figures 16a) and 15a), where
+the mechanical pedal has sensors for position and hy-        Hydraulic assisted power steering goes back until
+draulic pressure, (Jonner et al., 1996), (Stoll, 2001).      around 1945. This classical steering was continuously
+Their signals are transferred to separated hydraulic         improved, especially in adapting the required force
+pressure loops with proportional magnetic valves, ma-        or torque support to the speed. Later developments
+nipulating hydraulic liquid flows from a 160 bar stor-       realized this reducing support with increasing speed
+age/pump system to the wheel brakes. If the electron-        by electronically controlled electromagnetic by-pass
+ics fail the separation of the pedal to the wheel brakes     valves, also called “parameterizable steering”. Figure
+
+
+=== pág 12 ===
+                                                               brake
+                                                              control
+                                                             (ABS,...)
+                                                                  U I
+                                                                                 pp
+                                                              electro-           .                      hydraulic
+                                                             hydraul.            Vp                      pump/
+                                                             actuator                                   accumul.
+
+                  TD     mech./           F                                p                    p                         T                        F
+                                           .       hydraulic                                      .      hydraulic
+         driver   wD    electron.          z                                                    V                         w        wheel            w     vehicle
+                                                    cylind.         .                                      brake
+                          pedal                                   V
+        (a)                                                                    cut valves
+                                                                                                electrical supporting
+                                                                                                energy
+                            pedal          z, j                 bus                                       central                   wheel
+                            electr.                                                                        brake                    brake
+                                                                                                          control                  control
+
+                  TD                                                                                                     U                          T               F
+                             mech.                                                                        power                    electr.
+         driver   wD                                                                                     electron.       I         mech.                   wheel    w        vehicle
+                             pedal                                                                                                                  w
+                                                                                                          amplif.                  brake
+        (b)                                                                                                   electrical
+                                                                                                              energy (42 V)
+
+
+Fig. 16. Signal flow diagram for different mechatronic brake systems of passenger cars: (a) Electrohydraulic brake
+     (EHB) with hydraulic brake; (b) Electromechanical brake (EMB) without mechanical backup
+
+
+                                                                                             vehicle electric system
+
+       brake pedal module
+        (fail-operational)          sensor
+                                                                connect.
+
+
+
+
+                                  element 1                                                           battery 1
+        pedal sensors and           sensor           ASIC
+           electronics:           element 2        (duplex 1)
+           duo-duplex                               duplex
+                                                                               bus 1
+                                      switch 1                                                                              central controller
+                                                    box 1
+                                                                                                                           module (fail-silent)
+                                                                                                                            central controler
+                                                                                                                                (duplex)
+                                    sensor
+                                                                connect.
+
+
+
+
+                                  element 3                                                           battery 2
+                                    sensor           ASIC                                                                  connect.     connect.
+                                  element 4        (duplex 2)
+                                                    duplex                     bus 2
+                                      switch 2
+                                                    box 2                                                                       vehicle bus
+                                                                                       connect.                    connect.                         connect.            connect.
+                                                                                       wheel brake                 wheel brake                      wheel brake         wheel brake
+                                                                                       controller 3                controller 4                     controller 1        controller 2
+                                                                                        (duplex)                    (duplex)                         (duplex)            (duplex)
+
+                                      EMB bus                                            wheel                       wheel                            wheel               wheel
+                                      Direct Signals                                     brake                       brake                            brake               brake
+                                                                                       actuator 3                  actuator 4                       actuator 1          actuator 2
+                                      EMB Electric
+                                      Power Supply                                    wheel brake                 wheel brake                      wheel brake      wheel brake
+                                                                                       module 3                    module 4                         module 1         module 2
+                                                                                       (fail-safe)                 (fail-safe)                      (fail-safe)      (fail-safe)
+
+
+Fig. 17. Fault-tolerant electromechanical brake (EMB) system architecture (prototype)
+
+
+    Hydraulic                           Electrical                               Electrical Power                                     Active                               Steer-by-
+  Power Steering                      Power Steering                             Assisted Steering                                Front Steering                             Wire
+     (HPS)                               (EPS)                                     (HPS+EPS)                                          (AFS)                                 (SbW)
+
+
+
+
+         (a)                                      (b)                                         (c)                                            (d)                                (e)
+
+Fig. 19. Mechatronic steering systems: (a) conventional hydraulic power steering (HPS) (since about 1945); (b)
+     electrical power steering (EPS) for smaller cars (1996); (c) electrical power assisted steering (HPS+EPS) for
+     larger cars; (d) active front steering (AFS): Additional wheel angles generated by a planetary gear and a DC
+     motor (2003); (e) steer-by-wire (SbW). (Not introduced by now.)
+
+
+=== pág 13 ===
+                                                                   manage-                                               brake/steer
+                                     mechan./electronic                                                                    control
+                                                                     ment
+                                          pedal                    supervis.     micro-                                    system
+                                                                                computer
+
+                   haptic                     haptic                brake/
+                                                                     steer                                     sensors
+                  actuator.                 feedback
+                                                                    control
+
+               TD                                                                                         TA           TW
+                   mechan.                   pedal/        bus-    actuator       power U       electr.         brake/
+      driver    wD pedal/     sensors         wheel                              electron- I   actuator   wA     steer wW     vehicle
+                                                          system    control
+                    wheel                  electronics                              ics                        mechan.
+
+
+                    electr.
+                   power 1    low energy level
+
+                    electr.
+                   power 2    high energy level
+
+
+
+Fig. 20. Signal flow diagram of drive-by-wire systems
+
+19 shows some mechatronic steering systems. Since
+about 1996 electrically assisted power steering (EPS)
+is on the market for smaller cars, (Connor, 1996).
+For larger cars the hydraulic power steering (HPS) is
+paralleled by electrical power steering (EPS), allow-
+ing electrical inputs for, e.g., automatic parking. A
+recent development is the active front steering (AFS)
+introduced in 2003, where additional steering angles
+are generated with a DC motor acting on a planetary
+gear, (Konik et al., 2000). By this construction the
+mechanical linkage to the wheels is maintained and                  Fig. 21. Active front steering, generating additional
+electrical inputs can be superimposed. This enables to                   steering angles through a planetary gear and
+increase the steering gain with lower speed, a higher                    brushless DC motor (BMW).
+dynamic steering and allows yaw changes and, e.g.,                  reference model. This reference model is identical
+sidewind compensation.                                              with the expected steering behavior for normal driving
+Figure 20, shows a general signal flow diagram of                   situations with velocity-dependent behavior and in-
+a drive-by-wire system. The driver‘s operating unit                 cludes the dynamics of lateral tire forces, (Schorn et
+(steering wheel, braking pedal) has a mechanical input              al., 2005). The steering controller is a PID-controller
+(e.g., torque or force) and an electrical output (e.g.              with velocity-dependent parameters designed with lo-
+bus protocol). It contains sensors and switches for                 cal linear one-track models. Figure 23 shows the simu-
+position and/or force, microelectronics and either a                lated resulting steering behavior for a vehicle entering
+passive (spring-damper) or active (el. actuator) feed-              a curve with 144 km/h using a verified comprehensive
+back to give the driver a haptic information ("pedal-               two-track model including lateral and vertical dynam-
+feeling") on the action. A bus connects to the brakes               ics. The one-track model yields in the case of station-
+or steer control system with actuator control, brake                ary cornering for the required steering angle δ related
+or steer function control, supervision and different                to the Ackermann steering angle δ0 = il l/ρ
+kinds of management (e.g. fault tolerance with recon-
+                                                                                   δ        1          SG 2
+figuration), (Stölzl, 2000), (Stölzl et al., 1998) and                                = 1 + 2 v2 = 1 +    v                             (2)
+                                                                                   δ0      vch          l
+(Isermann et al., 2002). Important are redundant elec-
+trical power supplies (12 V and 42 V), like two batter-
+ies and a generator.                                                with
+                                                                                         l
+                                                                                SG =        (under) steer gradient                      (3)
+                                                                                       v2ch
+5.4 Active front steering control with active anti-roll
+bar stiffness variation (an example)                                              cαF cαR l2
+                                                                      v2ch =                       characteristic velocity (4)
+                                                                               m(cαR lR − cαF lF )
+An active front steering according to Figure 19d)
+is considered which generates steering angles δc (t)                (cα wheel cornering stiffness, lF,R distance between
+through a planetary gear and a DC motor in addition                 CG and axle, F front, R rear, l = lF + lR ).
+to the driver´s steering angle δ(t), Figure 21, see e.g.,
+                                                                    Thus, (SG > 0), (SG = 0), (SG < 0) indicates under-
+(Ackermann et al., 1995). The task of the steering
+                                                                    steering, neutral steering and oversteering.
+feedback controller shown in Figure 22 is to manip-
+ulate the steering angle sum δw (t) such that the yaw               After entering the curve at t = 0 s, the vehicle starts
+rate behavior ψ̇(δ) for the driver is close to a one-track          to oversteer at t = 2 s because the velocity is by far
+
+
+=== pág 14 ===
+                       100
+                                                                            with AFS and                                             90
+                                                                            active anti-roll
+
+
+
+
+                                                                                                                    y-position [m]
+                                                                                                                                        with AFS and                 with active
+                        80                                                  bars
+                                                                                                                                     85 active anti-               steering (AFS)
+                                                                           without control                                              roll bars
+      y-position [m]
+
+                        60                                                                                                           80
+                                              vehicle starts
+                        40                    to oversteer                                                                           75
+
+                                                                                        with active                                  70
+                        20                                                                                                                                            without control
+                                                                                      steering (AFS)
+                                                                                                                                     65
+                                                                                                                                      130        140         150          160           170
+                         0                                                                                                                              x-position [m]
+                             0                  50                                100                   150
+          a)                                       x-position [m]                                                   c)
+                                                                                                        stability factor
+                                                                                             (understeer gradient over wheelbase)
+                                                                                 0.01
+                                                                                                                    unstable
+                                                               SG/l [1/(m/s)2]
+
+
+
+
+                                                                                     0
+                                                                                                     oversteering
+                                                                                 -0.01
+
+                                                                                 -0.02
+                                                                                         0        2           4                       6      8         10
+                                                                      b)                                          time [s]
+
+Fig. 23. Simulations of position and orientation of a vehicle for cornering and braking in a curve with 144 km/h
+     entrance velocity: a) without control, with active front steering (AFS), with AFS and active anti-roll bars; b)
+     inverse quadratic characteristic velocity (steer gradient), c) zoom of a)
+
+                                 Active Front Steering                                                               By properly changing λ, the steering behavior can be
+                                                    .
+                             δ         Reference
+                                                   ψref      e                                  δc                   influenced, making the vehicle more agile and better
+   Driver                                                                         Controller
+                                         model             -
+                                                                                                       δw
+                                                                                                                     to handle in critical situations, (Konik et al., 2000) and
+                                                           .
+                                                           ψ                                                         (Öttgen and Bertram, 2002).
+                                                            v..
+                                                            x..                    Vehicle                           The anti-roll bar stiffness distribution parameter λ
+                                                            y
+                                                                                                                     is now manipulated by a driving-situation dependent
+                                        Driving                                    Fuzzy         λ
+                                                                                                                     fuzzy-controller such that a desired steering behav-
+                                       situation     vch                          controller                         ior with given SG results. The vehicle then stays on
+                                 Active Anti-roll bars                                                               the curve, Figure 23. In addition, the handling by
+                                                                                                                     the driver in this critical situation is improved, be-
+Fig. 22. Scheme for reference model-based active                                                                     cause of smaller steering angles and smaller yaw rates,
+     front steering control and active anti-roll bars                                                                (Schmitt et al., 2005).
+too high. At t = 3 s the driver brakes with full brake
+pressure pB = 100 bar. (The brake system possesses an
+ABS system). At t = 5 s the vehicle becomes unstable                                                                                               6. CONCLUSIONS
+and later leaves the road. With active front steering,
+however, the vehicle is stabilized and follows the                                                                   The development of mechatronic systems influences
+curve, but with too large radius.                                                                                    the design, functions and manufacturing of many
+                                                                                                                     products in the areas of machines, vehicles and preci-
+An additional active control input can now be obtained                                                               sion mechanics. It is characterized by the integration
+by active anti-roll bars, Figure 24, which are primarily                                                             of components (hardware) and through information
+introduced for roll stabilization. (The selection of the                                                             processing (software). This integration of engineer-
+stiffness cstiff of passive roll bars at the front and rear                                                          ing across traditional boundaries requires a system-
+axle allows to influence the selfsteering behavior). By                                                              atic development procedure which includes modelling
+introducing, e.g., hydraulic anti-roll bars as shown in                                                              and different kinds of simulations like software-in-the-
+Figure 25, additional distortion torques can be gener-                                                               loop and hardware-in-the-loop, prototyping comput-
+ated thus changing the stiffness distribution parameter                                                              ers for control design and different kinds of testing af-
+λ                                                                                                                    ter system integration. Of special importance is the im-
+                         cstiff ,r                                                                                   plemented (embedded) control with all kind of linear
+           λ=                           λ ∈ [0, 1]      (5)
+                  cstiff ,f + cstiff ,r                                                                              and nonlinear control algorithms, ranging from gain-
+                                                                                                                     scheduled PID-, through internal model and state con-
+(λ = 1 means that the whole anti-roll bar torque ap-                                                                 trollers to nonlinear feedforward control with look-up
+plies at the front axle, resulting in strong understeer).                                                            tables. Mechatronic systems offer the possibility to
+
+
+=== pág 15 ===
+                        active anti-                                           REFERENCES
+                         roll bar
+                                                            Ackermann, J., J. Guldner, W. Sienel, R. Steinhauser
+                                                                 and V.I. Utkin (1995). Linear and nonlinear con-
+                                             F stab,r            troller design for robust automatic steering. IEEE
+                        Mstab                                    Control System Technology 3, 132–140.
+                                                            AIM (1999, 2001, 2003). IEEE/ASME Conference
+  a)              F stab,r                                       on Advanced Intelligent Mechatronics. Atlanta
+                                                                 (1999), Como (2001), Kobe (2003).
+                                                            Åström, K.H. and B. Wittenmark (1997). Computer-
+                                                                 controlled Systems. Theory and Design. Prentice
+                      λ=1                                        Hall. Upper Saddle River.
+                                                            Bishop, C.M. (2002). The mechatronics handbook.
+   cstiff,r (λ)                 v           cstiff,f ( λ)        CRC Press. Boca Raton.
+                                                            Bradley, D.A., D. Dawson, D. Burd and A.J. Loader
+                       λ=0                                       (1991). Mechatronics-electronics in products and
+                                                                 processes. Chapman and Hall. London.
+                                                            Bröhl, A. P., Ed.) (1995). Das V-Modell - Der Stan-
+        Rear
+                                                                 dard für Softwareentwicklung, 2nd edn.. Olden-
+                                    Front
+  b)                                                             bourg. München.
+                                                            Bußhardt, J. and R. Isermann (1993). Parameter adap-
+Fig. 24. Active anti-roll bars: a) schematic diagram;            tive semi-active shock absorbers. In: ECC Eu-
+     b) distribution parameter λ of the anti-roll bar            ropean Control Conference. Vol. 4. Groningen,
+     stiffness                                                   Netherlands. pp. 2254–2259.
+                                                            Canudas de Wit, C., H. Olsson, K.J Åström and P. Lin-
+                                                                 schinsky (1995). A new model for control of sys-
+                                                                 tems with friction. IEEE Trans. on Automatic
+                                                                 Control 40, 419–425.
+                                                            Chen, J. and R.J. Patton (1999). Robust model-based
+                                                                 fault diagnosis for dynamic systems. Kluwer.
+                                                                 Boston.
+                                                            Connor, B. (1996). Elektrische Lenkhilfen für Pkw
+                                                                 als Alternative zu hydraulischen und elektrischen
+                                                                 Systemen. Automobiltechnische Zeitschrift 98(7-
+                                                                 8), 406–410.
+                                                            Dieterle, W. (2004). Mechatronic systems: industrial
+                                                                 applications and modern design methodology. In:
+                                                                 3rd IFAC Symposium on Mechatronic Systems.
+                                                                 Sydney, Australia.
+Fig. 25. Active anti-roll bar system for roll stabiliza-    Dorf, R.C. and R.H. Bishop (2001). Modern control
+     tion and steering support (BMW)                             systems, 9th ed.. Prentice Hall. Englewood Cliffs.
+                                                            DUIS (1993). Mechatronics and Robotics. M. Hiller,
+                                                                 B. Fink (eds). 2nd Conference, Duisburg/Moers,
+                                                                 Sept 27-29.
+include complex control algorithms, condition moni-         Elmqvist, H. (1993). Object-oriented modeling and
+toring and fault-diagnosis methods and require fault-            automatic formula manipulation in Dymola.
+tolerant components for safety-related processes.                Scandin. Simul. Society SIMS. Kongsberg.
+The contribution gives an overview of the structure         Fischer, D. and R. Isermann (2004). Mechatronic
+and design of mechatronic systems and considers var-             semi-active and active vehicle suspensions. Con-
+ious embedded control functions and fault tolerance.             trol Engineering Practice 12, 1353–1367.
+As example for innovations the economically impor-          Fischer, D., H.-P. Schöner and R. Isermann (2004).
+tant area of automotive mechatronics is highlighted.             Model-based fault detection for an active ve-
+Mechatronic suspensions, brake systems and steering              hicle suspension. In: FISITA World Automotive
+systems change the design of automobiles fundamen-               Congress. Barcelona, Spain.
+tally, improving functionality, safety, economy and         Gausemeier, J., D. Brexel, T. Frank and A. Humpert
+comfort. Similar developments can be observed for                (1995). Integrated product development. In: 3rd
+combustion engines, trains, aircraft, machine tools,             Conference on Mechatronics and Robotics. Teub-
+and automation components, etc. Thus, mechatronic                ner, Stuttgart. Paderborn, Germany.
+development is an emerging area for innovative engi-        Gertler, J. (1998). Fault detection and diagnosis in
+neering.                                                         engineering systems. Marcel Dekker. New York.
+
+
+=== pág 16 ===
+Goodall, R. (1995). Mechatronics in motion - some         Isermann, R., R. Schwarz and S. Stölzl (2002). Fault-
+     railway applications. In: 3rd IFAC Symposium on           tolerant drive-by-wire systems. IEEE Control
+     Mechatronic Systems. Sydney, Australia.                   Systems Magazine (October), 64–81.
+Goodwin, G.C., S.F. Graebe and M.E. Salgado (2001).       Isidori, A., Ed.) (1999). Nonlinear Control Systems II.
+     Control system design. Prentice Hall. Englewood           Springer. London.
+     Cliffs.                                              Johansson, R. and Rantzer, A., Eds.) (2003). Nonlin-
+Guzella, L. and C.H. Onder (2004). Introduction to             ear and hybrid systems in automotive control.
+     modeling and control of internal combustion en-           Springer. London.
+     gine systems. Springer. Berlin.                      Jonner, W.D., H. Winner, L. Dreilich and E. Schunck
+Harashima, F. and M. Tomizuka (1996). Mechatronics             (1996). Electrohydraulic brake system - the first
+     – “what it is, why and how?”. IEEE/ASME Trans.            approach. In: SAE Technical paper Series. num-
+     on Mechatronics 1, 1–2.                                   ber 960991. Warrendale.
+Heimann, B., W. Gerth and K. Popp (2001). Mecha-          Kiencke, U. and Nielsen, L., Eds.) (2000). Automotive
+     tronik. Fachbuchverlag Leipzig. Leipzig.                  control systems. For engine, driveline and vehi-
+Hiller, M. (1995). Modelling, simulation and control           cle. Springer. Berlin.
+     design for large and heavy manipulators. In: In-     Kitaura, K. (1986). Industrial Mechatronics (in
+     ternational Conference on Recent Advances in              Japanese). New East Business Ltd.
+     Mechatronics. Istanbul, Turkey.                      Konik, D., R. Bartz, F. Bärnthol, H. Brunds and
+ICRAM (1995). Recent Advances in Mechatron-                    M. Wimmer (2000). Dynamic drive - the new ac-
+     ics. Proceedings of International Conference              tive roll stabilization system from bmw group.
+     ICRAM’95, Istanbul, August 14 16.                         In: Proceedings of AVEC 2000, 5th International
+IEC 60812 (1985). Analysis techniques for system               Symposium on Advanced Vehicle Control.
+     reliability procedure for failure mode and effects
+                                                          Kyura, N. and H. Oho (1996). Mechatronics – an
+     analysis (FMEA). International Electrotechnical
+                                                               industrial perspective.. IEEE/ASME Trans. on
+     Commission. Switzerland.
+                                                               Mechatronics 1, 10–15.
+IEC 61508 (1997). Functional safety of elec-
+                                                          Lückel, J., Ed.) (1995). Third Conference on Mecha-
+     trical/electronic/programmable electronic sys-
+                                                               tronics and Robotics. Paderborn, Oct. 4-6. Teub-
+     tems. International Electrotechnical Commission.
+                                                               ner. Stuttgart.
+     Switzerland.
+                                                          McConaill, P.A., Drews, P. and Robrock, K.-H., Eds.)
+IEEE/ASME (1996). Transactions on Mechatronics.
+                                                               (1991). Mechatronics and robotics. ICS Press.
+     Vol. 1.
+                                                               Amsterdam.
+IFAC (2000, 2002, 2004). IFAC-Symposium on
+     Mechatronic Systems: Darmstadt (2000), Berke-        Mechatronics (1991). An International Journal. Aims
+     ley (2002), Sydney (2004). Elsevier. Oxford.              and Scope. Pergamon Press. Oxford.
+IFAC-T.C             4.2.         (2000).         IFAC    Merker, T., J. Wirtz, M. Hiller and M. Jeglitzka (2001).
+     Technical Committee on Mechatronics Systems.              Das SL-Fahrwerk.. ATZ - Automatisierungstech-
+     http://rumi.newcastle.edu.au/reza/TCM/.                   nische Zeitschrift. Special Issue: Der neue Mer-
+IMES (1993). Integrated Mechanical Electronic Sys-             cedes SL pp. 84–91.
+     tems Conference (in German) TU Darmstadt,            Morari, M. and F. Zafirov (1989). Robust process
+     March 2-3. Vol. Fortschr.-Ber. VDI Reihe 12.              control. Prentice Hall. Englewood Cliffs.
+     VDI-Verlag. Düsseldorf.                              Onodera, K. (1997). Effective techniques of fmea at
+Isermann, R. (1996). Modeling and design methodol-             each life-cycle stage. In: 1997 Proceedings: An-
+     ogy of mechatronic systems. IEEE/ASME Trans.              nual Reliability and Maintainability Symposium.
+     on Mechatronics 1, 16–28.                                 IEEE. pp. 50–56.
+Isermann, R. (1997). Supervision, fault-detection and     Otter, M. and C. Cellier (1996). Software for modeling
+     fault-diagnosis methods. an introduction. Control         and simulating control systems. In: The Control
+     Engineering Practice 5(5), 639–652.                       Handbook (W.S. Levine, Ed.). CRC Press. Boca
+Isermann, R. (2000). Mechatronic systems: concepts             Raton.
+     and applications. Trans. of the Institute of Mea-    Öttgen, O. and T. Bertram (2002). Influencing vehi-
+     surement and Control.                                     cle handling through active roll moment distribu-
+Isermann, R. (2003). Mechatronic Systems. (German              tion. In: Proceedings of AVEC 2002. 6th Interna-
+     edition: 1999). Springer. Berlin.                         tional Symposium on Advanced Vehicle Control.
+Isermann, R. (2005). Fault diagnosis and fault toler-          Hiroshima, Japan. pp. 129–134.
+     ance. Springer. Heidelberg, Berlin.                  Pfeufer, T., T. Landsiedel and R. Isermann (1995).
+Isermann, R. and U. Raab (1993). Intelligent actuators         Identification and model-based nonlinear con-
+     - ways to autonomous actuating systems. Auto-             trol of electro-mechanical actuators with friction.
+     matica 29(5), 1315–1331.                                  In: IFAC-Workshop Motion Control. Munic, Ger-
+Isermann, R., K.-H. Lachmann and D. Matko (1992).              many.
+     Adaptive Control Systems. Prentice Hall Interna-     Schmitt, J., R. Isermann, M. Börner and D. Fischer
+     tional UK. London.                                        (2005). Model-based supervision and control of
+
+
+=== pág 17 ===
+     lateral vehicle dynamics. Control Engineering
+     Practice.
+Schöner, H.P. (2004). Automotive mechatronics. Con-
+     trol Engineering Practice 12, 1343–1351.
+Schorn, M., J. Schmitt, U. Stählin and R. Isermann
+     (2005). Model based braking control with sup-
+     port by active steering. In: Proceedings of the
+     16th IFAC World Congress 2005, Prague, Czech
+     Republic.
+Schweitzer, G. (1992). Mechatronics – a concept with
+     examples in active magnetic bearings. Mecha-
+     tronics 2, 65–74.
+Semmler, S., R. Isermann, R. Schwarz and P. Rieth
+     (2002). Wheel slip control for antilock-braking
+     systems using brake-by-wire actuators. Vol. SAE
+     2002-01-0303. Detroit, USA.
+Slotine, J.J.E. and L. Weiping (1991). Applied nonlin-
+     ear control, Chapter 7 in Sliding Control. Pren-
+     tice Hall. Englewood Cliffs.
+Spong, M.W. and M. Vidyasagar (1989). Robust dy-
+     namics and control. J. Wiley. New York.
+STARTS GUIDE (1989). A guide to methods and
+     software tools for the construction of large
+     real-time systems.. National Computing Centre.
+     Manchester.
+Stoll, U. (2001). Sensotronic brake control (SBC). Vol.
+     VDI-Ber. 1646. VDI. Düsseldorf.
+Stölzl, S. (2000). Das elektrohydraulische Bremssys-
+     tem von Contintental Teves. Vol. Fortschr.-Ber.
+     VDI Reihe 12. VDI-Verlag. Düsseldorf.
+Stölzl, S., R. Schwarz, R. Isermann, J Böhm, J. Nell
+     and P. Rieth (1998). Control and supervision of
+     an electromechanical brake system. In: FISITA
+     World Automotive Congress, The Second Century
+     of the Automobile. Paris, France.
+Storey, N. (1996). Safety-critical computer systems.
+     Addison Wesely Longman Ltd.. Essex.
+Tomizuka, M. (1995). Robust digital motion controller
+     for mechanical systems. In: International Confer-
+     ence on Recent Advances in Mechatronics. Istan-
+     bul, Turkey.
+Tomizuka, M. (2000). Mechatronics: from the 20th
+     to the 21th century. In: 1st IFAC Conference on
+     Mechatronic Systems. Elsevier, Oxford. Darm-
+     stadt, Germany.
+UK           Mechatronics         Forum         (1990,
+     1992, 1994, 1996, 1998, 2000, 2002). Confer-
+     ences in Cambridge (1990), Dundee (1992), Bu-
+     dapest (1994), Guimaraes (1996), Skovde (1998),
+     Atlanta (2000), Twente (2002).
+Utkin, V.I. (1977). Variable structure systems with
+     sliding mode: a survey. IEEE Trans. on Auto-
+     matic Control 22, 212–222.
+van Amerongen, J. (2004). Mechatronic education
+     and research – 15 years of experience. In: 3rd
+     IFAC Symposium on Mechatronic Systems. Syn-
+     dey, Australia. pp. 595–607.
+VDI 2206 (2004). Entwicklungsmethodik für mecha-
+     tronische Systeme. Beuth Verlag. Berlin.

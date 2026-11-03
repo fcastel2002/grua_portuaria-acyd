@@ -1,0 +1,207 @@
+<title>Moore y Mealy en bloques</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: una columna de lectura; dos diagramas anchos en contenedores con scroll propio; colores = bloques del diagrama */
+:root{
+  --bg:#EEF1F0; --surface:#FFFFFF; --ink:#1A2126; --muted:#56626A; --line:#C9D1CE;
+  --blue:#1D5AA6; --blue-soft:#DCE8F6;
+  --yellow:#C9A020; --yellow-ink:#5A4300; --yellow-soft:#FBEFC4;
+  --green:#2F7D4F; --green-soft:#E1F0E6;
+  --red:#C23A2E; --red-soft:#F8DEDA;
+  --code-bg:#1E252B; --code-ink:#E4E9EC; --code-dim:#8FA0AB;
+  --fs-display:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
+  --fs-body:"IBM Plex Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --fs-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#14191C; --surface:#1C2327; --ink:#E4E9EC; --muted:#9AA7AF; --line:#34404A;
+  --blue:#86B6F0; --blue-soft:#1B2E45; --yellow:#E0B53A; --yellow-ink:#F2D27A; --yellow-soft:#3A3016;
+  --green:#6CC293; --green-soft:#183326; --red:#F08A7E; --red-soft:#3D1F1C;
+  --code-bg:#0F1417; --code-ink:#E4E9EC; --code-dim:#7D8C96; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#14191C; --surface:#1C2327; --ink:#E4E9EC; --muted:#9AA7AF; --line:#34404A;
+  --blue:#86B6F0; --blue-soft:#1B2E45; --yellow:#E0B53A; --yellow-ink:#F2D27A; --yellow-soft:#3A3016;
+  --green:#6CC293; --green-soft:#183326; --red:#F08A7E; --red-soft:#3D1F1C;
+  --code-bg:#0F1417; --code-ink:#E4E9EC; --code-dim:#7D8C96; color-scheme:dark}
+body{background:var(--bg);color:var(--ink);font-family:var(--fs-body);font-size:16px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding-inline:20px;padding-block:28px 56px}
+.eyebrow{font-family:var(--fs-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+h1{font-family:var(--fs-display);font-weight:700;font-size:clamp(2rem,5vw,2.8rem);line-height:1.05;margin:.3rem 0 .6rem;text-wrap:balance}
+h2{font-family:var(--fs-display);font-weight:600;font-size:1.55rem;line-height:1.15;margin:0 0 .5rem;text-wrap:balance}
+.lead{max-width:65ch;color:var(--muted);margin:0}
+section{margin-top:34px}
+p{max-width:68ch}
+code{font-family:var(--fs-mono);font-size:.9em;background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:0 4px}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:640px;height:auto;color:var(--ink)}
+.cap{font-size:.92rem;color:var(--muted);margin:.5rem 0 0}
+svg text{font-family:var(--fs-body);fill:currentColor}
+svg .m{font-family:var(--fs-mono)}
+svg .dim{fill:var(--muted)}
+.bf{fill:var(--blue-soft);stroke:var(--blue)} .tb{fill:var(--blue)}
+.br{fill:var(--yellow-soft);stroke:var(--yellow)} .ty{fill:var(--yellow-ink)}
+.bg{fill:var(--green-soft);stroke:var(--green)} .tg{fill:var(--green)}
+.tr{fill:var(--red)}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin-top:14px}
+.lg{border-radius:8px;padding:10px 14px;border-left:4px solid;min-width:0}
+.lg b{display:block;font-family:var(--fs-display);font-size:1.15rem;font-weight:600;line-height:1.2;margin-bottom:2px}
+.lg p{margin:0;font-size:.94rem}
+.l-f{background:var(--blue-soft);border-color:var(--blue)} .l-f b{color:var(--blue)}
+.l-r{background:var(--yellow-soft);border-color:var(--yellow)} .l-r b{color:var(--yellow-ink)}
+.l-g{background:var(--green-soft);border-color:var(--green)} .l-g b{color:var(--green)}
+.l-x{background:var(--red-soft);border-color:var(--red)} .l-x b{color:var(--red)}
+.tbl{overflow-x:auto;margin-top:10px}
+table{border-collapse:collapse;width:100%;background:var(--surface);border:1px solid var(--line);border-radius:8px;font-size:.95rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--fs-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
+tr:last-child td{border-bottom:0}
+.chip{display:inline-block;font-family:var(--fs-mono);font-size:.78rem;border-radius:999px;padding:1px 9px;white-space:nowrap}
+.c-f{background:var(--blue-soft);color:var(--blue)} .c-r{background:var(--yellow-soft);color:var(--yellow-ink)} .c-g{background:var(--green-soft);color:var(--green)} .c-x{background:var(--red-soft);color:var(--red)}
+pre{background:var(--code-bg);color:var(--code-ink);font-family:var(--fs-mono);font-size:.86rem;line-height:1.6;padding:14px 16px;border-radius:8px;overflow-x:auto;margin:12px 0 0}
+pre .cf{color:#8CC4FF} pre .cr{color:#F2C230} pre .cg{color:#7FD4A2} pre .cx{color:#F59A8F} pre .cc{color:var(--code-dim)}
+ol.steps{padding-left:1.3rem;max-width:68ch} ol.steps li{margin-block:.35rem}
+.src{font-family:var(--fs-mono);font-size:.78rem;color:var(--muted);margin-top:28px}
+</style>
+
+<div class="wrap">
+  <header>
+    <div class="eyebrow">AyCD · P2 b) · slide U1 p. 54</div>
+    <h1>Moore y Mealy en bloques</h1>
+    <p class="lead">Tres bloques en lazo: una lógica que calcula el próximo estado, un registro que lo guarda y una lógica que calcula las salidas. Mealy es Moore con una flecha más.</p>
+  </header>
+
+  <section aria-labelledby="h-moore">
+    <h2 id="h-moore">Moore: la salida solo mira el estado</h2>
+    <div class="fig">
+      <svg viewBox="0 0 820 300" role="img" aria-label="Moore: entradas u entran a la lógica de próximo estado f; su salida X(n+1) entra al registro reg, que tiene entrada de reloj; la salida del registro X(n) va a la lógica de salidas g, que da las salidas y = g(X), y también vuelve a f como realimentación del estado.">
+        <defs>
+          <marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.8">
+          <line x1="40" y1="145" x2="178" y2="145" marker-end="url(#a1)"/>
+          <line x1="360" y1="145" x2="428" y2="145" marker-end="url(#a1)"/>
+          <line x1="510" y1="145" x2="588" y2="145" marker-end="url(#a1)"/>
+          <line x1="730" y1="145" x2="805" y2="145" marker-end="url(#a1)"/>
+          <path d="M550 145 V262 H140 V178 H178" marker-end="url(#a1)"/>
+          <line x1="470" y1="228" x2="470" y2="190" marker-end="url(#a1)"/>
+        </g>
+        <circle cx="550" cy="145" r="4" fill="currentColor"/>
+        <rect class="bf" x="180" y="90" width="180" height="110" rx="8" stroke-width="2"/>
+        <rect class="br" x="430" y="105" width="80" height="80" rx="6" stroke-width="2"/>
+        <path d="M460 185 L470 172 L480 185" fill="none" style="stroke:var(--yellow-ink)" stroke-width="2"/>
+        <rect class="bg" x="590" y="100" width="140" height="90" rx="8" stroke-width="2"/>
+        <text x="40" y="132" style="font-size:14px">Entradas u</text>
+        <text x="270" y="125" text-anchor="middle" class="tb" style="font-size:15px;font-weight:600">1 · f</text>
+        <text x="270" y="146" text-anchor="middle" style="font-size:13px">lógica de próximo estado</text>
+        <text x="270" y="178" text-anchor="middle" class="m tb" style="font-size:12.5px">X(n+1) = f(X(n), u)</text>
+        <text x="470" y="139" text-anchor="middle" class="ty" style="font-size:16px;font-weight:600">2 · reg</text>
+        <text x="470" y="158" text-anchor="middle" class="ty" style="font-size:11.5px">memoria</text>
+        <text x="660" y="132" text-anchor="middle" class="tg" style="font-size:15px;font-weight:600">3 · g</text>
+        <text x="660" y="152" text-anchor="middle" style="font-size:13px">lógica de salidas</text>
+        <text x="660" y="176" text-anchor="middle" class="m tg" style="font-size:13px">y = g(X)</text>
+        <text x="394" y="136" text-anchor="middle" class="m" style="font-size:12px">X(n+1)</text>
+        <text x="554" y="136" text-anchor="middle" class="m" style="font-size:12px">X(n)</text>
+        <text x="768" y="132" text-anchor="middle" style="font-size:14px">Salidas y</text>
+        <text x="470" y="244" text-anchor="middle" class="ty" style="font-size:12.5px;font-weight:600">reloj</text>
+        <text x="345" y="284" text-anchor="middle" class="dim" style="font-size:13px">realimentación del estado: f vuelve a mirar el estado actual</text>
+      </svg>
+    </div>
+    <p class="cap">g solo recibe X(n), y X(n) cambia solo en el flanco de reloj. Por eso la salida cambia <b>demorada, sincrónica</b> con el cambio de estado: las entradas influyen <b>indirectamente</b>.</p>
+  </section>
+
+  <section aria-labelledby="h-mealy">
+    <h2 id="h-mealy">Mealy: igual, más la flecha roja</h2>
+    <div class="fig">
+      <svg viewBox="0 0 820 340" role="img" aria-label="Mealy: el mismo diagrama que Moore, más una conexión directa de las entradas u a la lógica de salidas g, que da y = g(X, u).">
+        <defs>
+          <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+          <marker id="a2r" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--red)"/></marker>
+        </defs>
+        <path d="M152 185 V52 H660 V138" fill="none" style="stroke:var(--red)" stroke-width="2.4" stroke-dasharray="7 5" marker-end="url(#a2r)"/>
+        <circle cx="152" cy="185" r="4" style="fill:var(--red)"/>
+        <text x="406" y="40" text-anchor="middle" class="tr" style="font-size:13.5px;font-weight:600">4 · transferencia directa: las entradas llegan a g sin pasar por reg</text>
+        <g transform="translate(0,40)">
+          <g fill="none" stroke="currentColor" stroke-width="1.8">
+            <line x1="40" y1="145" x2="178" y2="145" marker-end="url(#a2)"/>
+            <line x1="360" y1="145" x2="428" y2="145" marker-end="url(#a2)"/>
+            <line x1="510" y1="145" x2="588" y2="145" marker-end="url(#a2)"/>
+            <line x1="730" y1="145" x2="805" y2="145" marker-end="url(#a2)"/>
+            <path d="M550 145 V262 H140 V178 H178" marker-end="url(#a2)"/>
+            <line x1="470" y1="228" x2="470" y2="190" marker-end="url(#a2)"/>
+          </g>
+          <circle cx="550" cy="145" r="4" fill="currentColor"/>
+          <rect class="bf" x="180" y="90" width="180" height="110" rx="8" stroke-width="2"/>
+          <rect class="br" x="430" y="105" width="80" height="80" rx="6" stroke-width="2"/>
+          <path d="M460 185 L470 172 L480 185" fill="none" style="stroke:var(--yellow-ink)" stroke-width="2"/>
+          <rect class="bg" x="590" y="100" width="140" height="90" rx="8" stroke-width="2"/>
+          <text x="40" y="132" style="font-size:14px">Entradas u</text>
+          <text x="270" y="125" text-anchor="middle" class="tb" style="font-size:15px;font-weight:600">1 · f</text>
+          <text x="270" y="146" text-anchor="middle" style="font-size:13px">lógica de próximo estado</text>
+          <text x="270" y="178" text-anchor="middle" class="m tb" style="font-size:12.5px">X(n+1) = f(X(n), u)</text>
+          <text x="470" y="139" text-anchor="middle" class="ty" style="font-size:16px;font-weight:600">2 · reg</text>
+          <text x="470" y="158" text-anchor="middle" class="ty" style="font-size:11.5px">memoria</text>
+          <text x="660" y="126" text-anchor="middle" class="tg" style="font-size:15px;font-weight:600">3 · g</text>
+          <text x="660" y="146" text-anchor="middle" style="font-size:13px">lógica de salidas</text>
+          <text x="660" y="172" text-anchor="middle" class="m tr" style="font-size:13px;font-weight:600">y = g(X, u)</text>
+          <text x="394" y="136" text-anchor="middle" class="m" style="font-size:12px">X(n+1)</text>
+          <text x="554" y="136" text-anchor="middle" class="m" style="font-size:12px">X(n)</text>
+          <text x="768" y="132" text-anchor="middle" style="font-size:14px">Salidas y</text>
+          <text x="470" y="244" text-anchor="middle" class="ty" style="font-size:12.5px;font-weight:600">reloj</text>
+          <text x="345" y="284" text-anchor="middle" class="dim" style="font-size:13px">realimentación del estado: igual que en Moore</text>
+        </g>
+      </svg>
+    </div>
+    <p class="cap">Ahora g recibe el estado <b>y</b> las entradas. Si cambia u, la salida puede cambiar en ese momento, sin esperar el reloj: es <b>inmediata, asincrónica</b> con el cambio de estado.</p>
+  </section>
+
+  <section aria-labelledby="h-que">
+    <h2 id="h-que">Qué es cada bloque</h2>
+    <div class="legend">
+      <div class="lg l-f"><b>1 · f, lógica de próximo estado</b><p>Lógica combinacional, sin memoria. Con el estado actual y las entradas calcula cuál va a ser el próximo estado.</p></div>
+      <div class="lg l-r"><b>2 · reg, registro de estado</b><p>La <b>memoria</b>: biestables que guardan el estado actual X(n). El triangulito es la entrada de <b>reloj</b>: solo carga X(n+1) en el flanco; entre flancos mantiene el valor.</p></div>
+      <div class="lg l-g"><b>3 · g, lógica de salidas</b><p>Lógica combinacional que calcula las salidas. En Moore mira solo el estado; en Mealy, estado y entradas.</p></div>
+      <div class="lg l-x"><b>4 · la flecha de Mealy</b><p>Conexión directa de las entradas a g. Es la única diferencia en el dibujo, y la que hace la salida asincrónica.</p></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-st">
+    <h2 id="h-st">Lo mismo en tu ST</h2>
+    <p>La receta de la ficha P6 es exactamente este diagrama. El ciclo de scan del PLC hace de reloj.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Bloque</th><th>En el PLC</th></tr></thead>
+      <tbody>
+        <tr><td><span class="chip c-f">1 · f</span></td><td>El <code>CASE Etapa OF</code>: decide a qué etapa pasar según la etapa actual y las entradas.</td></tr>
+        <tr><td><span class="chip c-r">2 · reg</span></td><td>La variable <code>Etapa</code>: guarda su valor de un ciclo al siguiente. En Ladder, las marcas con enclavamiento o biestables SR.</td></tr>
+        <tr><td><span class="chip c-r">reloj</span></td><td>El ciclo de scan: la etapa cambia una vez por ciclo.</td></tr>
+        <tr><td><span class="chip c-g">3 · g Moore</span></td><td>Salidas que dependen solo de la etapa.</td></tr>
+        <tr><td><span class="chip c-x">4 · g Mealy</span></td><td>Salidas que dependen de la etapa y de una entrada.</td></tr>
+      </tbody>
+    </table></div>
+<pre><span class="cc">// 1 · f : calcula el próximo estado</span>
+<span class="cf">CASE</span> <span class="cr">Etapa</span> <span class="cf">OF</span>
+  0: <span class="cf">IF</span> Marcha <span class="cf">THEN</span> <span class="cr">Etapa</span> := 1; <span class="cf">END_IF</span>
+  1: <span class="cf">IF</span> Fin    <span class="cf">THEN</span> <span class="cr">Etapa</span> := 0; <span class="cf">END_IF</span>
+<span class="cf">END_CASE</span>
+<span class="cc">// 2 · reg : Etapa guarda el estado hasta el próximo ciclo</span>
+
+<span class="cc">// 3 · g Moore : solo el estado</span>
+<span class="cg">Motor   := (</span><span class="cr">Etapa</span><span class="cg"> = 1);</span>
+<span class="cc">// 4 · g Mealy : estado Y entrada (reacciona apenas cambia Boton)</span>
+<span class="cx">Lampara := (</span><span class="cr">Etapa</span><span class="cx"> = 0) AND Boton;</span></pre>
+  </section>
+
+  <section aria-labelledby="h-exa">
+    <h2 id="h-exa">Para dibujarlo en el examen</h2>
+    <ol class="steps">
+      <li>Tres cajas en fila: <b>f</b>, <b>reg</b> y <b>g</b>. Entradas a la izquierda, salidas a la derecha.</li>
+      <li>Al reg dibujale el triangulito de reloj abajo.</li>
+      <li>La realimentación: de la salida del reg, abajo y de vuelta a f.</li>
+      <li>Escribí X(n+1) = f(X(n), u) y y = g(X). Ese es Moore.</li>
+      <li>Para Mealy, agregá la flecha de las entradas a g y cambiá a y = g(X, u).</li>
+    </ol>
+  </section>
+
+  <p class="src">Fuente: deck U1, p. 54 (diagramas de Moore y Mealy con el bloque reg y "state feedback") y p. 50 (memoria con biestables). Los colores, la numeración y el ejemplo de ST son míos.</p>
+</div>

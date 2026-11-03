@@ -1,0 +1,218 @@
+{
+  "main": {
+    "id": "4dd3389466494cf7",
+    "type": "split",
+    "children": [
+      {
+        "id": "3d4b3b01ae1fb163",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "d6a4a41fa90c24ca",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "AyCD.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "AyCD"
+            }
+          },
+          {
+            "id": "23b3a117b3fbcd59",
+            "type": "leaf",
+            "state": {
+              "type": "markdown",
+              "state": {
+                "file": "Unidad 1 AUTÓMATAS SISTEMAS DISCRETOS Y SISTEMAS HÍBRIDOS.md",
+                "mode": "source",
+                "source": false
+              },
+              "icon": "lucide-file",
+              "title": "Unidad 1 AUTÓMATAS SISTEMAS DISCRETOS Y SISTEMAS HÍBRIDOS"
+            }
+          }
+        ],
+        "currentTab": 1
+      }
+    ],
+    "direction": "vertical"
+  },
+  "left": {
+    "id": "5d0b7033b2dff268",
+    "type": "split",
+    "children": [
+      {
+        "id": "f58accf213038781",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "6e88dbf44e8eb63e",
+            "type": "leaf",
+            "state": {
+              "type": "file-explorer",
+              "state": {
+                "sortOrder": "alphabetical",
+                "autoReveal": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-folder-closed",
+              "title": "Explorador de archivos"
+            }
+          },
+          {
+            "id": "6ba0311c805b3b39",
+            "type": "leaf",
+            "state": {
+              "type": "search",
+              "state": {
+                "query": "",
+                "matchingCase": false,
+                "explainSearch": false,
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical"
+              },
+              "icon": "lucide-search",
+              "title": "Buscar"
+            }
+          },
+          {
+            "id": "df1e27b2f81dbcf7",
+            "type": "leaf",
+            "state": {
+              "type": "bookmarks",
+              "state": {
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-bookmark",
+              "title": "Marcadores"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300
+  },
+  "right": {
+    "id": "e3b0012e3767c376",
+    "type": "split",
+    "children": [
+      {
+        "id": "077e99c5e6b94269",
+        "type": "tabs",
+        "children": [
+          {
+            "id": "75821f8c0386ba0d",
+            "type": "leaf",
+            "state": {
+              "type": "backlink",
+              "state": {
+                "file": "Unidad 1 AUTÓMATAS SISTEMAS DISCRETOS Y SISTEMAS HÍBRIDOS.md",
+                "collapseAll": false,
+                "extraContext": false,
+                "sortOrder": "alphabetical",
+                "showSearch": false,
+                "searchQuery": "",
+                "backlinkCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-coming-in",
+              "title": "Enlaces entrantes"
+            }
+          },
+          {
+            "id": "b203849f41edbc9e",
+            "type": "leaf",
+            "state": {
+              "type": "outgoing-link",
+              "state": {
+                "file": "Unidad 1 AUTÓMATAS SISTEMAS DISCRETOS Y SISTEMAS HÍBRIDOS.md",
+                "linksCollapsed": false,
+                "unlinkedCollapsed": true
+              },
+              "icon": "links-going-out",
+              "title": "Enlaces salientes"
+            }
+          },
+          {
+            "id": "1d3d992fa257979c",
+            "type": "leaf",
+            "state": {
+              "type": "tag",
+              "state": {
+                "sortOrder": "frequency",
+                "useHierarchy": true,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-tags",
+              "title": "Etiquetas"
+            }
+          },
+          {
+            "id": "860c61c093a5aecd",
+            "type": "leaf",
+            "state": {
+              "type": "all-properties",
+              "state": {
+                "sortOrder": "frequency",
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-archive",
+              "title": "Todas las propiedades"
+            }
+          },
+          {
+            "id": "7d00dfd898aa9bd4",
+            "type": "leaf",
+            "state": {
+              "type": "outline",
+              "state": {
+                "file": "Unidad 1 AUTÓMATAS SISTEMAS DISCRETOS Y SISTEMAS HÍBRIDOS.md",
+                "followCursor": false,
+                "showSearch": false,
+                "searchQuery": ""
+              },
+              "icon": "lucide-list",
+              "title": "Esquema"
+            }
+          }
+        ]
+      }
+    ],
+    "direction": "horizontal",
+    "width": 300,
+    "collapsed": true
+  },
+  "left-ribbon": {
+    "hiddenItems": {
+      "switcher:Abrir selector rápido": false,
+      "graph:Abrir vista gráfica": false,
+      "canvas:Crear nuevo lienzo": false,
+      "daily-notes:Abrir la nota de hoy": false,
+      "templates:Insertar plantilla": false,
+      "command-palette:Abrir paleta de comandos": false,
+      "bases:Crear nueva base": false
+    }
+  },
+  "active": "23b3a117b3fbcd59",
+  "lastOpenFiles": [
+    "Robotica 2/Unidad 1.md",
+    "AyCD.md",
+    "Robotica 2",
+    "Unidad 1 AUTÓMATAS SISTEMAS DISCRETOS Y SISTEMAS HÍBRIDOS.md",
+    "Unidad 5 CONTROL DISCRETO DE SISTEMAS CONTINUOS CONTROL HÍBRIDO.md",
+    "Unidad 4 ARQUITECTURAS DISTRIBUIDAS DE CONTROL Y COMUNICACIONES INDUSTRIALES.md",
+    "Unidad 3 DISEÑO DE SISTEMAS DE CONTROL SECUENCIAL CON AUTÓMATAS PROGRAMABLES.md",
+    "Unidad 2 AUTÓMATAS PROGRAMABLES DE CONTROL.md",
+    "cree un enlace.md"
+  ]
+}

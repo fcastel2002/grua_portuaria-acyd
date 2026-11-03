@@ -1,0 +1,534 @@
+<title>Flashcards AyCD P1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#EEF1F0; --surface:#FFFFFF; --sunken:#E3E8E6;
+  --ink:#1A2126; --muted:#56626A; --line:#C9D1CE;
+  --blue:#1D5AA6; --blue-soft:#DCE8F6;
+  --yellow:#F2C230; --yellow-soft:#FBEFC4; --yellow-ink:#5A4300;
+  --red:#C23A2E; --red-soft:#F8DEDA;
+  --green:#2F7D4F;
+  --code-bg:#1E252B; --code-ink:#E4E9EC; --code-dim:#8FA0AB; --code-kw:#8CC4FF; --code-str:#F2C230;
+  --fs-display:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
+  --fs-body:"IBM Plex Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --fs-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#11161A; --surface:#182026; --sunken:#0D1215;
+    --ink:#E4E9EC; --muted:#9AA7AF; --line:#2E3A42;
+    --blue:#7DB2F2; --blue-soft:#1B2E45;
+    --yellow:#F2C230; --yellow-soft:#3A3113; --yellow-ink:#F7DA7A;
+    --red:#F0776B; --red-soft:#3D1D1A;
+    --green:#6FCB94;
+    --code-bg:#0B0F12; --code-ink:#E4E9EC; --code-dim:#7E8E98; --code-kw:#8CC4FF; --code-str:#F2C230;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#11161A; --surface:#182026; --sunken:#0D1215;
+  --ink:#E4E9EC; --muted:#9AA7AF; --line:#2E3A42;
+  --blue:#7DB2F2; --blue-soft:#1B2E45;
+  --yellow:#F2C230; --yellow-soft:#3A3113; --yellow-ink:#F7DA7A;
+  --red:#F0776B; --red-soft:#3D1D1A;
+  --green:#6FCB94;
+  --code-bg:#0B0F12; --code-ink:#E4E9EC; --code-dim:#7E8E98; --code-kw:#8CC4FF; --code-str:#F2C230;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--fs-body);font-size:16px;line-height:1.6;padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:980px;margin-inline:auto}
+.prose{max-width:70ch}
+h1,h2,h3{font-family:var(--fs-display);text-wrap:balance;line-height:1.1;margin:0}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3.2vw,2.15rem);font-weight:700;margin-block:0 .6rem}
+h3{font-size:1.3rem;font-weight:600;margin-block:1.6rem .4rem}
+p{margin-block:.5rem .9rem}
+a{color:var(--blue)}
+code,kbd,.mono{font-family:var(--fs-mono);font-size:.9em}
+:not(pre)>code{background:var(--sunken);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 .3em;background:var(--surface);font-size:.82em}
+.eyebrow{font-family:var(--fs-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* header */
+header.top{padding-block:40px 20px;border-bottom:3px solid var(--ink)}
+header.top .lead{font-size:1.1rem;color:var(--muted);max-width:62ch;margin-top:.8rem}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:22px}
+.level{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.level .tag{font-family:var(--fs-mono);font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.level.l1{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.level.l1 .tag{color:var(--blue)}
+.level.l2 .tag{color:var(--muted)}
+.level.l3 .tag{color:var(--red)}
+.level b{display:block;font-family:var(--fs-display);font-size:1.2rem;margin-block:2px 4px}
+.level p{margin:0;font-size:.92rem;color:var(--muted)}
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);border-bottom:1px solid var(--line);margin-inline:-16px;padding:8px 16px;overflow-x:auto;white-space:nowrap}
+nav.toc a{display:inline-block;font-size:.85rem;text-decoration:none;color:var(--ink);padding:4px 10px;border-radius:999px;border:1px solid var(--line);margin-right:6px;background:var(--surface)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--blue);color:var(--blue);outline:none}
+section{padding-block:44px 8px;border-bottom:1px solid var(--line);scroll-margin-top:52px}
+section:last-of-type{border-bottom:0}
+.sec-num{font-family:var(--fs-mono);font-size:.8rem;color:var(--blue);letter-spacing:.06em}
+/* figures */
+figure{margin:18px 0}
+figure.paper{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px;max-width:100%}
+figure.paper img{display:block;margin-inline:auto;cursor:zoom-in;height:auto}
+figure figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+figure.paper figcaption{color:#56626A}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
+.figrow figure{margin:0}
+.zoomhint{font-size:.75rem;color:var(--muted);font-family:var(--fs-mono)}
+/* tables */
+.tscroll{overflow-x:auto;margin-block:14px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--fs-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--sunken)}
+tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+/* callouts */
+.note{border-left:4px solid var(--blue);background:var(--blue-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin-block:16px}
+.warn{border-left:4px solid var(--red);background:var(--red-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin-block:16px}
+.key{border-left:4px solid var(--yellow);background:var(--yellow-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin-block:16px}
+.note p,.warn p,.key p{margin-block:.2rem .4rem}
+.note strong:first-child,.warn strong:first-child,.key strong:first-child{font-family:var(--fs-display);font-size:1.05rem}
+/* concept grid */
+.adf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-block:14px}
+.adf div{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--surface)}
+.adf .l{font-family:var(--fs-display);font-size:2rem;line-height:1;font-weight:700}
+.adf .a .l{color:var(--blue)} .adf .d .l{color:var(--red)} .adf .f .l{color:var(--green)}
+.adf p{margin:.3rem 0 0;font-size:.92rem;color:var(--muted)}
+/* diagrams */
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;color:var(--ink)}
+.diagram svg{display:block;max-width:100%;height:auto;margin-inline:auto}
+.diagram svg text{font-family:var(--fs-body);fill:currentColor}
+.diagram svg .mono{font-family:var(--fs-mono)}
+.diagram svg .dim{fill:var(--muted)}
+.diagram svg .blue{fill:var(--blue)}
+.diagram svg .red{fill:var(--red)}
+/* code */
+.code{position:relative;margin-block:12px}
+pre{background:var(--code-bg);color:var(--code-ink);font-family:var(--fs-mono);font-size:.84rem;line-height:1.55;padding:16px 16px 16px;border-radius:8px;overflow-x:auto;margin:0}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-kw)} pre .s{color:var(--code-str)}
+.code .label{font-family:var(--fs-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;display:block}
+.copy{position:absolute;right:8px;top:26px;font-family:var(--fs-mono);font-size:.72rem;background:#2B343B;color:#E4E9EC;border:1px solid #46525B;border-radius:5px;padding:3px 8px;cursor:pointer}
+.copy:hover,.copy:focus-visible{background:#3A4650;outline:2px solid var(--yellow);outline-offset:1px}
+/* steps (real sequence) */
+ol.howto{counter-reset:h;list-style:none;padding:0;margin:14px 0}
+ol.howto>li{counter-increment:h;position:relative;padding:0 0 18px 48px;border-left:2px solid var(--line);margin-left:15px}
+ol.howto>li:last-child{border-left-color:transparent}
+ol.howto>li::before{content:counter(h);position:absolute;left:-16px;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--ground);font-family:var(--fs-mono);font-size:.85rem;display:grid;place-items:center}
+ol.howto>li>b{font-family:var(--fs-display);font-size:1.15rem;display:block;line-height:1.3}
+/* details */
+details.q{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-block:8px}
+details.q summary{cursor:pointer;padding:10px 14px;font-weight:500}
+details.q summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
+details.q>div{padding:0 14px 12px;color:var(--muted)}
+details.fold{margin-block:12px}
+details.fold summary{cursor:pointer;font-weight:500;color:var(--blue)}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(10,14,17,.88);z-index:50;overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) 16px 16px;cursor:zoom-out}
+#lb img{display:block;margin:auto;max-width:none;width:min(1400px,160%);background:#fff;border-radius:4px}
+@media (max-width:700px){#lb img{width:250%}}
+footer{margin-top:40px;font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.sfcwrap{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.stepper{position:sticky;top:calc(env(safe-area-inset-top,0px) + 44px);z-index:4;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 16px;display:grid;gap:6px}
+.stepper .ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stepper button{font-family:var(--fs-body);font-size:.9rem;font-weight:500;border:1px solid var(--line);background:var(--ground);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer}
+.stepper button.primary{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.stepper button:hover{border-color:var(--blue)}
+.stepper button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stepper button:disabled{opacity:.4;cursor:default}
+.stepper .count{font-family:var(--fs-mono);font-size:.85rem;color:var(--muted);margin-left:auto}
+.stepper .row{font-size:.92rem}
+.stepper .row .lbl{font-family:var(--fs-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:inline-block;min-width:118px}
+.stepper .expl{margin:2px 0 0;font-size:.95rem}
+.chip{display:inline-block;font-family:var(--fs-mono);font-size:.82rem;padding:1px 7px;border-radius:4px;margin:1px 3px 1px 0;background:var(--sunken)}
+.chip.st{background:var(--yellow);color:#1A2126}
+.chip.ev{background:var(--red-soft);color:var(--red);font-weight:500}
+.sfc{padding:12px;overflow-x:auto;color:var(--ink)}
+.sfc svg{display:block;width:100%;max-width:760px;height:auto;margin-inline:auto}
+.sfc text{font-family:var(--fs-mono);font-size:13px;fill:currentColor}
+.sfc .lnk{stroke:currentColor;stroke-width:1.5;fill:none}
+.sfc .bar{stroke:currentColor;stroke-width:1.6}
+.sfc .st rect{fill:var(--surface);stroke:currentColor;stroke-width:1.6}
+.sfc .st .name{font-weight:500}
+.sfc .st.on rect{fill:var(--yellow);stroke:#1A2126}
+.sfc .st.on text{fill:#1A2126}
+.sfc .tok{fill:#1A2126;display:none}
+.sfc .st.on .tok{display:inline}
+.sfc .act rect{fill:var(--sunken);stroke:currentColor;stroke-width:1}
+.sfc .act.on rect{fill:var(--yellow-soft);stroke:var(--yellow);stroke-width:2}
+.sfc .act.on text{font-weight:600}
+.sfc .tr line{stroke:currentColor;stroke-width:3.5}
+.sfc .tr text{fill:var(--muted)}
+.sfc .tr.fired line{stroke:var(--red)}
+.sfc .tr.fired text{fill:var(--red);font-weight:600}
+.sfc .hint{fill:var(--muted);font-family:var(--fs-body);font-size:12px}
+
+.small{font-size:.82rem;color:var(--muted)}
+.enun{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;max-width:80ch}
+.enun .label{font-family:var(--fs-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.enun p{margin:.35rem 0}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-block:14px}
+.half{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:8px;padding:12px 16px}
+.half.blueb{border-top-color:var(--blue)} .half.greenb{border-top-color:var(--green)}
+.half .tag{font-family:var(--fs-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+.blueb .tag{color:var(--blue)} .greenb .tag{color:var(--green)}
+.half p{margin:.3rem 0} .half ul{margin:.3rem 0 0;padding-left:1.1rem}
+.pill{display:inline-block;font-family:var(--fs-mono);font-size:.76rem;padding:1px 8px;border-radius:999px;border:1px solid var(--line);margin:1px 2px;white-space:nowrap}
+.pill.on{background:var(--yellow);color:#1A2126;border-color:var(--yellow)}
+.pill.blue{color:var(--blue);border-color:var(--blue)} .pill.red{color:var(--red);border-color:var(--red)}
+.bt{color:var(--blue);font-size:.85rem} .gt{color:var(--green);font-size:.85rem}
+tr.grp td{background:var(--sunken);font-family:var(--fs-mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.diagram svg .gtxt,.diagram svg .gtxt text{fill:var(--green)}
+.diagram svg .btxt,.diagram svg .btxt text{fill:var(--blue)}
+.diagram svg .sub{font-size:11.5px}
+.diagram svg .gtxt .sub,.diagram svg .btxt .sub{fill:var(--muted)}
+.rules{display:grid;gap:10px;margin-block:14px}
+.rule{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.rule .L{font-family:var(--fs-display);font-size:2.6rem;font-weight:700;color:var(--blue);line-height:1;text-align:center}
+.rule b{font-family:var(--fs-display);font-size:1.15rem}
+.rule .q{display:block;font-style:italic;color:var(--muted);font-size:.9rem}
+.rule p{margin:.25rem 0 0}
+.sw{display:inline-block;width:18px;height:4px;vertical-align:middle;border-radius:2px;margin-inline:2px}
+.sw.grey{background:var(--muted)} .sw.blue{background:var(--blue)} .sw.red{background:var(--red)}
+.sfc .tr line{stroke:var(--muted)}
+.sfc .tr.val line{stroke:var(--blue)} .sfc .tr.val text{fill:var(--blue);font-weight:600}
+.sfc .tn{fill:var(--muted);font-size:11px}
+.stepper button:disabled{opacity:.4}
+.answer{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:0 8px 8px 0;padding:14px 20px;max-width:80ch}
+.answer ul,.answer ol{padding-left:1.2rem} .answer li{margin-bottom:.35rem}
+.check{list-style:none;padding:0;max-width:80ch}
+.check li{padding:7px 0;border-bottom:1px dashed var(--line)}
+.check input{margin-right:8px;accent-color:var(--blue);width:16px;height:16px;vertical-align:-2px}
+@media (max-width:799px){.stepper{position:static}}
+
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-width:78px;display:grid}
+.stat b{font-family:var(--fs-display);font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.75rem;color:var(--muted);font-family:var(--fs-mono);text-transform:uppercase;letter-spacing:.05em}
+.stat.big{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)} .stat.big b{color:var(--blue)}
+section.deck{border-bottom:1px solid var(--line)}
+.filters{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.filters .lbl{font-family:var(--fs-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.tg{font-family:var(--fs-mono);font-size:.82rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer;margin-right:4px}
+.tg span{color:var(--muted)}
+.tg[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)} .tg[aria-pressed="true"] span{color:var(--ground);opacity:.7}
+.tg:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.allcb{font-size:.85rem;color:var(--muted);margin-left:auto}
+.allcb input{accent-color:var(--blue);vertical-align:-2px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:0 1px 0 var(--line);max-width:760px}
+.card .meta{display:flex;gap:10px;align-items:center;font-family:var(--fs-mono);font-size:.75rem;color:var(--muted);margin-bottom:12px}
+.card .tag{background:var(--blue);color:#fff;padding:1px 8px;border-radius:4px;font-weight:500}
+.card .left{margin-left:auto}
+.front{font-size:1.25rem;line-height:1.45;font-weight:500;text-wrap:pretty}
+.back{margin-top:16px;padding-top:14px;border-top:2px dashed var(--line);font-size:1.05rem;line-height:1.55}
+.src{margin-top:8px;font-family:var(--fs-mono);font-size:.74rem;color:var(--muted)}
+.actions{margin-top:20px}
+.actions button{font-family:var(--fs-body);font-size:.95rem;font-weight:500;border:1px solid var(--line);background:var(--ground);color:var(--ink);border-radius:8px;padding:9px 16px;cursor:pointer}
+.actions button:focus-visible,.done button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.actions button.primary,.done button.primary{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.actions kbd,.done kbd{margin-left:6px;opacity:.75;color:inherit;background:transparent;border-color:currentColor}
+.grade{display:flex;flex-wrap:wrap;gap:8px}
+.grade .g0{border-color:var(--red);color:var(--red);background:var(--red-soft)}
+.grade .g1{border-color:var(--yellow);background:var(--yellow-soft);color:var(--ink)}
+.grade .g2{border-color:var(--green);color:var(--green);background:var(--surface)}
+.done{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:22px 24px;max-width:760px}
+.done button{font-family:var(--fs-body);font-size:.95rem;font-weight:500;border-radius:8px;padding:9px 16px;cursor:pointer;border:1px solid var(--ink)}
+ol.hard{padding-left:1.3rem;max-width:80ch} ol.hard li{margin-bottom:6px}
+</style>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">AyCD · Parcial 1 · lotes 1 a 3: las seis preguntas y los temas de riesgo</div>
+  <h1>Flashcards</h1>
+  <p class="lead">Leé la pregunta, respondé <strong>en voz alta o en papel</strong> y recién después mostrá la respuesta. Si fallás una tarjeta, vuelve pronto; si la sabés, la próxima vez tarda más en aparecer. 15 a 20 minutos por día.</p>
+  <div class="stats" id="stats" aria-live="polite"></div>
+  <p class="small" id="saveState">Cargando progreso…</p>
+</header>
+
+<section class="deck" aria-label="Sesión de repaso">
+  <div class="filters" role="group" aria-label="Filtrar por pregunta">
+    <span class="lbl">Temas</span>
+    <span id="tagBtns"></span>
+    <label class="allcb"><input type="checkbox" id="allCards"> incluir las que no tocan hoy</label>
+  </div>
+
+  <div class="card" id="card">
+    <div class="meta"><span class="tag" id="cTag"></span><span class="box" id="cBox"></span><span class="left" id="cLeft"></span></div>
+    <div class="front" id="cFront"></div>
+    <div class="back" id="cBack" hidden></div>
+    <div class="src" id="cSrc" hidden></div>
+    <div class="actions">
+      <button type="button" id="bShow" class="primary">Mostrar respuesta <kbd>espacio</kbd></button>
+      <div class="grade" id="grade" hidden>
+        <button type="button" class="g0" data-g="0">No la sabía <kbd>1</kbd></button>
+        <button type="button" class="g1" data-g="1">Dudé <kbd>2</kbd></button>
+        <button type="button" class="g2" data-g="2">La sabía <kbd>3</kbd></button>
+      </div>
+    </div>
+  </div>
+  <div class="done" id="done" hidden>
+    <h2>No quedan tarjetas para ahora</h2>
+    <p id="doneMsg"></p>
+    <button type="button" id="bAgain" class="primary">Repasar todas igual</button>
+  </div>
+</section>
+
+<section aria-label="Las más difíciles">
+  <h3>Las que más fallaste</h3>
+  <p class="small">Esto va al registro de fallos: si tenés dudas con alguna, mañana me la explicás.</p>
+  <ol class="hard" id="hard"></ol>
+</section>
+
+<footer>
+  <p><strong>Cómo funciona.</strong> Cada tarjeta está en una caja del 1 al 5. "La sabía" la sube una caja; "Dudé" la deja donde está; "No la sabía" la manda a la caja 1. Tiempos de espera: caja 1 = ya, caja 2 = 6 h, caja 3 = 1 día, caja 4 = 2 días, caja 5 = 4 días. Si abrís la página desde claude.ai, el progreso queda guardado en tu cuenta y yo lo puedo leer para ajustar el plan. Si abrís la copia de tu carpeta, se guarda solo en ese navegador.</p>
+  <p><strong>Fallos.</strong> Son tarjetas armadas con tus propios errores (hojas en blanco, simulacro y registro de fallos). Van creciendo con cada corrección.</p>
+  <p><strong>Fuentes.</strong> Las respuestas salen de las fichas P1 a P6, Problemas y Temas de riesgo, que citan los decks U1 y U2, las normas IEC 60848 e IEC 61131 y tu Resumen P1. Cada tarjeta muestra su fuente abajo de la respuesta.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+var CARDS=[
+// ---------- P2 ----------
+{id:'p2-sd',t:'P2',q:'¿Qué es un <b>sistema dinámico</b>?',a:'Un proceso cuyas <b>variables de estado</b> evolucionan en el tiempo en forma <b>demorada</b> (retardos), por almacenamiento de <b>energía</b> o <b>memoria</b>, ante entradas dadas.',s:'U1 p. 41'},
+{id:'p2-fis',t:'P2',q:'Sistemas dinámicos <b>físicos</b>: ¿qué estados tienen, qué los activa, qué tipo de variable y qué almacenan?',a:'Estados <b>continuos</b>, activados por <b>tiempo</b>, variables <b>flow</b>, almacenan <b>energía</b>. Se modelan en tiempo continuo (LTI, LPV, LTV, NL) o discreto (muestreo con ZOH, "staircase").',s:'U1 p. 42'},
+{id:'p2-sim',t:'P2',q:'Sistemas dinámicos <b>simbólicos (DEDS)</b>: estados, activación, variable y qué almacenan.',a:'Estados <b>discretos</b> (modos, etapas), activados por <b>eventos</b> asincrónicos, variables <b>jump</b>, almacenan <b>información</b> (memoria y comunicación). <b>Son los autómatas.</b>',s:'U1 p. 43'},
+{id:'p2-hib',t:'P2',q:'Sistemas dinámicos <b>híbridos</b>: ¿qué son y qué ejemplo da el profe?',a:'Combinación e interacción explícita de estados continuos y discretos, activados por <b>tiempo + eventos</b> (flow + jump, energía + información). Son la mayoría de los sistemas de ingeniería: <b>los mecatrónicos</b>.',s:'U1 p. 48'},
+{id:'p2-fsm',t:'P2',q:'Definí <b>FSM</b> (autómata de estados finitos).',a:'Máquina abstracta secuencial que modela un sistema de <b>estados discretos</b> (en número <b>finito</b>) activados por <b>eventos</b>: un sistema <b>reactivo</b>. Sus salidas dependen de las entradas actuales y de la secuencia anterior, guardada como estado interno (<b>memoria</b>).',s:'U1 p. 50–51'},
+{id:'p2-4t',t:'P2',q:'Escribí la <b>4-tupla</b> de una FSM y qué es cada elemento.',a:'<code>G = (Q, E, f, q0)</code>: <code>Q</code> conjunto finito de estados; <code>E</code> alfabeto de eventos de entrada; <code>f: Q×E→Q</code> función de transición (parcial); <code>q0</code> estado inicial. "<b>Q</b>uiero <b>E</b>studiar <b>f</b>ácil desde <b>0</b>".',s:'U1 p. 51'},
+{id:'p2-6t',t:'P2',q:'¿Qué agrega la <b>6-tupla</b> respecto de la 4-tupla?',a:'<code>O</code> (alfabeto de salida = acciones) y <code>g</code> (función de salida). En Moore <code>g: Q→O</code>; en Mealy <code>g: Q×E→O</code>. "…y <b>O</b>btener un <b>G</b>ran 8".',s:'U1 p. 52–53'},
+{id:'p2-parc',t:'P2',q:'¿Por qué la función de transición <code>f</code> es <b>parcial</b>?',a:'Porque no todas las combinaciones (estado, evento) tienen una transición definida. Ejemplo: <code>f(Idle, b)</code> no existe en la Small Machine.',s:'U1 p. 51'},
+{id:'p2-comp',t:'P2',q:'Nombrá los <b>4 componentes</b> básicos de una FSM, con una línea cada uno.',a:'<b>Estados</b>: modos de funcionamiento. <b>Acciones</b>: salidas en un estado o en una transición. <b>Transiciones</b>: paso de un estado a otro. <b>Eventos/condiciones</b>: lo que dispara la transición.',s:'Resumen P1 p. 2'},
+{id:'p2-moore',t:'P2',q:'<b>Moore</b>: ¿de qué depende la salida y cuándo cambia?',a:'Solo del <b>estado actual</b>: <code>y = g(X)</code>. Las entradas influyen de forma indirecta, así que la salida cambia <b>demorada</b>, sincrónica con el cambio de estado. <b>MOORE = de-MORA.</b>',s:'U1 p. 52, 54'},
+{id:'p2-mealy',t:'P2',q:'<b>Mealy</b>: ¿de qué depende la salida y cuándo cambia?',a:'Del <b>estado y las entradas</b> actuales: <code>y = g(X, u)</code>. Hay transferencia directa, así que puede cambiar <b>inmediatamente</b>, asincrónica con el cambio de estado. <b>MEALY = ME-zcla.</b>',s:'U1 p. 53, 54'},
+{id:'p2-flecha',t:'P2',q:'En el diagrama de bloques, ¿qué diferencia a Mealy de Moore?',a:'Una flecha: en Mealy las <b>entradas llegan directo a la lógica de salida</b>. En Moore, la lógica de salida solo recibe el estado.',s:'U1 p. 54'},
+{id:'p2-acc',t:'P2',q:'En el grafo de estados, ¿dónde van las acciones en Moore y dónde en Mealy?',a:'Moore: en los <b>estados</b>. Mealy: en estados <b>y/o transiciones</b>.',s:'U1 p. 56'},
+{id:'p2-lamp',t:'P2',q:'Máquina en "Listo": una lámpara se prende <b>solo mientras apretás un botón</b>. ¿Moore o Mealy?',a:'<b>Mealy</b>: la salida depende del estado ("Listo") <b>y</b> de la entrada actual (el botón).',s:'Ficha P2'},
+{id:'p2-rele',t:'P2',q:'Un relé ON/OFF <b>con</b> histéresis, ¿es Moore o Mealy? ¿Y <b>sin</b> histéresis?',a:'Con histéresis: autómata de <b>Moore</b> (la salida depende solo del estado ON/OFF). Sin histéresis no hay memoria: es <b>lógica combinacional</b>, no un autómata.',s:'Práctica motor híbrido'},
+{id:'p2-seq',t:'P2',q:'¿Qué diferencia a un sistema digital <b>secuencial</b> de uno <b>combinacional</b>?',a:'La <b>memoria</b>: la salida del secuencial depende también de la secuencia de entradas anteriores (el estado interno). La del combinacional depende solo de las entradas actuales.',s:'U1 p. 50'},
+// ---------- P3 ----------
+{id:'p3-def',t:'P3',q:'¿Qué es <b>GRAFCET</b>? (definición completa)',a:'Grafo Funcional de Control Etapa-Transición: lenguaje gráfico de <b>especificación</b> para la descripción funcional del comportamiento lógico <b>determinista</b> de la parte <b>secuencial</b> de un sistema de automatización. Norma <b>IEC 60848</b>.',s:'U1 p. 77'},
+{id:'p3-sfc',t:'P3',q:'¿En qué se diferencian <b>GRAFCET</b> y <b>SFC</b>?',a:'GRAFCET (IEC 60848) es un lenguaje de <b>especificación</b>. SFC (IEC 61131-3) es un lenguaje de <b>programación</b> de PLC basado en GRAFCET.',s:'U1 p. 77'},
+{id:'p3-est',t:'P3',q:'¿Cuáles son los componentes de <b>Estructura</b> del GRAFCET?',a:'<b>Etapas</b> (E), <b>transiciones</b> (T) y <b>enlaces dirigidos</b>. Describen las evoluciones posibles de la situación.',s:'U1 p. 79'},
+{id:'p3-int',t:'P3',q:'¿Cuáles son los componentes de <b>Interpretación</b> y dónde se asocia cada uno?',a:'<b>Receptividades</b> o condiciones de transición (R/C), en las <b>transiciones</b>, y <b>acciones</b> (A), en las <b>etapas</b>. Relacionan entradas → estructura → salidas.',s:'U1 p. 79'},
+{id:'p3-e',t:'P3',q:'"Estados" posibles de una <b>etapa</b>.',a:'<b>Activa / inactiva</b> (variable <code>Xi</code> = 1 / 0). El conjunto de etapas activas es la <b>situación</b>.',s:'U1 p. 79'},
+{id:'p3-t',t:'P3',q:'"Estados" posibles de una <b>transición</b>.',a:'<b>No validada</b> → <b>validada</b> (habilitada) → <b>franqueable</b> (ejecutable, despejable).',s:'U1 p. 79'},
+{id:'p3-val',t:'P3',q:'¿Cuándo está <b>validada</b> una transición?',a:'Cuando <b>todas</b> sus etapas inmediatamente <b>precedentes</b> están activas.',s:'U1 p. 80'},
+{id:'p3-fr',t:'P3',q:'¿Cuándo es <b>franqueable</b> una transición y qué pasa entonces?',a:'Cuando está validada <b>y</b> su receptividad es verdadera. Se franquea <b>inmediatamente</b> (tiempo nulo). Como un <code>IF validada AND R THEN</code>.',s:'U1 p. 80'},
+{id:'p3-enl',t:'P3',q:'<b>Enlace dirigido</b>: ¿qué "estado" tiene y qué regla sigue?',a:'<b>No tiene estado</b>: es una regla de sintaxis. Une siempre E→T o T→E, nunca E→E ni T→T. Se lee de arriba a abajo; si sube, lleva flecha.',s:'U1 p. 79, 81'},
+{id:'p3-r',t:'P3',q:'"Estados" de la <b>receptividad</b> y de qué puede estar hecha.',a:'<b>Verdadera / falsa</b>. Es una expresión booleana de entradas o variables internas, o un evento (flanco ↑ / ↓).',s:'U1 p. 79, 82'},
+{id:'p3-acc',t:'P3',q:'Acción <b>continua</b> vs <b>memorizada</b>.',a:'Continua: asignación <b>según estado</b>, vale mientras la etapa está activa y vuelve sola a 0. Memorizada: asignación <b>según evento</b> (al activar o desactivar la etapa, o ante un evento), y el valor queda hasta otra asignación.',s:'U1 p. 79; IEC 60848 §4.8'},
+{id:'p3-ret',t:'P3',q:'Acción <b>retardada</b> (<code>t1/Xi</code>) vs acción <b>limitada en el tiempo</b>.',a:'Retardada: vale recién <b>después</b> de t1 desde que se activó la etapa. Limitada: vale solo <b>durante</b> los primeros t1. Las dos son continuas.',s:'IEC 60848 Tabla 5'},
+{id:'p3-5s',t:'P3',q:'¿Qué significa la receptividad <code>5s/X5</code>?',a:'Se hace <b>verdadera 5 s después de que se activó la etapa 5</b>. Es el timer de los problemas (en Stateflow, <code>after(5,sec)</code>).',s:'U1 p. 82'},
+{id:'p3-fl',t:'P3',q:'¿Qué significan <code>↑a</code> y <code>↓a</code>?',a:'<code>↑a</code>: flanco ascendente, el instante en que <code>a</code> pasa de 0 a 1. <code>↓a</code>: flanco descendente, de 1 a 0.',s:'U1 p. 82'},
+{id:'p3-ifesa',t:'P3',q:'Nombrá las <b>5 reglas de evolución</b> (mnemotecnia).',a:'<b>IF ESA</b>: <b>I</b>nicial · <b>F</b>ranqueamiento · <b>E</b>volución de etapas activas · <b>S</b>imultáneas · <b>A</b>ctivación y desactivación simultánea (la activación gana).',s:'U1 p. 80'},
+{id:'p3-r1',t:'P3',q:'Regla 1: <b>situación inicial</b>.',a:'Al energizar el controlador se activan las etapas iniciales. Tiene que ser una situación <b>segura</b>.',s:'U1 p. 80'},
+{id:'p3-r2',t:'P3',q:'Regla 2: <b>franqueamiento</b> de una transición.',a:'Transición <b>validada</b> (todas las precedentes activas) + receptividad <b>verdadera</b> → se franquea inmediatamente, en tiempo nulo.',s:'U1 p. 80'},
+{id:'p3-r3',t:'P3',q:'Regla 3: <b>evolución</b> de las etapas activas.',a:'Al franquear se activan <b>todas</b> las etapas inmediatamente siguientes y se desactivan <b>todas</b> las inmediatamente precedentes, <b>simultáneamente</b>.',s:'U1 p. 80'},
+{id:'p3-r4',t:'P3',q:'Regla 4: evoluciones <b>simultáneas</b>.',a:'Varias transiciones franqueables al mismo tiempo se franquean <b>simultáneamente</b>: cambio completo de situación, sin situaciones intermedias.',s:'U1 p. 80'},
+{id:'p3-r5',t:'P3',q:'Regla 5: <b>activación y desactivación</b> simultánea de una etapa.',a:'Si una etapa activa es desactivada y activada al mismo tiempo, <b>permanece activa</b>.',s:'U1 p. 80'},
+{id:'p3-oy',t:'P3',q:'En el dibujo, ¿cómo se distinguen <b>selección (O)</b> y <b>paralelismo (Y)</b>, y dónde van las transiciones?',a:'<b>O</b>: línea simple, una transición por rama <b>debajo</b> de la línea, con receptividades excluyentes. <b>Y</b>: doble línea, una sola transición <b>antes</b> de abrir y una sola <b>después</b> de cerrar (sincroniza).',s:'U1 p. 83; IEC 60848 §6.2'},
+{id:'p3-excl',t:'P3',q:'En una selección O, ¿qué pasa si las dos receptividades son verdaderas a la vez?',a:'Por la Regla 4 se franquean las dos y quedan activas dos ramas que se suponían alternativas. Por eso se escriben <b>excluyentes</b> (<code>a·/b</code> y <code>/a·b</code>) o se da prioridad.',s:'IEC 60848 §6.2.3'},
+{id:'p3-sf',t:'P3',q:'Una diferencia concreta entre <b>GRAFCET y Stateflow</b> al evolucionar.',a:'GRAFCET franquea <b>todas</b> las transiciones franqueables a la vez (Regla 4). Stateflow las evalúa <b>una por una en orden</b> de prioridad y dispara una sola.',s:'Práctica de la prensa'},
+// ---------- errores del diagnóstico (otras preguntas) ----------
+{id:'p1-wd',t:'P1',q:'¿Qué es el <b>watchdog</b> de un PLC? (en el diagnóstico lo erraste con 95 % de seguridad)',a:'Un <b>temporizador interno de la CPU</b> ("pulso de vida"): si el programa se cuelga o se excede, provoca un reset o lleva el sistema a un estado seguro. No vigila las entradas analógicas.',s:'U2 "Funciones de SEGURIDAD"'},
+{id:'p1-comp',t:'P1',q:'Componentes del <b>diagrama de bloques</b> de un sistema de automatización y control industrial.',a:'<b>HMI/SCADA</b>, <b>controlador</b> (control supervisor = nivel 1 y regulatorio = nivel 2), <b>funciones de seguridad</b> (nivel 0), <b>actuadores</b>, <b>planta</b> y <b>sensores</b> (realimentación).',s:'Resumen P1 p. 1; docx P1'},
+{id:'p1-ss',t:'P1',q:'<b>Safety</b> vs <b>Security</b>.',a:'<b>Safety</b>: protección ante <b>fallas o averías</b>, llevando a un estado seguro. <b>Security</b>: protección ante <b>acciones deliberadas</b> (sabotaje, ciberataques).',s:'U2'},
+{id:'p1-med',t:'P1',q:'Nombrá 4 <b>medidas de seguridad</b> básicas en automatismos.',a:'<b>Watchdog</b>; <b>redundancia</b> de E/S (y de CPU); <b>cadena de emergencia cableada</b> (relé de seguridad, independiente del PLC); <b>sistema de seguridad integrado</b> (safety PLC, IEC 61508 / 61131-6).',s:'U2; Resumen P1'},
+{id:'p4-comp',t:'P4',q:'Componentes funcionales de un <b>PLC</b> según IEC 61131-1 (Figura 1).',a:'<b>CPU</b> · <b>interfaz de E/S</b> a sensores y actuadores · <b>comunicación</b> · <b>HMI</b> · <b>programación y depuración</b> · <b>fuente de alimentación</b>.',s:'Resumen P1; docx P1'},
+{id:'p5-jer',t:'P5',q:'Jerarquía del <b>modelo de software</b> IEC 61131-3, de mayor a menor.',a:'<b>Configuración</b> → <b>Recurso</b> (una CPU) → <b>Tarea</b> → <b>Programa / POU</b>.',s:'U2 p. 16; Resumen P1'},
+{id:'p5-tarea',t:'P5',q:'¿Qué define una <b>tarea</b> y qué tipos hay?',a:'<b>Cuándo y con qué prioridad</b> se ejecuta un programa. Tipos: asincrónica (Main Task), <b>periódica</b> (con Ts) y <b>por eventos</b> (Start, Stop…).',s:'U2 p. 16'},
+{id:'p5-pou',t:'P5',q:'Los 3 tipos de <b>POU</b>.',a:'<b>Programas</b>, <b>funciones</b> (FC) y <b>bloques de función</b> (FB).',s:'U2 p. 16'},
+{id:'p5-fcfb',t:'P5',q:'<b>Función (FC)</b> vs <b>bloque de función (FB)</b>.',a:'FC: <b>sin memoria</b>; con las mismas entradas da siempre la misma salida. FB: tiene una <b>instancia con memoria</b> que persiste entre llamadas (por ejemplo, un TON).',s:'IEC 61131-3'},
+{id:'r1-orand',t:'R1',q:'En un <b>Statechart</b>: descomposición <b>OR</b> vs <b>AND</b> de un superestado.',a:'<b>OR</b> (exclusiva): un solo subestado activo a la vez. <b>AND</b> (concurrente): todas las regiones activas en paralelo. Un superestado es un estado que contiene subestados (jerarquía).',s:'U1 p. 58'},
+{id:'r1-label',t:'R1',q:'Formato de una <b>etiqueta de transición</b> en Stateflow.',a:'<code>evento[condición]{acción de condición}/acción de transición</code>. La acción de condición se ejecuta apenas la condición es verdadera; la de transición, recién cuando se valida todo el camino.',s:'U1 p. 63'},
+// ---------- lotes 2 y 3 ----------
+{"id": "p1-hmi", "t": "P1", "q": "Función de la <b>HMI / SCADA</b> en el diagrama de automatización.", "a": "Interfaz con el usuario: <b>comandos y consignas</b>, monitoreo y supervisión, <b>registro de datos y alarmas</b>.", "s": "Ficha P1 · U1 p. 9–10"},
+{"id": "p1-planta", "t": "P1", "q": "¿Cómo describe el profe a la <b>planta</b>? (3 adjetivos)", "a": "Proceso físico a controlar: sistema dinámico <b>multivariable (MIMO)</b>, <b>híbrido</b> (estados continuos + discretos) y <b>complejo</b>.", "s": "Ficha P1 · U1 p. 9"},
+{"id": "p1-sa", "t": "P1", "q": "<b>Sensores</b> vs <b>actuadores</b>: función de cada uno.", "a": "Sensores: <b>miden las salidas</b> de la planta y generan la realimentación. Actuadores: convierten las señales de control en <b>acción sobre las entradas manipuladas</b> de la planta.", "s": "Ficha P1 · U1 p. 9–10"},
+{"id": "p1-ctrl", "t": "P1", "q": "<b>Controlador automático</b>: qué es y cuál es el objetivo de las funciones de control.", "a": "El PLC o PAC (hardware + software): procesador digital, memoria, comunicaciones y E/S. Objetivo: el <b>desempeño en condiciones normales de operación</b>, con control supervisor (nivel 1) + regulatorio (nivel 2).", "s": "Ficha P1 · U1 p. 10"},
+{"id": "p1-niv", "t": "P1", "q": "Los <b>niveles 0, 1 y 2</b>: una frase para cada uno.", "a": "<b>0 · Seguridad</b>: proteger, llevar a estado seguro. <b>1 · Supervisor</b>: autómata discreto por eventos (FSM): modos, diagnóstico, fallas. <b>2 · Regulatorio</b>: lazo cerrado continuo (FBK o FFW), digital con datos muestreados.", "s": "Ficha P1 · U1 p. 10"},
+{"id": "p1-obj", "t": "P1", "q": "Objetivo de las funciones de <b>control</b> vs las de <b>seguridad</b>.", "a": "Control: <b>desempeño</b> en condiciones normales de operación. Seguridad: <b>protección</b>, llevar la planta a un <b>estado seguro</b> ante fallas.", "s": "Ficha P1 · U1 p. 10"},
+{"id": "p1-sis", "t": "P1", "q": "¿Qué es un <b>sistema independiente de seguridad</b> (SIS)?", "a": "Dispositivos <b>externos</b> al PLC de control: cadena cableada de contactos de seguridad o <b>relé maestro de seguridad</b>, fail-safe y redundante. Vigila variables sensibles y hace la <b>parada de emergencia</b>.", "s": "Ficha P1 · U2 p. 23"},
+{"id": "p1-int", "t": "P1", "q": "¿Qué es un sistema de seguridad <b>integrado</b> (intrínsecamente seguro)?", "a": "Un <b>PLC de seguridad</b> (Safety / Fail-Safe, IEC 61508 e IEC 61131-6) que hace control + seguridad, con <b>redundancia</b> y <b>diagnóstico</b> de sus fallos internos.", "s": "Ficha P1 · U2 p. 24"},
+{"id": "p1-conv", "t": "P1", "q": "Seguridad <b>convencional</b> vs <b>integrada</b>: una ventaja y una desventaja de cada una.", "a": "Convencional (PLC de control + Safety PLC aparte): <b>independencia</b>, pero duplica redes y cableado. Integrada (un solo Safety PLC, red compartida tipo PROFIsafe): <b>más barata</b> y simple, pero todo depende del mismo equipo.", "s": "Ficha P1 · U2 p. 26–27"},
+{"id": "p1-cad", "t": "P1", "q": "Cadena de imperfecciones: los <b>4 términos en orden</b>.", "a": "<b>Defecto</b> (contacto gastado) → <b>fallo</b> (no cierra) → <b>error</b> (el contactor no responde a la orden) → <b>avería</b> (la bomba no arranca: el sistema no cumple su función).", "s": "Ficha P1 · U2 p. 21"},
+{"id": "p1-red", "t": "P1", "q": "<b>Redundancia</b> como medida de seguridad: ¿qué se duplica y para qué?", "a": "<b>CPU</b> de respaldo (misión crítica o donde parar cuesta mucho) y <b>E/S críticas</b> (más observación y control del proceso).", "s": "Ficha P1 · U2 p. 22"},
+{"id": "p1-porq", "t": "P1", "q": "¿Por qué la seguridad no se deja solo en manos del <b>programa de control</b>?", "a": "Porque si falla el propio controlador (se cuelga, falla la CPU) la planta quedaría sin protección. Por eso: watchdog, cadenas cableadas independientes o PLC de seguridad certificados.", "s": "Ficha P1 · repreguntas"},
+{"id": "p1-norm", "t": "P1", "q": "Normas de seguridad funcional que cita el profe.", "a": "<b>IEC 61508</b> (general), IEC 62061, ISO 13849-1, NFPA 79; para accionamientos, IEC 61800-5-2. Para PLC de seguridad, IEC 61131-6.", "s": "Ficha P1 · U2 p. 26–27"},
+{"id": "p4-def", "t": "P4", "q": "Definición de <b>controlador programable (PLC)</b> según IEC 60050.", "a": "\"Controlador basado en <b>microprocesador</b>, con una <b>memoria programable</b> para el almacenamiento interno de <b>instrucciones definidas por el usuario</b>\" (IEC 60050, 351-56-25).", "s": "Ficha P4/P5 · U2 p. 9 y 18"},
+{"id": "p4-car", "t": "P4", "q": "Nombrá <b>4 características</b> principales de un PLC.", "a": "Hecho para <b>ambiente industrial</b> (IP, calor, humedad, vibración, EMI/EMC) · E/S digitales y analógicas, locales o distribuidas · <b>memoria programable</b> (lógica, temporización, conteo, cálculo) · <b>tiempo real</b> (tareas periódicas o por evento) · compacto o modular.", "s": "Ficha P4/P5 · U2 p. 9 y 13"},
+{"id": "p4-amb", "t": "P4", "q": "<b>Ámbito natural</b> de aplicación del PLC.", "a": "Automatización industrial de <b>máquinas</b> (seriadas, cambian poco: PLC compacto) y de <b>procesos</b> (a medida, cambian en su vida útil: PLC modular).", "s": "Ficha P4/P5 · U2 p. 5"},
+{"id": "p4-trk", "t": "P4", "q": "Figura 1 (estructura funcional): el <b>truco espacial</b> para ubicar cada función.", "a": "Abajo la máquina → <b>interfaz de E/S</b>. Arriba otros sistemas → <b>comunicación</b>. Derecha operador y programador → <b>HMI</b> y <b>programación</b>. Izquierda la red eléctrica → <b>fuente</b>. Centro → <b>procesamiento (CPU)</b>.", "s": "Ficha P4/P5 (mnemotecnia propia)"},
+{"id": "p4-cpu", "t": "P4", "q": "¿Qué hace el <b>procesamiento de señales (CPU)</b> en la Figura 1?", "a": "Ejecuta el <b>programa de aplicación</b> sobre las señales de los sensores y los datos guardados, y genera las señales a los actuadores. Incluye el <b>sistema operativo</b> y las <b>memorias</b> de programa y de datos (imagen de E/S).", "s": "Ficha P4/P5 · IEC 61131-1"},
+{"id": "p4-hw", "t": "P4", "q": "<b>Modelo de hardware</b>: las 3 partes físicas.", "a": "<b>Unidad principal</b> (memoria y procesador, módulos de E, S y comunicación, fuente) · <b>estaciones remotas de E/S</b> (periferia descentralizada) · <b>periféricos</b> (programación, HMI).", "s": "Ficha P4/P5 · IEC 61131-1"},
+{"id": "p4-fh", "t": "P4", "q": "¿Qué diferencia hay entre <b>estructura funcional</b> y <b>modelo de hardware</b>?", "a": "La funcional dice <b>qué funciones</b> hay y con quién se comunica cada una. El de hardware dice en <b>qué equipos físicos</b> se implementan.", "s": "Ficha P4/P5 · repreguntas"},
+{"id": "p4-start", "t": "P4", "q": "Arranque <b>cold</b>, <b>warm</b> y <b>hot</b>.", "a": "Cold: reinicializa <b>todo</b>. Warm: arranca desde <b>datos remanentes</b> predefinidos. Hot: <b>no reinicializa</b> nada.", "s": "Ficha P4/P5 · U2 p. 13"},
+{"id": "p4-pc", "t": "P4", "q": "¿Por qué un PLC y no una PC común?", "a": "Ambiente industrial (IP, vibración, EMI/EMC, temperatura), <b>tiempo real</b>, E/S industrial integrada, fácil integración y mantenimiento. (Existe la PC industrial con Soft PLC.)", "s": "Ficha P4/P5 · U2 p. 9"},
+{"id": "p5-mnem", "t": "P5", "q": "Mnemotecnia de la jerarquía del modelo de software.", "a": "<b>\"CON REcursos, TAreas PROgramo\"</b> → Configuración ⊃ Recurso ⊃ Tarea → Programa ⊃ FB.", "s": "Ficha P4/P5"},
+{"id": "p5-conf", "t": "P5", "q": "¿Qué es la <b>configuración</b>?", "a": "El nivel máximo: <b>todo el sistema de control</b>. Contiene uno o más recursos, variables globales, rutas de acceso y tareas.", "s": "Ficha P4/P5 · IEC 61131-3"},
+{"id": "p5-rec", "t": "P5", "q": "¿Qué es un <b>recurso</b> y cuándo no se dibuja?", "a": "Una <b>CPU o procesador lógico</b> capaz de ejecutar programas. Con un solo recurso <b>no se explicita</b>.", "s": "Ficha P4/P5 · U2 p. 16"},
+{"id": "p5-cds", "t": "P5", "q": "En CODESYS, ¿qué es cada cosa? Application, MainTask, PLC_PRG, <code>T9 : TON</code>.", "a": "Application = <b>recurso</b> · MainTask = <b>tarea</b> · PLC_PRG = <b>programa</b> · T9 : TON = <b>instancia de FB</b>.", "s": "Ficha P4/P5 (tu Garaje)"},
+{"id": "p5-dir", "t": "P5", "q": "¿Qué es una variable <b>directamente representada</b>? Ejemplos.", "a": "Una variable ligada a una <b>dirección física</b> de E/S o memoria: <code>%IX0.0</code> entrada, <code>%QX0.0</code> salida, <code>%MX</code> marca.", "s": "Ficha P4/P5"},
+{"id": "p5-extra", "t": "P5", "q": "Además de recursos, tareas y programas, ¿qué más completa la Figura 2?", "a": "Variables <b>globales</b> y <b>directamente representadas</b>, <b>rutas de acceso</b> (comunicación con otras configuraciones) y <b>funciones de comunicación</b> (IEC 61131-5).", "s": "Ficha P4/P5 · IEC 61131-3"},
+{"id": "p5-fig3", "t": "P5", "q": "Figura 3: ¿qué son las <b>tres columnas</b>?", "a": "<b>Elementos de librería</b> (lo que ya existe) → <b>producciones</b> (declaraciones que escribe el programador en algún lenguaje) → <b>elementos derivados</b> (lo nuevo: tipos, funciones, FB, programas, configuración).", "s": "Ficha P4/P5 · IEC 61131-3"},
+{"id": "p5-leng", "t": "P5", "q": "Los lenguajes de IEC 61131-3 y de qué tipo es cada uno.", "a": "Gráficos: <b>LD</b> (Ladder) y <b>FBD</b>. Textuales: <b>ST</b> (tipo Pascal) e <b>IL</b> (tipo ensamblador, obsoleto). Estructurador: <b>SFC</b>.", "s": "Ficha P4/P5"},
+{"id": "p5-oop", "t": "P5", "q": "¿Qué agrega la <b>Edición 3 (2013)</b> de IEC 61131-3?", "a": "<b>Programación orientada a objetos</b>: clases, métodos, interfaces (encapsulamiento), <b>herencia</b> y polimorfismo. La Ed. 2 (2003) era estructurada.", "s": "Ficha P4/P5 · U2 p. 46"},
+{"id": "p6-rec", "t": "P6", "q": "Los <b>4 bloques</b> de la receta GRAFCET → ST, en orden.", "a": "(1) <b>Declaración</b> (E, S, <code>Etapa : INT</code>, timers, flancos). (2) <b>Flancos y timers</b>, siempre, fuera del CASE. (3) <b>CASE Etapa OF</b>: transiciones y acciones memorizadas. (4) <b>Salidas</b>: <code>Salida := (Etapa = n)</code>.", "s": "Ficha P6"},
+{"id": "p6-while", "t": "P6", "q": "¿Por qué no se usa <b>WHILE</b> para esperar una entrada?", "a": "Por el <b>ciclo de scan</b>: las entradas se leen al principio del ciclo. Adentro del WHILE la entrada nunca cambia, el ciclo no termina y salta el <b>watchdog</b>.", "s": "Ficha P6"},
+{"id": "p6-ton", "t": "P6", "q": "¿Por qué el <b>TON</b> se llama fuera del CASE?", "a": "Si solo se llama dentro de un caso, al cambiar de etapa deja de ejecutarse y <b>no se resetea</b>: la próxima vez puede dar Q enseguida. Con <code>T(IN := (Etapa = n))</code> en cada ciclo arranca al entrar y se resetea al salir.", "s": "Ficha P6"},
+{"id": "p6-5s", "t": "P6", "q": "Traducí la receptividad <code>5s/X3</code> a ST.", "a": "<code>T5(IN := (Etapa = 3), PT := T#5S);</code> antes del CASE, y en el caso 3: <code>IF T5.Q THEN Etapa := …; END_IF</code>.", "s": "Ficha P6"},
+{"id": "p6-rt", "t": "P6", "q": "¿Para qué sirve <b>R_TRIG</b> y cómo se usa?", "a": "Detecta el <b>flanco de subida</b>: <code>rt(CLK := Boton);</code> y <code>rt.Q</code> vale TRUE <b>un solo ciclo</b>. Evita que un pulsador apretado haga avanzar varias etapas.", "s": "Ficha P6"},
+{"id": "p6-mem", "t": "P6", "q": "¿Dónde va una acción <b>memorizada</b> (<code>↑ C := C+1</code>) en ST?", "a": "Dentro del IF de la transición que <b>activa</b> la etapa, junto con <code>Etapa := n</code>. Así se ejecuta una sola vez.", "s": "Ficha P6"},
+{"id": "p6-cont", "t": "P6", "q": "¿Dónde va una acción <b>continua</b> en ST y por qué ahí?", "a": "Fuera del CASE, al final: <code>Motor := (Etapa = 1) OR (Etapa = 3);</code>. Se apaga sola al salir de la etapa.", "s": "Ficha P6"},
+{"id": "p6-sel", "t": "P6", "q": "¿Cómo se escribe una <b>selección (divergencia O)</b> en el CASE?", "a": "En el caso de esa etapa, <code>IF … ELSIF …</code> con receptividades <b>excluyentes</b>.", "s": "Ficha P6 · Problemas"},
+{"id": "p6-par", "t": "P6", "q": "Ecuación de etapa para GRAFCET con <b>paralelismo</b>.", "a": "<code>Xi := (Xi AND NOT t_sale) OR t_entra;</code> Primero se calculan <b>todas</b> las transiciones y después <b>todas</b> las etapas.", "s": "Ficha P6"},
+{"id": "p6-r5", "t": "P6", "q": "En esa ecuación, ¿qué pasa si <code>t_sale</code> y <code>t_entra</code> son 1 a la vez?", "a": "Da 1: <b>la activación gana</b> (Regla 5).", "s": "Ficha P6"},
+{"id": "p6-conv", "t": "P6", "q": "<b>Convergencia Y</b>: dónde va la transición y para qué las etapas de espera.", "a": "La transición va <b>después</b> de la doble línea y se valida con <b>todas</b> las etapas anteriores activas. Cada rama termina en una <b>etapa de espera</b> sin acción; la receptividad puede ser <code>= 1</code>.", "s": "Problemas · problema 3"},
+{"id": "p6-q", "t": "P6", "q": "Calificadores de acción SFC: <b>N, S, R, P, D, L</b>.", "a": "<b>N</b> no memorizada · <b>S / R</b> set / reset memorizado · <b>P</b> pulso (una vez al activarse) · <b>D</b> retardada · <b>L</b> limitada en el tiempo.", "s": "Ficha P6 · IEC 61131-3"},
+{"id": "p6-nc", "t": "P6", "q": "Motor FWD/REV: ¿por qué PARADA y TÉRMICO son contactos <b>NC</b>?", "a": "<b>Falla segura</b>: un cable cortado se lee como 0 y el motor para solo.", "s": "Problemas · problema 2 · U1 p. 47"},
+{"id": "p6-inv", "t": "P6", "q": "Motor FWD/REV: ¿por qué <b>no</b> hay transición de avance a retroceso?", "a": "La especificación pide motor <b>desconectado</b> para arrancar: hay que pasar por la etapa 0 (PARADA).", "s": "Problemas · problema 2 · U1 p. 95"},
+{"id": "p6-flp", "t": "P6", "q": "Mesa giratoria: ¿por qué se para con <code>↑p</code> y no con <code>p</code>?", "a": "Al empezar a girar, <code>p</code> todavía vale 1: con el nivel pararía enseguida. El flanco espera la <b>próxima</b> posición.", "s": "Problemas · problema 3"},
+{"id": "r1-harel", "t": "R1", "q": "La <b>fórmula</b> de Harel para statecharts.", "a": "<code>statecharts = state-diagrams + depth + orthogonality + broadcast-communication</code>: jerarquía, concurrencia y difusión de eventos.", "s": "Temas de riesgo · Harel 1987 p. 2"},
+{"id": "r1-super", "t": "R1", "q": "¿Qué es un <b>superestado</b>?", "a": "Un estado que <b>contiene subestados</b> (jerarquía). Una transición que sale del superestado sale de <b>cualquiera</b> de sus subestados.", "s": "Temas de riesgo · U1 p. 58"},
+{"id": "r1-acc", "t": "R1", "q": "Acciones de estado en Stateflow.", "a": "<code>entry</code>: al entrar · <code>during</code>: mientras está activo · <code>exit</code>: al salir · <code>on evento</code>: ante un evento.", "s": "Temas de riesgo · U1 p. 58–63"},
+{"id": "r1-sfeq", "t": "R1", "q": "¿Cómo se escribe en Stateflow una acción <b>continua</b> de GRAFCET y un <b>timer</b> <code>5s/X5</code>?", "a": "Continua: par <code>entry: A = 1</code> / <code>exit: A = 0</code>. Timer: <code>after(5, sec)</code>.", "s": "Temas de riesgo (tu práctica de la prensa)"},
+{"id": "r1-flow", "t": "R1", "q": "Variables <b>flow</b> vs <b>jump</b> en un sistema híbrido.", "a": "Flow: continuas, <b>fluyen</b> en el tiempo. Jump: discretas, <b>saltan</b> ante eventos.", "s": "Temas de riesgo · U1 p. 48"},
+{"id": "r1-ter", "t": "R1", "q": "El <b>termostato</b> como autómata híbrido: modos, dinámica y conmutación.", "a": "Modos <b>ON</b> y <b>OFF</b>, cada uno con su ecuación de temperatura. Pasa a OFF si <code>T &gt; Tc + Δ</code> y a ON si <code>T &lt; Tc − Δ</code>. La banda ±Δ es la <b>histéresis</b>.", "s": "Temas de riesgo · U1 p. 63–64 y 90–92"},
+{"id": "r1-petri", "t": "R1", "q": "<b>Red de Petri</b>: elementos y cuándo está habilitada una transición.", "a": "Lugares (círculos con marcas), transiciones (barras) y arcos. Habilitada si <b>todos sus lugares de entrada tienen marca</b>. Al dispararse quita una marca de cada entrada y pone una en cada salida.", "s": "Temas de riesgo · Murata 1989"},
+{"id": "r1-pg", "t": "R1", "q": "Relación <b>Petri ↔ GRAFCET</b>.", "a": "Etapa ≈ lugar · etapa activa ≈ lugar marcado · transición validada ≈ habilitada. GRAFCET toma la idea de las Redes de Petri.", "s": "Temas de riesgo"},
+{"id": "r2-clas", "t": "R2", "q": "Los <b>3 métodos clásicos</b> de diseño (U3).", "a": "<b>Combinacional</b> (tabla de verdad), <b>emulación de biestables SR</b> y <b>emulación del diagrama de estados</b>.", "s": "Temas de riesgo · Resumen P1 p. 9–10"},
+{"id": "r2-sr", "t": "R2", "q": "Emulación de biestables SR: orientado a las <b>salidas</b> vs a los <b>estados internos</b>.", "a": "A las salidas: cada salida que depende de la secuencia va con un SR. A los estados internos: se definen <b>marcas internas</b> con SR y las salidas salen de ellas.", "s": "Temas de riesgo · Resumen P1 p. 9"},
+{"id": "r2-srx", "t": "R2", "q": "¿Por qué el método de biestables SR <b>no escala</b>?", "a": "Es de <b>prueba y error</b>: con muchas etapas se pierde la visión de la secuencia y cuesta verificar y mantener.", "s": "Temas de riesgo"},
+{"id": "r2-emu", "t": "R2", "q": "<b>Emulación del diagrama de estados</b>: cómo es y ventajas.", "a": "Cada estado es una marca (o un valor de <code>Etapa</code>) y cada transición una condición. Es <b>sistemático</b>, escalable, fácil de mantener y documentar, y va directo a SFC o Ladder.", "s": "Temas de riesgo · Resumen P1 p. 10"},
+{"id": "r2-comp", "t": "R2", "q": "Los 3 métodos para <b>sistemas complejos</b>.", "a": "<b>Descomposición jerárquica</b> (planta → subsistema → módulo → tarea → FB), <b>partición en fases</b> (<code>CASE Fase OF</code>) y <b>SFC</b>.", "s": "Temas de riesgo · Resumen P1 p. 10–11"},
+{"id": "r2-fases", "t": "R2", "q": "Fases en ST vs SFC.", "a": "Fases en ST: compacto y cómodo para cálculo, pero la secuencia no se ve y el paralelismo se arma a mano. SFC: gráfico, normalizado, muestra la etapa activa online y tiene paralelismo nativo.", "s": "Temas de riesgo (síntesis)"},
+{"id": "r2-mbd", "t": "R2", "q": "¿Qué es <b>MBD</b> y cuáles son las dos formas de llegar al PLC?", "a": "Diseño basado en modelos: controlador + modelo de planta en Stateflow/Simulink, <b>simulados</b> antes de implementar. Al PLC se llega <b>a mano</b> (traducir a ST/SFC) o con <b>generación automática</b> de código IEC 61131-3.", "s": "Temas de riesgo · programa U3-B"},
+{"id": "r2-gemma", "t": "R2", "q": "<b>GEMMA</b>: qué es y sus 3 familias.", "a": "Guía de <b>modos de marcha y parada</b>. Familias <b>A</b> (paradas), <b>D</b> (fallas) y <b>F</b> (funcionamiento).", "s": "Temas de riesgo · ficha GEMMA"},
+{"id": "r2-macro", "t": "R2", "q": "<b>Macroetapa</b> M*: qué es.", "a": "Representa una parte detallada (su expansión) entre una etapa de entrada <b>E*</b> y una de salida <b>S*</b>. La transición que sigue a M* se valida recién con S* activa.", "s": "Temas de riesgo · U1 p. 85"},
+{"id": "r2-forz", "t": "R2", "q": "<b>Forzado</b> vs <b>encapsulamiento</b>.", "a": "Forzado: una etapa superior <b>impone una situación</b> a un GRAFCET parcial, que queda congelado. Encapsulamiento: el parcial vive <b>adentro</b> de una etapa encapsulante X*: se activa con ella y se apaga cuando ella se desactiva.", "s": "Temas de riesgo · U1 p. 86–87"},
+// ---------- Fallos (salen del registro de fallos) ----------
+{"id": "fx-p3-def", "t": "Fallos", "q": "Definición de GRAFCET con las palabras del profe. (En tu hoja escribiste \"etapa secuencial\": ¿qué va?)", "a": "Lenguaje gráfico de <b>especificación</b> para la descripción funcional del comportamiento lógico <b>determinista</b> de la <b>parte secuencial</b> de sistemas de automatización y control (IEC 60848). \"Etapa\" no: en GRAFCET es un componente.", "s": "Hoja P3 del 27/09 · U1 p. 77"},
+{"id": "fx-p3-trans", "t": "Fallos", "q": "¿Qué indica una <b>transición</b>? (Escribiste \"posibilidad de unión entre estados\".)", "a": "La posibilidad de <b>evolución</b> entre dos o más <b>etapas</b>.", "s": "Hoja P3 del 27/09 · U1 p. 79"},
+{"id": "fx-p3-franq", "t": "Fallos", "q": "Transición validada y con receptividad verdadera: ¿cómo se llama ese \"estado\" y qué sinónimos usa el profe?", "a": "<b>Franqueable</b> = ejecutable = despejable. Los tres: invalidada → validada (habilitada) → franqueable. Se franquea inmediatamente (tiempo nulo).", "s": "Hoja P3 del 27/09 · U1 p. 79–80"},
+{"id": "fx-p3-enl", "t": "Fallos", "q": "El enunciado pide los \"estados\" de cada componente. ¿Qué escribís para el <b>enlace dirigido</b>?", "a": "Que <b>no tiene estado</b>: indica el camino de evolución posible E→T o T→E. Es una regla de sintaxis.", "s": "Hoja P3 del 27/09 · U1 p. 79"},
+{"id": "fx-p3-rec", "t": "Fallos", "q": "<b>Receptividad</b>: sus 2 \"estados\" y de qué puede estar hecha.", "a": "<b>Falsa o verdadera.</b> Puede ser un <b>evento</b> (flanco ↑a / ↓a) o el resultado de una expresión booleana de variables de <b>entrada</b> o <b>internas</b> (incluido Xi de otra etapa). También tiempo: <code>5s/X5</code>.", "s": "Hoja P3 del 27/09 · U1 p. 79 y 82"},
+{"id": "fx-p3-accfrase", "t": "Fallos", "q": "La frase exacta del profe para acción <b>continua</b> vs <b>memorizada</b>.", "a": "Continua = asignación <b>según estado</b>. Memorizada = asignación <b>según evento</b>.", "s": "Hoja P3 del 27/09 · U1 p. 79"},
+{"id": "fx-p3-acctipos", "t": "Fallos", "q": "Nombrá las variantes de acción: 4 continuas y 3 memorizadas.", "a": "Continuas: simple, <b>condicional</b>, <b>retardada</b> (<code>t/Xi</code>), <b>limitada</b> en el tiempo. Memorizadas: al <b>activarse</b> la etapa (↑), al <b>desactivarse</b> (↓), ante un <b>evento</b>.", "s": "Hoja P3 del 27/09 · U1 p. 82 · IEC 60848"},
+{"id": "fx-p3-ini", "t": "Fallos", "q": "<b>Etapa inicial</b>: cómo se dibuja y qué pide la Regla 1.", "a": "Doble recuadro. Regla 1: la situación inicial es el conjunto de etapas activas al energizar el controlador, y hay que elegirla <b>segura</b>.", "s": "Hoja P3 del 27/09 · U1 p. 80"},
+{"id": "fx-p3-r2", "t": "Fallos", "q": "Regla 2: ¿en qué <b>tiempo</b> se franquea una transición y qué dos condiciones tiene que cumplir? (Escribiste \"tiempo no nulo\".)", "a": "En tiempo <b>nulo</b>: se despeja inmediatamente. Condiciones: <b>validada</b> (todas las etapas <b>inmediatamente</b> precedentes activas) y receptividad <b>verdadera</b>.", "s": "Hoja P3 b) del 27/09 · U1 p. 80"},
+{"id": "fx-p3-r4", "t": "Fallos", "q": "Regla 4: ¿qué agrega el profe entre paréntesis y qué consecuencia tiene en una selección O?", "a": "\"Consistencia en t\": cambio instantáneo y completo de la situación original a la nueva, <b>sin situaciones intermedias</b>. Consecuencia: en una selección las receptividades tienen que ser <b>excluyentes</b>; si no, se franquean las dos ramas a la vez.", "s": "Hoja P3 b) del 27/09 · U1 p. 80 · ficha P3"},
+{"id": "fx-p3-r1", "t": "Fallos", "q": "Regla 1: ¿\"se recomienda\" que la situación inicial sea segura? ¿Puede haber más de una etapa inicial?", "a": "El profe lo pide como obligación: <b>\"elegir situación inicial SEGURA\"</b>. La situación inicial es el <b>conjunto</b> de etapas activas al energizar el controlador, así que puede haber más de una etapa inicial.", "s": "Hoja P3 b) del 27/09 · U1 p. 80"},
+{"id": "fx-p1-wd", "t": "Fallos", "q": "<b>Watchdog</b>: ¿quién le manda el \"pulso de vida\" a quién, y qué pasa si se corta? (Escribiste \"un pulso que alimenta la CPU\".)", "a": "Es un <b>circuito interno de vigilancia de la CPU</b> que manda una señal de <b>pulso de vida</b> (heartbeat) <b>al sistema de protección o de emergencia</b>. Si la CPU o el programa se cuelgan, el pulso se corta y la protección lleva la planta a estado seguro (o resetea). El pulso sale de la CPU, no la alimenta.", "s": "Hoja P1 del 27/09 · U2 p. 22"},
+{"id": "fx-p1-red", "t": "Fallos", "q": "¿<b>Redundancia de CPU</b> es tener una CPU dedicada a la seguridad? (Así lo escribiste.)", "a": "No. Redundancia de CPU = una <b>CPU de respaldo</b> que toma el control si falla la principal (sistemas de misión crítica o de alto costo de parada). La CPU o el PLC <b>dedicado a seguridad</b> es otra medida: el sistema de seguridad (separado o integrado).", "s": "Hoja P1 del 27/09 · U2 p. 22–24"},
+{"id": "fx-p1-es", "t": "Fallos", "q": "<b>Redundancia y protección de E/S</b>: ¿qué es y para qué sirve?", "a": "Duplicar (y proteger) las <b>entradas y salidas críticas</b>, para tener más observación y más control del proceso aunque falle un canal.", "s": "Hoja P1 del 27/09 · U2 p. 22"},
+{"id": "fx-p1-6med", "t": "Fallos", "q": "Nombrá las <b>6 medidas</b> de seguridad del profe, de adentro (CPU) hacia afuera. (En la hoja pusiste 2.)", "a": "1 <b>Watchdog</b> · 2 <b>Redundancia de CPU</b> · 3 <b>Redundancia y protección de E/S</b> · 4 <b>Diagnóstico y detección de fallos</b> · 5 <b>Dispositivos de seguridad externos</b> (cadena de contactos cableada, relé de seguridad) · 6 <b>Seguridad funcional integrada</b> (PLC de seguridad, IEC 61508 / 61131-6).", "s": "Hoja P1 del 27/09 · U2 p. 22"},
+{"id": "fx-p1-indep", "t": "Fallos", "q": "¿La seguridad es <b>siempre</b> independiente del controlador? (Así lo escribiste.)", "a": "No siempre. Puede ser <b>separada</b> (cadena cableada, relé de seguridad o Safety PLC aparte) o <b>integrada</b>: un solo PLC de seguridad que hace control y seguridad, con redundancia y diagnóstico.", "s": "Hoja P1 del 27/09 · U2 p. 23–27"},
+{"id": "fx-p1-cons", "t": "Fallos", "q": "<b>Consigna</b> vs <b>señal de control</b>: ¿de dónde a dónde va cada una? (Usaste \"consigna\" para las dos.)", "a": "La <b>consigna</b> (setpoint) va de la <b>HMI al controlador</b>. Del <b>controlador a los actuadores</b> van las <b>señales de control</b>, y los actuadores actúan sobre las entradas manipuladas de la planta.", "s": "Hoja P1 del 27/09 · U1 p. 9–10"},
+{"id": "fx-p1-ctrl", "t": "Fallos", "q": "En tu hoja el controlador \"contiene los estados de la planta\". ¿Qué dos funciones de control cumple y con qué objetivo?", "a": "<b>Nivel 1, supervisor</b>: autómata discreto por eventos (FSM) que maneja modos de operación, diagnóstico y fallas. <b>Nivel 2, regulatorio</b>: lazo cerrado (FBK/FFW) digital con datos muestreados. Objetivo: el <b>desempeño en condiciones normales</b> de operación.", "s": "Hoja P1 del 27/09 · U1 p. 10"},
+{"id": "fx-p1-diag", "t": "Fallos", "q": "<b>Diagnóstico y detección de fallos</b>: ¿qué dos cosas hace según la slide? (En tu 2ª versión lo metiste dentro de redundancia de E/S.)", "a": "Es una medida <b>aparte</b>: <b>realimentación del estado</b> (verificar que lo ordenado ocurrió, ej. contacto auxiliar del contactor) y <b>validación</b> de señales (valores imposibles, cable cortado). Ante un fallo: alarma o estado seguro.", "s": "Hoja P1 v2 del 27/09 · U2 p. 22"},
+{"id": "fx-p1-sis", "t": "Fallos", "q": "<b>SIS</b> (sistema independiente de seguridad): las palabras clave de la slide.", "a": "Cadena de contactos cableada o <b>relé maestro</b> · <b>intrínsecamente seguro (fail-safe)</b> · <b>redundante</b> · <b>en espera activa</b> · vigila variables sensibles → <b>parada de emergencia</b> → estado seguro, sin depender del PLC.", "s": "Hoja P1 v2 del 27/09 · U2 p. 23"},
+{"id": "fx-p1-fplc", "t": "Fallos", "q": "<b>PLC de seguridad</b>: ¿para qué está certificado y qué dos tipos de funciones cumple? (Escribiste \"certificado para detectar fallos\".)", "a": "Certificado para cumplir <b>requisitos de seguridad</b> (IEC 61508, IEC 61131-6: niveles de reducción de riesgo). Cumple <b>funciones de control + funciones de seguridad ante averías</b>: detecta fallos internos con redundancia y diagnóstico.", "s": "Hoja P1 v2 del 27/09 · U2 p. 24 y 26"},
+{"id": "fx-p2-def", "t": "Fallos", "q": "Definí <b>FSM</b> con las 4 palabras clave. (Te quedó \"máquina abstracta secuencial de estados discretos finitos\".)", "a": "Máquina abstracta <b>secuencial</b> que modela un sistema de <b>estados discretos</b> activados por <b>eventos</b> (sistema <b>reactivo</b>). Secuencial = tiene <b>memoria</b>: la salida depende de las entradas actuales y de la secuencia anterior, guardada en el estado. Estados en número finito.", "s": "Hoja P2 del 28/09 · U1 p. 50–51"},
+{"id": "fx-p2-acc", "t": "Fallos", "q": "Componentes de una FSM: ¿qué son las <b>acciones</b>? (Escribiste \"secuencias\".)", "a": "<b>Operaciones (salidas)</b> que se realizan mientras el sistema está en un estado (Moore) o al producirse una transición (Mealy).", "s": "Hoja P2 del 28/09 · tu Resumen Parcial 1, p. 2"},
+{"id": "fx-p2-ev", "t": "Fallos", "q": "Componentes de una FSM: ¿qué son los <b>eventos o condiciones</b>? (Lo dejaste en blanco.)", "a": "Sucesos, entradas o valores de variables que <b>disparan las transiciones</b>. En la tupla es E: conjunto finito de <b>eventos asincrónicos</b>. El evento provoca la transición si la condición (si la hay) es verdadera.", "s": "Hoja P2 del 28/09 · U1 p. 51"},
+{"id": "fx-p2-sinc", "t": "Fallos", "q": "Moore vs Mealy: ¿qué palabras del profe describen <b>cuándo</b> cambia la salida?", "a": "Moore: forma <b>demorada</b>, <b>sincrónica</b> con el cambio de estado (las entradas influyen <b>indirectamente</b>). Mealy: forma <b>inmediata</b>, <b>asincrónica</b>, por <b>transferencia directa</b> de entradas a salidas.", "s": "Hoja P2 del 28/09 · U1 p. 52–54 · tu Resumen P1, p. 4–5"},
+{"id": "fx-p2-fis", "t": "Fallos", "q": "¿Una FSM modela <b>sistemas físicos</b>? (Así lo pusiste en la hoja 2.)", "a": "No. Modela sistemas de estados <b>discretos activados por eventos</b> (DEDS, simbólicos, reactivos). Los <b>físicos</b> son los de estados <b>continuos</b>, activados por tiempo.", "s": "Hoja P2 v2 del 28/09 · U1 p. 41–43 y 51"},
+{"id": "fx-p2-q0", "t": "Fallos", "q": "En el grafo de una FSM, ¿cómo se marca el <b>estado inicial</b>? (En tu Small Machine faltó.)", "a": "Con una <b>flecha entrante sin origen</b> sobre ese estado, y en la tupla <b>q0 = I</b>.", "s": "Hoja P2 v2 del 28/09 · U1 p. 51 y 53"},
+{"id": "fx-p2-reg", "t": "Fallos", "q": "En el diagrama de bloques de Moore/Mealy, ¿qué es el bloque <b>reg</b> y qué es el triangulito de abajo?", "a": "El <b>registro de estado</b>: la memoria (biestables) que guarda el estado actual X(n). El triangulito es la entrada de <b>reloj</b>: en cada flanco carga el próximo estado X(n+1) = f(X(n), u) que calculó la lógica combinacional. Su salida vuelve a f (realimentación del estado) y va a la lógica de salidas g.", "s": "U1 p. 54"},
+{"id": "fx-p4-obed", "t": "Fallos", "q": "PLC, característica \"obedece\" (memoria programable): ¿qué 4 cosas puede hacer? (En tu hoja pusiste solo \"programable por el usuario\".)", "a": "Lógica <b>combinacional y secuencial</b>, <b>temporización</b>, <b>conteo</b> y <b>cálculo</b>. (Pensá en AND/OR, TON, CTU y ADD.)", "s": "Hoja P4 del 28/09 · U2 p. 9"},
+{"id": "fx-p4-cajas", "t": "Fallos", "q": "Figura 1: ¿dónde va cada función y quién es su \"cliente\"? (Pusiste comunicación, HMI y programación en una sola caja.)", "a": "Centro: <b>CPU</b>. Abajo: <b>E/S</b> → máquina/proceso. Arriba: <b>comunicación</b> → otros sistemas (SCADA). Derecha: <b>HMI</b> → operador y <b>programación, depuración y ensayo</b> → programador. Izquierda: <b>fuente</b> ← red. Son 6 cajas separadas.", "s": "Hoja P4 del 28/09 · IEC 61131-1"},
+{"id": "fx-p4-hw", "t": "Fallos", "q": "La 4 b) pide dos cosas. ¿Cuál te faltó y cuáles son sus 3 partes?", "a": "El <b>modelo de hardware</b>: <b>unidad principal</b> (memoria y procesador, módulos de E, S y comunicación, fuente, subsistemas del fabricante), <b>estaciones remotas de E/S</b> y <b>periféricos</b>.", "s": "Hoja P4 del 28/09 · IEC 61131-1"},
+{"id": "fx-p5-var", "t": "Fallos", "q": "Figura 2: ¿qué va abajo de los recursos, que te faltó en el dibujo?", "a": "<b>Variables globales y directamente representadas</b> (%I, %Q, %M), <b>rutas de acceso</b> y la <b>función de comunicación</b> (IEC 61131-5) hacia afuera.", "s": "Hoja P5 del 28/09 · IEC 61131-3"},
+{"id": "fx-p5-com", "t": "Fallos", "q": "Figura 2: ¿el acondicionamiento de señales y los sensores/actuadores van en el modelo de software? (Así lo escribiste.)", "a": "No: eso es la <b>interfaz de E/S de la Figura 1</b>. En la Figura 2 van las <b>variables globales y directamente representadas</b> (%I, %Q, %M), las <b>rutas de acceso</b> y la <b>función de comunicación</b> (IEC 61131-5) con otros sistemas.", "s": "Hoja P5 del 29/09 · IEC 61131-3"},
+{"id": "fx-p5b-mid", "t": "Fallos", "q": "Figura 3: ¿qué va en la columna del medio (declaraciones)? (La dejaste vacía y pusiste INT, TIME.)", "a": "Lo que escribe el programador, en los <b>lenguajes</b>: funciones en IL, ST, LD, FBD; FB y programas además con elementos <b>SFC</b>; para la configuración, <b>variables globales, rutas de acceso y tareas</b>. INT y TIME son tipos <b>estándar de librería</b> (columna izquierda).", "s": "Hoja P5 del 29/09 · IEC 61131-3"}
+];
+var BOXW=[0,0,6*3600e3,24*3600e3,48*3600e3,96*3600e3]; // espera por caja (ms)
+var KEY='aycd-p1-flashcards-v1', DOC='progreso/tarjetas';
+var st={v:1,cards:{}}, db=null, mode='local', writing=false, dirty=false;
+var tags=['Fallos','P1','P2','P3','P4','P5','P6','R1','R2'], on={}; tags.forEach(function(t){on[t]=true});
+var queue=[], cur=null, sessionDone=0, forceAll=false;
+var $=function(id){return document.getElementById(id)};
+function now(){return Date.now()}
+function cs(id){return st.cards[id]||{b:1,due:0,seen:0,fails:0}}
+function loadLocal(){try{var x=JSON.parse(localStorage.getItem(KEY)||'null');if(x&&x.cards)st=x}catch(e){}}
+function saveLocal(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+function persist(){
+  saveLocal();
+  if(!db){return}
+  if(writing){dirty=true;return}
+  writing=true;
+  db.doc(DOC).set(JSON.parse(JSON.stringify(st))).then(function(){
+    writing=false; $('saveState').textContent='Progreso guardado en tu cuenta de claude.ai.';
+    if(dirty){dirty=false;persist()}
+  },function(e){
+    writing=false; $('saveState').textContent='No se pudo guardar en la cuenta ('+(e&&e.code||'error')+'); queda guardado en este navegador.';
+  });
+}
+function stats(){
+  var n=[0,0,0,0,0,0],due=0,t=now();
+  CARDS.forEach(function(c){var s=cs(c.id);n[s.b]++;if(on[c.t]&&s.due<=t)due++});
+  var h='<div class="stat big"><b>'+due+'</b><span>tocan ahora</span></div>';
+  for(var b=1;b<=5;b++)h+='<div class="stat"><b>'+n[b]+'</b><span>caja '+b+'</span></div>';
+  $('stats').innerHTML=h;
+}
+function buildQueue(){
+  var t=now();
+  queue=CARDS.filter(function(c){return on[c.t]&&(forceAll||cs(c.id).due<=t)});
+  queue.sort(function(a,b){var A=cs(a.id),B=cs(b.id);return (A.b-B.b)||(A.due-B.due)||(Math.random()-.5)});
+}
+function next(){
+  if(!queue.length){cur=null;$('card').hidden=true;$('done').hidden=false;
+    var t=now(),soon=Infinity;CARDS.forEach(function(c){if(on[c.t]){var d=cs(c.id).due;if(d>t&&d<soon)soon=d}});
+    $('doneMsg').textContent=(sessionDone?'Repasaste '+sessionDone+' tarjetas. ':'')+(soon<Infinity?'La próxima toca '+new Date(soon).toLocaleString('es-AR',{weekday:'long',hour:'2-digit',minute:'2-digit'})+'.':'');
+    stats();hard();return}
+  cur=queue.shift();$('card').hidden=false;$('done').hidden=true;
+  var s=cs(cur.id);
+  $('cTag').textContent=cur.t;$('cBox').textContent='caja '+s.b;$('cLeft').textContent=(queue.length+1)+' en la sesión';
+  $('cFront').innerHTML=cur.q;$('cBack').innerHTML=cur.a;$('cSrc').textContent='Fuente: '+cur.s;
+  $('cBack').hidden=true;$('cSrc').hidden=true;$('grade').hidden=true;$('bShow').hidden=false;$('bShow').focus();
+}
+function show(){if(!cur)return;$('cBack').hidden=false;$('cSrc').hidden=false;$('grade').hidden=false;$('bShow').hidden=true;var b=$('grade').querySelector('.g2');if(b)b.focus()}
+function grade(g){
+  if(!cur||$('grade').hidden)return;
+  var s=Object.assign({},cs(cur.id));s.seen++;
+  if(g===0){s.b=1;s.fails++;queue.splice(Math.min(3,queue.length),0,cur)}
+  else if(g===2){s.b=Math.min(5,s.b+1)}
+  s.due=now()+BOXW[s.b];s.last=now();
+  st.cards[cur.id]=s;sessionDone++;persist();stats();hard();next();
+}
+function hard(){
+  var arr=CARDS.map(function(c){return {c:c,s:cs(c.id)}}).filter(function(x){return x.s.fails>0}).sort(function(a,b){return b.s.fails-a.s.fails}).slice(0,8);
+  $('hard').innerHTML=arr.length?arr.map(function(x){return '<li><span class="chip">'+x.c.t+'</span> '+x.c.q+' <span class="small">· '+x.s.fails+' '+(x.s.fails===1?'vez':'veces')+'</span></li>'}).join(''):'<li class="small">Todavía nada: empezá a repasar.</li>';
+}
+function renderTags(){
+  $('tagBtns').innerHTML=tags.map(function(t){var n=CARDS.filter(function(c){return c.t===t}).length;return '<button type="button" class="tg" aria-pressed="'+on[t]+'" data-t="'+t+'">'+t+' <span>'+n+'</span></button>'}).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('.tg'),function(b){b.addEventListener('click',function(){var t=b.getAttribute('data-t');on[t]=!on[t];b.setAttribute('aria-pressed',on[t]);restart()})});
+}
+function restart(){buildQueue();stats();hard();next()}
+$('bShow').addEventListener('click',show);
+Array.prototype.forEach.call(document.querySelectorAll('.grade button'),function(b){b.addEventListener('click',function(){grade(+b.getAttribute('data-g'))})});
+$('allCards').addEventListener('change',function(){forceAll=this.checked;restart()});
+$('bAgain').addEventListener('click',function(){forceAll=true;$('allCards').checked=true;restart()});
+document.addEventListener('keydown',function(e){
+  if(e.target&&(e.target.tagName==='INPUT'))return;
+  if(e.key===' '&&!$('bShow').hidden&&cur){e.preventDefault();show()}
+  else if(e.key==='1')grade(0); else if(e.key==='2')grade(1); else if(e.key==='3')grade(2);
+});
+loadLocal();renderTags();restart();
+$('saveState').textContent='Progreso guardado en este navegador.';
+var useP=(window.claude&&window.claude.use)?window.claude.use('db'):Promise.resolve(null);
+useP.then(function(d){
+  if(!d){return}
+  db=d;
+  db.doc(DOC).get().then(function(snap){
+    if(snap.exists){var x=snap.data();if(x&&x.cards){st=JSON.parse(JSON.stringify(x));saveLocal();sessionDone=0;restart()}}
+    mode='db';$('saveState').textContent='Progreso sincronizado con tu cuenta de claude.ai.';
+  },function(){$('saveState').textContent='Progreso guardado en este navegador (la cuenta no respondió).'});
+},function(){});
+})();
+</script>

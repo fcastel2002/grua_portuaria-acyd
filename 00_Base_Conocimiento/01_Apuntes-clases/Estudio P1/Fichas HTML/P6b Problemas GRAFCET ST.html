@@ -1,0 +1,577 @@
+<title>Problemas GRAFCET ST</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#EEF1F0; --surface:#FFFFFF; --sunken:#E3E8E6;
+  --ink:#1A2126; --muted:#56626A; --line:#C9D1CE;
+  --blue:#1D5AA6; --blue-soft:#DCE8F6;
+  --yellow:#F2C230; --yellow-soft:#FBEFC4; --yellow-ink:#5A4300;
+  --red:#C23A2E; --red-soft:#F8DEDA;
+  --green:#2F7D4F;
+  --code-bg:#1E252B; --code-ink:#E4E9EC; --code-dim:#8FA0AB; --code-kw:#8CC4FF; --code-str:#F2C230;
+  --fs-display:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
+  --fs-body:"IBM Plex Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --fs-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#11161A; --surface:#182026; --sunken:#0D1215;
+    --ink:#E4E9EC; --muted:#9AA7AF; --line:#2E3A42;
+    --blue:#7DB2F2; --blue-soft:#1B2E45;
+    --yellow:#F2C230; --yellow-soft:#3A3113; --yellow-ink:#F7DA7A;
+    --red:#F0776B; --red-soft:#3D1D1A;
+    --green:#6FCB94;
+    --code-bg:#0B0F12; --code-ink:#E4E9EC; --code-dim:#7E8E98; --code-kw:#8CC4FF; --code-str:#F2C230;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#11161A; --surface:#182026; --sunken:#0D1215;
+  --ink:#E4E9EC; --muted:#9AA7AF; --line:#2E3A42;
+  --blue:#7DB2F2; --blue-soft:#1B2E45;
+  --yellow:#F2C230; --yellow-soft:#3A3113; --yellow-ink:#F7DA7A;
+  --red:#F0776B; --red-soft:#3D1D1A;
+  --green:#6FCB94;
+  --code-bg:#0B0F12; --code-ink:#E4E9EC; --code-dim:#7E8E98; --code-kw:#8CC4FF; --code-str:#F2C230;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--fs-body);font-size:16px;line-height:1.6;padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:980px;margin-inline:auto}
+.prose{max-width:70ch}
+h1,h2,h3{font-family:var(--fs-display);text-wrap:balance;line-height:1.1;margin:0}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3.2vw,2.15rem);font-weight:700;margin-block:0 .6rem}
+h3{font-size:1.3rem;font-weight:600;margin-block:1.6rem .4rem}
+p{margin-block:.5rem .9rem}
+a{color:var(--blue)}
+code,kbd,.mono{font-family:var(--fs-mono);font-size:.9em}
+:not(pre)>code{background:var(--sunken);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 .3em;background:var(--surface);font-size:.82em}
+.eyebrow{font-family:var(--fs-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* header */
+header.top{padding-block:40px 20px;border-bottom:3px solid var(--ink)}
+header.top .lead{font-size:1.1rem;color:var(--muted);max-width:62ch;margin-top:.8rem}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:22px}
+.level{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.level .tag{font-family:var(--fs-mono);font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.level.l1{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.level.l1 .tag{color:var(--blue)}
+.level.l2 .tag{color:var(--muted)}
+.level.l3 .tag{color:var(--red)}
+.level b{display:block;font-family:var(--fs-display);font-size:1.2rem;margin-block:2px 4px}
+.level p{margin:0;font-size:.92rem;color:var(--muted)}
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);border-bottom:1px solid var(--line);margin-inline:-16px;padding:8px 16px;overflow-x:auto;white-space:nowrap}
+nav.toc a{display:inline-block;font-size:.85rem;text-decoration:none;color:var(--ink);padding:4px 10px;border-radius:999px;border:1px solid var(--line);margin-right:6px;background:var(--surface)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--blue);color:var(--blue);outline:none}
+section{padding-block:44px 8px;border-bottom:1px solid var(--line);scroll-margin-top:52px}
+section:last-of-type{border-bottom:0}
+.sec-num{font-family:var(--fs-mono);font-size:.8rem;color:var(--blue);letter-spacing:.06em}
+/* figures */
+figure{margin:18px 0}
+figure.paper{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px;max-width:100%}
+figure.paper img{display:block;margin-inline:auto;cursor:zoom-in;height:auto}
+figure figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+figure.paper figcaption{color:#56626A}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
+.figrow figure{margin:0}
+.zoomhint{font-size:.75rem;color:var(--muted);font-family:var(--fs-mono)}
+/* tables */
+.tscroll{overflow-x:auto;margin-block:14px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--fs-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--sunken)}
+tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+/* callouts */
+.note{border-left:4px solid var(--blue);background:var(--blue-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin-block:16px}
+.warn{border-left:4px solid var(--red);background:var(--red-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin-block:16px}
+.key{border-left:4px solid var(--yellow);background:var(--yellow-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin-block:16px}
+.note p,.warn p,.key p{margin-block:.2rem .4rem}
+.note strong:first-child,.warn strong:first-child,.key strong:first-child{font-family:var(--fs-display);font-size:1.05rem}
+/* concept grid */
+.adf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-block:14px}
+.adf div{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--surface)}
+.adf .l{font-family:var(--fs-display);font-size:2rem;line-height:1;font-weight:700}
+.adf .a .l{color:var(--blue)} .adf .d .l{color:var(--red)} .adf .f .l{color:var(--green)}
+.adf p{margin:.3rem 0 0;font-size:.92rem;color:var(--muted)}
+/* diagrams */
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;color:var(--ink)}
+.diagram svg{display:block;max-width:100%;height:auto;margin-inline:auto}
+.diagram svg text{font-family:var(--fs-body);fill:currentColor}
+.diagram svg .mono{font-family:var(--fs-mono)}
+.diagram svg .dim{fill:var(--muted)}
+.diagram svg .blue{fill:var(--blue)}
+.diagram svg .red{fill:var(--red)}
+/* code */
+.code{position:relative;margin-block:12px}
+pre{background:var(--code-bg);color:var(--code-ink);font-family:var(--fs-mono);font-size:.84rem;line-height:1.55;padding:16px 16px 16px;border-radius:8px;overflow-x:auto;margin:0}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-kw)} pre .s{color:var(--code-str)}
+.code .label{font-family:var(--fs-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;display:block}
+.copy{position:absolute;right:8px;top:26px;font-family:var(--fs-mono);font-size:.72rem;background:#2B343B;color:#E4E9EC;border:1px solid #46525B;border-radius:5px;padding:3px 8px;cursor:pointer}
+.copy:hover,.copy:focus-visible{background:#3A4650;outline:2px solid var(--yellow);outline-offset:1px}
+/* steps (real sequence) */
+ol.howto{counter-reset:h;list-style:none;padding:0;margin:14px 0}
+ol.howto>li{counter-increment:h;position:relative;padding:0 0 18px 48px;border-left:2px solid var(--line);margin-left:15px}
+ol.howto>li:last-child{border-left-color:transparent}
+ol.howto>li::before{content:counter(h);position:absolute;left:-16px;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--ground);font-family:var(--fs-mono);font-size:.85rem;display:grid;place-items:center}
+ol.howto>li>b{font-family:var(--fs-display);font-size:1.15rem;display:block;line-height:1.3}
+/* details */
+details.q{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-block:8px}
+details.q summary{cursor:pointer;padding:10px 14px;font-weight:500}
+details.q summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
+details.q>div{padding:0 14px 12px;color:var(--muted)}
+details.fold{margin-block:12px}
+details.fold summary{cursor:pointer;font-weight:500;color:var(--blue)}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(10,14,17,.88);z-index:50;overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) 16px 16px;cursor:zoom-out}
+#lb img{display:block;margin:auto;max-width:none;width:min(1400px,160%);background:#fff;border-radius:4px}
+@media (max-width:700px){#lb img{width:250%}}
+footer{margin-top:40px;font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.sfcwrap{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.stepper{position:sticky;top:calc(env(safe-area-inset-top,0px) + 44px);z-index:4;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 16px;display:grid;gap:6px}
+.stepper .ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stepper button{font-family:var(--fs-body);font-size:.9rem;font-weight:500;border:1px solid var(--line);background:var(--ground);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer}
+.stepper button.primary{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.stepper button:hover{border-color:var(--blue)}
+.stepper button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stepper button:disabled{opacity:.4;cursor:default}
+.stepper .count{font-family:var(--fs-mono);font-size:.85rem;color:var(--muted);margin-left:auto}
+.stepper .row{font-size:.92rem}
+.stepper .row .lbl{font-family:var(--fs-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:inline-block;min-width:118px}
+.stepper .expl{margin:2px 0 0;font-size:.95rem}
+.chip{display:inline-block;font-family:var(--fs-mono);font-size:.82rem;padding:1px 7px;border-radius:4px;margin:1px 3px 1px 0;background:var(--sunken)}
+.chip.st{background:var(--yellow);color:#1A2126}
+.chip.ev{background:var(--red-soft);color:var(--red);font-weight:500}
+.sfc{padding:12px;overflow-x:auto;color:var(--ink)}
+.sfc svg{display:block;width:100%;max-width:760px;height:auto;margin-inline:auto}
+.sfc text{font-family:var(--fs-mono);font-size:13px;fill:currentColor}
+.sfc .lnk{stroke:currentColor;stroke-width:1.5;fill:none}
+.sfc .bar{stroke:currentColor;stroke-width:1.6}
+.sfc .st rect{fill:var(--surface);stroke:currentColor;stroke-width:1.6}
+.sfc .st .name{font-weight:500}
+.sfc .st.on rect{fill:var(--yellow);stroke:#1A2126}
+.sfc .st.on text{fill:#1A2126}
+.sfc .tok{fill:#1A2126;display:none}
+.sfc .st.on .tok{display:inline}
+.sfc .act rect{fill:var(--sunken);stroke:currentColor;stroke-width:1}
+.sfc .act.on rect{fill:var(--yellow-soft);stroke:var(--yellow);stroke-width:2}
+.sfc .act.on text{font-weight:600}
+.sfc .tr line{stroke:currentColor;stroke-width:3.5}
+.sfc .tr text{fill:var(--muted)}
+.sfc .tr.fired line{stroke:var(--red)}
+.sfc .tr.fired text{fill:var(--red);font-weight:600}
+.sfc .hint{fill:var(--muted);font-family:var(--fs-body);font-size:12px}
+
+.small{font-size:.82rem;color:var(--muted)}
+.enun{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;max-width:80ch}
+.enun .label{font-family:var(--fs-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.enun p{margin:.35rem 0}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-block:14px}
+.half{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:8px;padding:12px 16px}
+.half.blueb{border-top-color:var(--blue)} .half.greenb{border-top-color:var(--green)}
+.half .tag{font-family:var(--fs-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+.blueb .tag{color:var(--blue)} .greenb .tag{color:var(--green)}
+.half p{margin:.3rem 0} .half ul{margin:.3rem 0 0;padding-left:1.1rem}
+.pill{display:inline-block;font-family:var(--fs-mono);font-size:.76rem;padding:1px 8px;border-radius:999px;border:1px solid var(--line);margin:1px 2px;white-space:nowrap}
+.pill.on{background:var(--yellow);color:#1A2126;border-color:var(--yellow)}
+.pill.blue{color:var(--blue);border-color:var(--blue)} .pill.red{color:var(--red);border-color:var(--red)}
+.bt{color:var(--blue);font-size:.85rem} .gt{color:var(--green);font-size:.85rem}
+tr.grp td{background:var(--sunken);font-family:var(--fs-mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.diagram svg .gtxt,.diagram svg .gtxt text{fill:var(--green)}
+.diagram svg .btxt,.diagram svg .btxt text{fill:var(--blue)}
+.diagram svg .sub{font-size:11.5px}
+.diagram svg .gtxt .sub,.diagram svg .btxt .sub{fill:var(--muted)}
+.rules{display:grid;gap:10px;margin-block:14px}
+.rule{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.rule .L{font-family:var(--fs-display);font-size:2.6rem;font-weight:700;color:var(--blue);line-height:1;text-align:center}
+.rule b{font-family:var(--fs-display);font-size:1.15rem}
+.rule .q{display:block;font-style:italic;color:var(--muted);font-size:.9rem}
+.rule p{margin:.25rem 0 0}
+.sw{display:inline-block;width:18px;height:4px;vertical-align:middle;border-radius:2px;margin-inline:2px}
+.sw.grey{background:var(--muted)} .sw.blue{background:var(--blue)} .sw.red{background:var(--red)}
+.sfc .tr line{stroke:var(--muted)}
+.sfc .tr.val line{stroke:var(--blue)} .sfc .tr.val text{fill:var(--blue);font-weight:600}
+.sfc .tn{fill:var(--muted);font-size:11px}
+.stepper button:disabled{opacity:.4}
+.answer{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:0 8px 8px 0;padding:14px 20px;max-width:80ch}
+.answer ul,.answer ol{padding-left:1.2rem} .answer li{margin-bottom:.35rem}
+.check{list-style:none;padding:0;max-width:80ch}
+.check li{padding:7px 0;border-bottom:1px dashed var(--line)}
+.check input{margin-right:8px;accent-color:var(--blue);width:16px;height:16px;vertical-align:-2px}
+@media (max-width:799px){.stepper{position:static}}
+
+figure.paper img{max-width:100%}
+p code,td code,li code,figcaption code,.small code{white-space:normal;overflow-wrap:anywhere}
+
+.tmr{font-family:var(--fs-mono);font-size:.78rem;border:1px solid var(--line);background:var(--ground);color:var(--ink);border-radius:6px;padding:3px 10px;margin-left:6px;cursor:pointer;vertical-align:baseline}
+.tmr:hover{border-color:var(--blue)}
+.tmr:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+details.sol summary{font-size:1.05rem}
+p code,td code,li code,figcaption code,.small code{white-space:normal;overflow-wrap:anywhere}
+</style>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">AyCD · Parcial 1 · pregunta 6 · práctica</div>
+  <h1>Problemas GRAFCET + ST</h1>
+  <p class="lead">Tres problemas más para practicar la receta de la ficha P6. Cada uno entrena una estructura distinta: selección con prioridades, paralelismo, y selección con contador y temporizador. Hacé cada uno en papel y con el cronómetro corriendo. Abrí la solución solo después.</p>
+</header>
+
+<nav class="toc" aria-label="Secciones">
+  <a href="#pa">2 · Motor FWD/REV</a><a href="#pb">3 · Mesa con paralelismo</a><a href="#pc">4 · Clasificadora</a><a href="#trampas">Trampas</a>
+</nav>
+
+<section id="como">
+  <div class="sec-num">CÓMO USARLA</div>
+  <h2>Mismo orden que en el parcial</h2>
+  <div class="prose"><ol>
+    <li>Leé el enunciado y armá la <strong>tabla de variables</strong> (entradas, salidas, internas con tipo).</li>
+    <li>Dibujá el <strong>GRAFCET</strong>: etapa inicial segura, acciones y receptividades.</li>
+    <li>Pasalo a <strong>ST</strong> con la receta: declaración, flancos y timers, CASE (o ecuaciones Xi si hay paralelismo) y salidas.</li>
+    <li>Abrí la solución y compará. Lo que te salió distinto va al <em>Registro de fallos</em>.</li>
+  </ol></div>
+  <p class="small">El problema 1 es el taladro de la ficha P6. El problema de 2020 (cintas y robot) está resuelto ahí.</p>
+</section>
+
+<!-- ============ PROBLEMA 2 ============ -->
+<section id="pa">
+  <div class="sec-num">PROBLEMA 2 · SELECCIÓN CON PRIORIDADES · EJERCICIO DEL PROFE (U1 p. 47 y 95)</div>
+  <h2>Motor con inversión FWD/REV</h2>
+  <div class="enun" style="margin-top:0">
+    <p><b>Arranque directo con inversión.</b> Un motor de inducción se conecta directo a la línea con dos contactores: <code>KF</code> (avance) y <code>KR</code> (retroceso).</p>
+    <p>Entradas: relé <code>TER</code> (térmico, contacto NC), pulsador <code>PAR</code> (parada, NC), pulsadores <code>FWD</code> y <code>REV</code> (NA).</p>
+    <p>Especificación: el térmico activado desconecta el motor <b>[prioridad 1]</b>. La parada desconecta el motor <b>[prioridad 2]</b>. FWD o REV conectan el motor en ese sentido, <b>mutuamente excluyentes</b> <b>[prioridad 3]</b>, solo si el motor está desconectado y no están activados el térmico ni la parada.</p>
+    <p><b>a)</b> GRAFCET. <b>b)</b> ST. <span class="dim">Cronometrate: 12 minutos.</span> <button class="tmr" type="button" data-min="12">Iniciar 12:00</button></p>
+  </div>
+  <details class="fold sol"><summary>Ver la solución (después de intentarlo)</summary>
+    <h3>Paso 1 · Variables</h3>
+    <div class="tscroll"><table>
+      <thead><tr><th>Tipo</th><th>Variable</th><th>Qué es</th></tr></thead>
+      <tbody>
+        <tr><td rowspan="4">Entradas</td><td><code>TER : BOOL</code></td><td>Térmico NC: <b>1 = normal</b>, 0 = disparado</td></tr>
+        <tr><td><code>PAR : BOOL</code></td><td>Parada NC: <b>1 = sin pulsar</b>, 0 = pulsado</td></tr>
+        <tr><td><code>FWD : BOOL</code></td><td>Pulsador de avance (NA)</td></tr>
+        <tr><td><code>REV : BOOL</code></td><td>Pulsador de retroceso (NA)</td></tr>
+        <tr><td rowspan="2">Salidas</td><td><code>KF : BOOL</code></td><td>Contactor de avance</td></tr>
+        <tr><td><code>KR : BOOL</code></td><td>Contactor de retroceso</td></tr>
+        <tr><td>Internas</td><td><code>Etapa : INT</code></td><td>0 parado, 1 avance, 2 retroceso</td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">Con contactos NC, un cable cortado se lee como 0 y el motor para solo. Es una <strong>falla segura</strong>: por eso el profe pide NC para el térmico y la parada.</p>
+
+    <h3>Paso 2 · El GRAFCET</h3>
+    <figure class="diagram">
+      <svg viewBox="0 0 640 290" role="img" aria-label="GRAFCET del motor inversor: etapa 0 inicial Parado; divergencia O hacia etapa 1 KF con receptividad FWD y no REV y TER y PAR, y hacia etapa 2 KR con REV y no FWD y TER y PAR; desde 1 y desde 2 se vuelve a 0 con no TER o no PAR.">
+        <defs><marker id="ma" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M320 64 V90 M200 90 H440 M200 90 V140 M440 90 V140 M200 180 V232 M440 180 V232 M200 232 H440 M320 232 V256 H60 V8 H320 V20"/>
+          <rect x="298" y="20" width="44" height="44"/><rect x="302" y="24" width="36" height="36"/>
+          <rect x="180" y="140" width="40" height="40"/><rect x="420" y="140" width="40" height="40"/>
+          <path d="M220 160 H234 M460 160 H474"/>
+          <rect x="234" y="144" width="50" height="32" style="stroke:var(--green)"/>
+          <rect x="474" y="144" width="50" height="32" style="stroke:var(--green)"/>
+        </g>
+        <line x1="60" y1="140" x2="60" y2="130" stroke="currentColor" stroke-width="1.6" marker-end="url(#ma)"/>
+        <g stroke="currentColor" stroke-width="3.5"><line x1="188" y1="112" x2="212" y2="112"/><line x1="428" y1="112" x2="452" y2="112"/><line x1="188" y1="206" x2="212" y2="206"/><line x1="428" y1="206" x2="452" y2="206"/></g>
+        <g class="mono" style="font-size:14px" text-anchor="middle"><text x="320" y="47">0</text><text x="200" y="165">1</text><text x="440" y="165">2</text></g>
+        <g class="mono gtxt" style="font-size:12.5px" text-anchor="middle"><text x="259" y="165">KF</text><text x="499" y="165">KR</text></g>
+        <g class="mono" style="font-size:12.5px">
+          <text x="218" y="116">FWD·<tspan style="text-decoration:overline">REV</tspan>·TER·PAR</text>
+          <text x="458" y="116">REV·<tspan style="text-decoration:overline">FWD</tspan>·TER·PAR</text>
+          <text x="218" y="210"><tspan style="text-decoration:overline">TER</tspan> + <tspan style="text-decoration:overline">PAR</tspan></text>
+          <text x="458" y="210"><tspan style="text-decoration:overline">TER</tspan> + <tspan style="text-decoration:overline">PAR</tspan></text>
+        </g>
+        <g class="dim" style="font-size:11.5px"><text x="292" y="46" text-anchor="end">Parado (segura)</text><text x="174" y="164" text-anchor="end">Avance</text><text x="414" y="164" text-anchor="end">Retroceso</text></g>
+      </svg>
+      <figcaption>Una <strong>divergencia O</strong> (línea simple) desde la etapa 0. La raya arriba de una variable es la negación: <code><span style="text-decoration:overline">REV</span></code> = NOT REV. Las dos receptividades de arranque son <strong>excluyentes</strong> gracias al XOR (<code>FWD·<span style="text-decoration:overline">REV</span></code> y <code>REV·<span style="text-decoration:overline">FWD</span></code>). No existe la transición 1→2: para invertir hay que pasar por la etapa 0, como pide "si está desconectado". Las salidas dependen solo de la etapa: es una máquina de <strong>Moore</strong>.</figcaption>
+    </figure>
+
+    <h3>¿Dónde están las prioridades?</h3>
+    <div class="tscroll"><table>
+      <thead><tr><th>Si pasa esto</th><th>Resultado</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td>FWD y REV apretados a la vez</td><td>No arranca</td><td>El XOR bloquea las dos receptividades</td></tr>
+        <tr><td>Anda en avance y apretás REV</td><td>Sigue en avance</td><td>No hay transición 1→2. Primero PARADA</td></tr>
+        <tr><td>FWD con PARADA apretada</td><td>No arranca</td><td>La receptividad exige <code>PAR = 1</code> (prioridad 2 sobre 3)</td></tr>
+        <tr><td>Dispara el térmico andando</td><td>Para</td><td><code><span style="text-decoration:overline">TER</span></code> saca de 1 y de 2 (prioridad 1)</td></tr>
+        <tr><td>FWD con el térmico disparado</td><td>No arranca</td><td>La receptividad exige <code>TER = 1</code></td></tr>
+        <tr><td>Soltás PARADA con FWD todavía apretado</td><td>Arranca</td><td>Receptividad por nivel. Si no lo querés, usá <code>↑FWD</code></td></tr>
+      </tbody>
+    </table></div>
+    <p class="small">La prioridad se ve en que TER y PAR aparecen en <strong>todas</strong> las transiciones: bloquean el arranque y sacan de marcha. Térmico y parada llevan los dos a la etapa 0. Si te pidieran distinguirlos (por ejemplo, una luz de falla), el térmico tendría su propia etapa de falla. Esto último es síntesis mía.</p>
+
+    <h3>Paso 3 · El ST</h3>
+    <div class="code"><span class="label">Motor inversor · ST</span><button class="copy" type="button" data-copy="c-mot">Copiar</button>
+<pre id="c-mot"><span class="k">PROGRAM</span> MotorInversor
+<span class="k">VAR</span>
+    TER   : <span class="k">BOOL</span>;          <span class="c">// térmico NC: TRUE = normal</span>
+    PAR   : <span class="k">BOOL</span>;          <span class="c">// parada NC: TRUE = sin pulsar</span>
+    FWD, REV : <span class="k">BOOL</span>;       <span class="c">// pulsadores NA</span>
+    KF, KR   : <span class="k">BOOL</span>;       <span class="c">// contactores</span>
+    Etapa : <span class="k">INT</span> := 0;      <span class="c">// 0 parado, 1 avance, 2 retroceso</span>
+<span class="k">END_VAR</span>
+
+<span class="k">CASE</span> Etapa <span class="k">OF</span>
+  0: <span class="k">IF</span> TER <span class="k">AND</span> PAR <span class="k">AND</span> FWD <span class="k">AND NOT</span> REV <span class="k">THEN</span>
+        Etapa := 1;
+     <span class="k">ELSIF</span> TER <span class="k">AND</span> PAR <span class="k">AND</span> REV <span class="k">AND NOT</span> FWD <span class="k">THEN</span>
+        Etapa := 2;
+     <span class="k">END_IF</span>
+  1: <span class="k">IF NOT</span> TER <span class="k">OR NOT</span> PAR <span class="k">THEN</span> Etapa := 0; <span class="k">END_IF</span>
+  2: <span class="k">IF NOT</span> TER <span class="k">OR NOT</span> PAR <span class="k">THEN</span> Etapa := 0; <span class="k">END_IF</span>
+<span class="k">END_CASE</span>
+
+KF := (Etapa = 1);
+KR := (Etapa = 2);</pre></div>
+    <h3>Si te lo piden en Ladder o en booleano</h3>
+    <div class="prose"><p>Es el marcha-parada con enclavamiento que ya conocés, con el contacto del otro contactor como bloqueo:</p></div>
+    <div class="code"><span class="label">Equivalente booleano (una línea por bobina)</span>
+<pre>KF := (KF <span class="k">OR</span> (FWD <span class="k">AND NOT</span> REV <span class="k">AND NOT</span> KR)) <span class="k">AND</span> TER <span class="k">AND</span> PAR;
+KR := (KR <span class="k">OR</span> (REV <span class="k">AND NOT</span> FWD <span class="k">AND NOT</span> KF)) <span class="k">AND</span> TER <span class="k">AND</span> PAR;</pre></div>
+    <p class="small">Comparé esta versión con el CASE en 200.000 combinaciones de entradas al azar: dan siempre lo mismo.</p>
+    <p class="small">Verificado con emulación ciclo a ciclo: arranca y se enclava con FWD; REV con el motor andando no hace nada; FWD+REV juntos no arrancan; PARADA y térmico lo paran y bloquean el arranque; nunca quedan KF y KR en 1 a la vez.</p>
+  </details>
+</section>
+
+<!-- ============ PROBLEMA 3 ============ -->
+<section id="pb">
+  <div class="sec-num">PROBLEMA 3 · PARALELISMO (DIVERGENCIA Y)</div>
+  <h2>Mesa giratoria con dos puestos</h2>
+  <div class="enun" style="margin-top:0">
+    <p><b>Mesa giratoria indexada.</b> Tiene dos puestos que trabajan <b>a la vez</b>. Puesto 1: el cilindro <code>A</code> marca la pieza (bobinas <code>A+</code> / <code>A−</code>, fines de carrera <code>a0</code> atrás y <code>a1</code> adelante). Puesto 2: el cilindro <code>B</code> expulsa la pieza terminada (<code>B+</code> / <code>B−</code>, <code>b0</code> / <code>b1</code>).</p>
+    <p>Cada cilindro sale y vuelve. Tardan distinto. Recién cuando <b>los dos</b> volvieron, la mesa gira (motor <code>M</code>) hasta la próxima posición. El sensor <code>p</code> vale 1 cuando la mesa está en una posición de trabajo.</p>
+    <p>Cada pulsación de <code>Marcha</code> hace un ciclo, y solo se acepta con la mesa en posición y los dos cilindros atrás.</p>
+    <p><b>a)</b> GRAFCET con divergencia y convergencia Y. <b>b)</b> ST. <span class="dim">Cronometrate: 15 minutos.</span> <button class="tmr" type="button" data-min="15">Iniciar 15:00</button></p>
+  </div>
+  <details class="fold sol"><summary>Ver la solución (después de intentarlo)</summary>
+    <h3>Paso 1 · Variables</h3>
+    <div class="tscroll"><table>
+      <thead><tr><th>Tipo</th><th>Variable</th><th>Qué es</th></tr></thead>
+      <tbody>
+        <tr><td>Entradas</td><td><code>Marcha, a0, a1, b0, b1, p : BOOL</code></td><td>Pulsador, fines de carrera y sensor de posición de la mesa</td></tr>
+        <tr><td>Salidas</td><td><code>Amas, Amenos, Bmas, Bmenos, M : BOOL</code></td><td>Bobinas de las electroválvulas y motor de la mesa</td></tr>
+        <tr><td rowspan="3">Internas</td><td><code>X0, X11…X13, X21…X23, X3 : BOOL</code></td><td>Una BOOL por etapa (hay paralelismo). <code>X0 := TRUE</code> al inicio</td></tr>
+        <tr><td><code>t0, t11, t12, t21, t22, tJ, t3 : BOOL</code></td><td>Una BOOL por transición</td></tr>
+        <tr><td><code>rtMarcha, rtP : R_TRIG</code></td><td>Flancos</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Paso 2 · El GRAFCET</h3>
+    <figure class="diagram">
+      <svg viewBox="0 0 640 510" role="img" aria-label="GRAFCET de la mesa: etapa 0 inicial; flanco de Marcha y a0 y b0 y p; divergencia Y a dos ramas. Rama A: etapa 11 A+, a1, etapa 12 A menos, a0, etapa 13 espera. Rama B: etapa 21 B+, b1, etapa 22 B menos, b0, etapa 23 espera. Convergencia Y con receptividad igual a 1 hacia etapa 3 M; flanco de p vuelve a 0.">
+        <defs><marker id="mb" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M320 64 V104 M170 104 H470 M170 108 H470 M200 108 V130 M440 108 V130 M200 170 V214 M440 170 V214 M200 254 V298 M440 254 V298 M200 338 V360 M440 338 V360 M170 360 H470 M170 364 H470 M320 364 V408 M320 448 V490 H60 V8 H320 V20"/>
+          <rect x="298" y="20" width="44" height="44"/><rect x="302" y="24" width="36" height="36"/>
+          <rect x="180" y="130" width="40" height="40"/><rect x="180" y="214" width="40" height="40"/><rect x="180" y="298" width="40" height="40"/>
+          <rect x="420" y="130" width="40" height="40"/><rect x="420" y="214" width="40" height="40"/><rect x="420" y="298" width="40" height="40"/>
+          <rect x="300" y="408" width="40" height="40"/>
+          <path d="M220 150 H234 M220 234 H234 M460 150 H474 M460 234 H474 M340 428 H354"/>
+          <rect x="234" y="134" width="50" height="32" style="stroke:var(--green)"/><rect x="234" y="218" width="50" height="32" style="stroke:var(--green)"/>
+          <rect x="474" y="134" width="50" height="32" style="stroke:var(--green)"/><rect x="474" y="218" width="50" height="32" style="stroke:var(--green)"/>
+          <rect x="354" y="412" width="50" height="32" style="stroke:var(--green)"/>
+        </g>
+        <line x1="60" y1="260" x2="60" y2="250" stroke="currentColor" stroke-width="1.6" marker-end="url(#mb)"/>
+        <g stroke="currentColor" stroke-width="3.5"><line x1="308" y1="84" x2="332" y2="84"/><line x1="188" y1="192" x2="212" y2="192"/><line x1="188" y1="276" x2="212" y2="276"/><line x1="428" y1="192" x2="452" y2="192"/><line x1="428" y1="276" x2="452" y2="276"/><line x1="308" y1="386" x2="332" y2="386"/><line x1="308" y1="470" x2="332" y2="470"/></g>
+        <g class="mono" style="font-size:14px" text-anchor="middle"><text x="320" y="47">0</text><text x="200" y="155">11</text><text x="200" y="239">12</text><text x="200" y="323">13</text><text x="440" y="155">21</text><text x="440" y="239">22</text><text x="440" y="323">23</text><text x="320" y="433">3</text></g>
+        <g class="mono gtxt" style="font-size:12.5px" text-anchor="middle"><text x="259" y="155">A+</text><text x="259" y="239">A−</text><text x="499" y="155">B+</text><text x="499" y="239">B−</text><text x="379" y="433">M</text></g>
+        <g class="mono" style="font-size:12.5px"><text x="340" y="88">↑Marcha·a0·b0·p</text><text x="218" y="196">a1</text><text x="218" y="280">a0</text><text x="458" y="196">b1</text><text x="458" y="280">b0</text><text x="340" y="390">= 1</text><text x="340" y="474">↑p</text></g>
+        <g class="dim" style="font-size:11.5px"><text x="228" y="322">espera</text><text x="468" y="322">espera</text><text x="412" y="432">gira la mesa</text><text x="66" y="276">otro ciclo</text></g>
+      </svg>
+      <figcaption>La <strong>doble línea</strong> marca paralelismo. Arriba, <strong>divergencia Y</strong>: la transición va antes de la doble línea y activa 11 y 21 a la vez. Abajo, <strong>convergencia Y</strong>: la transición va después de la doble línea y solo se valida con 13 <em>y</em> 23 activas. Por eso cada rama termina en una <strong>etapa de espera</strong> sin acción, y la receptividad de la sincronización es <code>= 1</code> (siempre verdadera). La mesa para con <code>↑p</code>: al empezar a girar, <code>p</code> todavía vale 1 y con el nivel pararía enseguida.</figcaption>
+    </figure>
+    <p class="small">Otra forma válida: sin las etapas 13 y 23, sincronizar 12 y 22 con la receptividad <code>a0·b0</code>. Con las etapas de espera cada rama termina sola y la sincronización queda más clara.</p>
+
+    <h3>Paso 3 · El ST (una BOOL por etapa)</h3>
+    <div class="code"><span class="label">Mesa giratoria · ST</span><button class="copy" type="button" data-copy="c-mesa">Copiar</button>
+<pre id="c-mesa"><span class="k">PROGRAM</span> Mesa
+<span class="k">VAR</span>
+    Marcha, a0, a1, b0, b1, p : <span class="k">BOOL</span>;          <span class="c">// entradas</span>
+    Amas, Amenos, Bmas, Bmenos, M : <span class="k">BOOL</span>;      <span class="c">// salidas</span>
+    X0 : <span class="k">BOOL</span> := <span class="k">TRUE</span>;                           <span class="c">// etapa inicial</span>
+    X11, X12, X13, X21, X22, X23, X3 : <span class="k">BOOL</span>;
+    t0, t11, t12, t21, t22, tJ, t3 : <span class="k">BOOL</span>;
+    rtMarcha, rtP : <span class="k">R_TRIG</span>;
+<span class="k">END_VAR</span>
+
+<span class="c">// (1) Flancos, en cada ciclo</span>
+rtMarcha(CLK := Marcha);
+rtP(CLK := p);
+
+<span class="c">// (2) TODAS las transiciones: etapas anteriores activas AND receptividad</span>
+t0  := X0 <span class="k">AND</span> rtMarcha.Q <span class="k">AND</span> a0 <span class="k">AND</span> b0 <span class="k">AND</span> p;
+t11 := X11 <span class="k">AND</span> a1;
+t12 := X12 <span class="k">AND</span> a0;
+t21 := X21 <span class="k">AND</span> b1;
+t22 := X22 <span class="k">AND</span> b0;
+tJ  := X13 <span class="k">AND</span> X23;                 <span class="c">// convergencia Y, receptividad = 1</span>
+t3  := X3 <span class="k">AND</span> rtP.Q;
+
+<span class="c">// (3) TODAS las etapas: Xi := (Xi AND NOT t_sale) OR t_entra</span>
+X0  := (X0  <span class="k">AND NOT</span> t0)  <span class="k">OR</span> t3;
+X11 := (X11 <span class="k">AND NOT</span> t11) <span class="k">OR</span> t0;      <span class="c">// t0 activa las dos ramas</span>
+X12 := (X12 <span class="k">AND NOT</span> t12) <span class="k">OR</span> t11;
+X13 := (X13 <span class="k">AND NOT</span> tJ)  <span class="k">OR</span> t12;
+X21 := (X21 <span class="k">AND NOT</span> t21) <span class="k">OR</span> t0;
+X22 := (X22 <span class="k">AND NOT</span> t22) <span class="k">OR</span> t21;
+X23 := (X23 <span class="k">AND NOT</span> tJ)  <span class="k">OR</span> t22;
+X3  := (X3  <span class="k">AND NOT</span> t3)  <span class="k">OR</span> tJ;       <span class="c">// tJ desactiva 13 y 23</span>
+
+<span class="c">// (4) Salidas</span>
+Amas := X11;  Amenos := X12;
+Bmas := X21;  Bmenos := X22;
+M    := X3;</pre></div>
+    <div class="note"><p><strong>Verificado</strong></p><p>Emulé el programa con A tardando 0,6 s y B 0,9 s. Con Marcha se activan 11 y 21 en el mismo ciclo. A termina primero y espera en la 13 hasta que B llega a la 23. Recién ahí gira la mesa, que para en la posición siguiente y vuelve a 0. Hice dos ciclos seguidos.</p></div>
+    <p class="small">En SFC (CODESYS) la divergencia Y se dibuja con <em>Insert Branch Right</em> y la rama se marca como <em>Parallel</em>. Adentro hace lo mismo que estas ecuaciones.</p>
+  </details>
+</section>
+
+<!-- ============ PROBLEMA 4 ============ -->
+<section id="pc">
+  <div class="sec-num">PROBLEMA 4 · SELECCIÓN + CONTADOR + TEMPORIZADOR</div>
+  <h2>Clasificadora de cajas por altura</h2>
+  <div class="enun" style="margin-top:0">
+    <p><b>Clasificadora.</b> Una cinta (<code>Cinta</code>) lleva cajas altas y bajas hasta un puesto con un sensor de presencia <code>S</code> y un sensor de altura <code>H</code> (<code>H = 1</code>: caja alta).</p>
+    <p>Con <code>Marcha</code> arranca la cinta. Cuando llega una caja: si es <b>alta</b>, la cinta para y el empujador <code>A</code> (<code>A+</code> / <code>A−</code>, <code>a0</code> / <code>a1</code>) la tira al contenedor y vuelve. Si es <b>baja</b>, la cinta sigue hasta que la caja deja el sensor.</p>
+    <p>El contenedor lleva <b>6 cajas altas</b>. Con la sexta la cinta queda parada y se enciende la luz <code>L</code>. El operario cambia el contenedor y pulsa <code>Listo</code>: se apaga <code>L</code> y suena el aviso <code>Aviso</code> durante <b>5 s</b> para que saque las manos. Recién después vuelve a andar la cinta, con la cuenta en 0.</p>
+    <p><b>a)</b> GRAFCET. <b>b)</b> ST. <span class="dim">Cronometrate: 15 minutos.</span> <button class="tmr" type="button" data-min="15">Iniciar 15:00</button></p>
+  </div>
+  <details class="fold sol"><summary>Ver la solución (después de intentarlo)</summary>
+    <h3>Paso 1 · Variables</h3>
+    <div class="tscroll"><table>
+      <thead><tr><th>Tipo</th><th>Variable</th><th>Qué es</th></tr></thead>
+      <tbody>
+        <tr><td>Entradas</td><td><code>Marcha, S, H, a0, a1, Listo : BOOL</code></td><td>Pulsadores, sensores y fines de carrera</td></tr>
+        <tr><td>Salidas</td><td><code>Cinta, Amas, Amenos, L, Aviso : BOOL</code></td><td>Motor, empujador, luz y aviso sonoro</td></tr>
+        <tr><td rowspan="3">Internas</td><td><code>Etapa, N : INT</code></td><td>Etapa activa y cajas altas en el contenedor</td></tr>
+        <tr><td><code>T5 : TON</code></td><td>Los 5 s de aviso</td></tr>
+        <tr><td><code>rtMarcha, rtListo : R_TRIG</code></td><td>Flancos</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3>Paso 2 · El GRAFCET</h3>
+    <figure class="diagram">
+      <svg viewBox="0 0 660 600" role="img" aria-label="GRAFCET de la clasificadora: etapa 0 inicial; flanco de Marcha a etapa 1 Cinta. Divergencia O: con S y H a etapa 2 A+; con S y no H a etapa 4 Cinta, que vuelve a 1 con no S. De 2 con a1 a etapa 3 A menos y N := N+1 al activarse. Divergencia O: con a0 y N menor que 6 vuelve a 1; con a0 y N igual a 6 a etapa 5 L; flanco de Listo a etapa 6 Aviso y N := 0; 5 segundos vuelve a 1.">
+        <defs><marker id="mc" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="9" markerHeight="9" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker></defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.6">
+          <path d="M300 64 V108 M300 148 V170 M300 170 H540 M300 170 V214 M300 254 V298 M300 338 V356 M300 356 H420 M300 356 V570 M420 356 V400 M420 440 V484 M420 524 V570 H150 V98 H300 M540 170 V214 M540 254 V296 H648 V98 H300"/>
+          <rect x="278" y="20" width="44" height="44"/><rect x="282" y="24" width="36" height="36"/>
+          <rect x="280" y="108" width="40" height="40"/><rect x="280" y="214" width="40" height="40"/><rect x="280" y="298" width="40" height="40"/>
+          <rect x="520" y="214" width="40" height="40"/><rect x="400" y="400" width="40" height="40"/><rect x="400" y="484" width="40" height="40"/>
+          <path d="M320 128 H334 M320 234 H334 M320 318 H334 M560 234 H574 M440 420 H454 M440 504 H454"/>
+          <rect x="334" y="112" width="60" height="32" style="stroke:var(--green)"/>
+          <rect x="334" y="218" width="50" height="32" style="stroke:var(--green)"/>
+          <rect x="334" y="302" width="50" height="32" style="stroke:var(--green)"/><rect x="384" y="302" width="110" height="32" style="stroke:var(--green)"/>
+          <rect x="574" y="218" width="60" height="32" style="stroke:var(--green)"/>
+          <rect x="454" y="404" width="40" height="32" style="stroke:var(--green)"/>
+          <rect x="454" y="488" width="60" height="32" style="stroke:var(--green)"/><rect x="514" y="488" width="90" height="32" style="stroke:var(--green)"/>
+        </g>
+        <line x1="150" y1="340" x2="150" y2="330" stroke="currentColor" stroke-width="1.6" marker-end="url(#mc)"/>
+        <line x1="648" y1="200" x2="648" y2="190" stroke="currentColor" stroke-width="1.6" marker-end="url(#mc)"/>
+        <g stroke="currentColor" stroke-width="3.5"><line x1="288" y1="84" x2="312" y2="84"/><line x1="288" y1="192" x2="312" y2="192"/><line x1="528" y1="192" x2="552" y2="192"/><line x1="288" y1="276" x2="312" y2="276"/><line x1="528" y1="276" x2="552" y2="276"/><line x1="288" y1="378" x2="312" y2="378"/><line x1="408" y1="378" x2="432" y2="378"/><line x1="408" y1="462" x2="432" y2="462"/><line x1="408" y1="546" x2="432" y2="546"/></g>
+        <g class="mono" style="font-size:14px" text-anchor="middle"><text x="300" y="47">0</text><text x="300" y="133">1</text><text x="300" y="239">2</text><text x="300" y="323">3</text><text x="540" y="239">4</text><text x="420" y="425">5</text><text x="420" y="509">6</text></g>
+        <g class="mono gtxt" style="font-size:12.5px" text-anchor="middle"><text x="364" y="133">Cinta</text><text x="359" y="239">A+</text><text x="359" y="323">A−</text><text x="439" y="323">↑ N := N+1</text><text x="604" y="239">Cinta</text><text x="474" y="425">L</text><text x="484" y="509">Aviso</text><text x="559" y="509">↑ N := 0</text></g>
+        <g class="mono" style="font-size:12.5px"><text x="320" y="88">↑Marcha</text><text x="318" y="196">S·H</text><text x="558" y="196">S·<tspan style="text-decoration:overline">H</tspan></text><text x="318" y="280">a1</text><text x="558" y="280"><tspan style="text-decoration:overline">S</tspan></text><text x="318" y="382">a0·N&lt;6</text><text x="438" y="382">a0·N=6</text><text x="438" y="466">↑Listo</text><text x="438" y="550">5s/X6</text></g>
+        <g class="dim" style="font-size:11.5px"><text x="144" y="360" text-anchor="end">otra caja</text></g>
+      </svg>
+      <figcaption>Dos <strong>divergencias O</strong>, las dos con receptividades <strong>excluyentes</strong>: <code>S·H</code> / <code>S·<span style="text-decoration:overline">H</span></code> y <code>N&lt;6</code> / <code>N=6</code>. El contador es una acción <strong>memorizada al activarse</strong> la etapa 3 (↑): suma una vez por caja. El tiempo es la receptividad <code>5s/X6</code>. La etapa 4 espera <code><span style="text-decoration:overline">S</span></code>: sin ella, la misma caja baja se detectaría otra vez en la etapa 1.</figcaption>
+    </figure>
+
+    <h3>Paso 3 · El ST (CASE, no hay paralelismo)</h3>
+    <div class="code"><span class="label">Clasificadora · ST</span><button class="copy" type="button" data-copy="c-cla">Copiar</button>
+<pre id="c-cla"><span class="k">PROGRAM</span> Clasificadora
+<span class="k">VAR</span>
+    Marcha, S, H, a0, a1, Listo   : <span class="k">BOOL</span>;   <span class="c">// entradas</span>
+    Cinta, Amas, Amenos, L, Aviso : <span class="k">BOOL</span>;   <span class="c">// salidas</span>
+    Etapa : <span class="k">INT</span> := 0;
+    N     : <span class="k">INT</span> := 0;                         <span class="c">// cajas altas en el contenedor</span>
+    T5    : <span class="k">TON</span>;
+    rtMarcha, rtListo : <span class="k">R_TRIG</span>;
+<span class="k">END_VAR</span>
+
+<span class="c">// (2) Flancos y timers, en cada ciclo</span>
+rtMarcha(CLK := Marcha);
+rtListo(CLK := Listo);
+T5(IN := (Etapa = 6), PT := T#5S);
+
+<span class="c">// (3) Transiciones y acciones memorizadas</span>
+<span class="k">CASE</span> Etapa <span class="k">OF</span>
+  0: <span class="k">IF</span> rtMarcha.Q <span class="k">THEN</span> Etapa := 1; <span class="k">END_IF</span>
+  1: <span class="k">IF</span> S <span class="k">AND</span> H <span class="k">THEN</span> Etapa := 2;               <span class="c">// caja alta</span>
+     <span class="k">ELSIF</span> S <span class="k">AND NOT</span> H <span class="k">THEN</span> Etapa := 4;        <span class="c">// caja baja</span>
+     <span class="k">END_IF</span>
+  2: <span class="k">IF</span> a1 <span class="k">THEN</span>
+        N := N + 1;                              <span class="c">// ↑ al activar la etapa 3</span>
+        Etapa := 3;
+     <span class="k">END_IF</span>
+  3: <span class="k">IF</span> a0 <span class="k">AND</span> (N &lt; 6) <span class="k">THEN</span> Etapa := 1;
+     <span class="k">ELSIF</span> a0 <span class="k">AND</span> (N &gt;= 6) <span class="k">THEN</span> Etapa := 5;
+     <span class="k">END_IF</span>
+  4: <span class="k">IF NOT</span> S <span class="k">THEN</span> Etapa := 1; <span class="k">END_IF</span>
+  5: <span class="k">IF</span> rtListo.Q <span class="k">THEN</span>
+        N := 0;                                  <span class="c">// ↑ al activar la etapa 6</span>
+        Etapa := 6;
+     <span class="k">END_IF</span>
+  6: <span class="k">IF</span> T5.Q <span class="k">THEN</span> Etapa := 1; <span class="k">END_IF</span>
+<span class="k">END_CASE</span>
+
+<span class="c">// (4) Acciones continuas</span>
+Cinta  := (Etapa = 1) <span class="k">OR</span> (Etapa = 4);
+Amas   := (Etapa = 2);
+Amenos := (Etapa = 3);
+L      := (Etapa = 5);
+Aviso  := (Etapa = 6);</pre></div>
+    <div class="note"><p><strong>Verificado</strong></p><p>Emulé 12 cajas (8 altas y 4 bajas). Las bajas pasan sin tocar la cuenta. Con la sexta alta se enciende L y la cinta queda parada. Con Listo el aviso suena 5,0 s, N vuelve a 0 y las 2 altas que quedan van al contenedor nuevo. La cinta nunca anda con el empujador en movimiento.</p></div>
+    <p class="small">Con un contador estándar en vez de <code>N</code>: <code>CTU1(CU := (Etapa = 3), RESET := (Etapa = 6), PV := 6);</code> antes del CASE, y en la etapa 3 usás <code>CTU1.Q</code>. El CTU cuenta flancos de subida de <code>CU</code>, así que suma una vez por cada entrada a la etapa 3.</p>
+  </details>
+</section>
+
+<!-- ============ TRAMPAS ============ -->
+<section id="trampas">
+  <div class="sec-num">LO QUE ENTRENAN ESTOS PROBLEMAS</div>
+  <h2>Seis trampas típicas</h2>
+  <ul class="check">
+    <li><label><input type="checkbox" id="k1"> Invertir el sentido sin pasar por la etapa de parado (falta "si está desconectado")</label></li>
+    <li><label><input type="checkbox" id="k2"> Selecciones con receptividades que <b>no</b> son excluyentes (FWD y REV juntos, <code>N&lt;6</code> y <code>N&gt;=6</code>)</label></li>
+    <li><label><input type="checkbox" id="k3"> Divergencia Y con la transición <b>después</b> de la doble línea, o convergencia Y sin etapas de espera</label></li>
+    <li><label><input type="checkbox" id="k4"> Parar con el nivel de un sensor que ya vale 1 al arrancar (la mesa): hace falta el flanco</label></li>
+    <li><label><input type="checkbox" id="k5"> Salir de una etapa sin esperar que la pieza libere el sensor: la misma caja se cuenta dos veces</label></li>
+    <li><label><input type="checkbox" id="k6"> Contar en una acción continua (<code>N := N + 1</code> en cada ciclo) en lugar de al activarse la etapa</label></li>
+  </ul>
+  <p class="small">Tildá las que te pasaron. Se guardan en este navegador.</p>
+  <p class="small"><strong>Fuentes.</strong> Problema 2: enunciado del profe (Deck U1, p. 47 y 95). Problemas 3 y 4: armados por mí con la estructura de los parciales (GRAFCET/SFC + ST) y verificados por emulación ciclo a ciclo. Notación GRAFCET según IEC 60848; CTU y R_TRIG según IEC 61131-3.</p>
+</section>
+</div>
+
+<script>
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  document.querySelectorAll('.copy[data-copy]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var pre=$(b.getAttribute('data-copy')),txt=pre.textContent;
+      var done=function(){b.textContent='Copiado';setTimeout(function(){b.textContent='Copiar'},1500)};
+      var fb=function(){var r=document.createRange();r.selectNodeContents(pre);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Seleccionado: Ctrl+C';setTimeout(function(){b.textContent='Copiar'},2500)};
+      try{navigator.clipboard.writeText(txt).then(done,fb)}catch(e){fb()}
+    });
+  });
+  document.querySelectorAll('.tmr').forEach(function(b){
+    var id=null,left=0,min=+b.getAttribute('data-min');
+    var fmt=function(s){return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2)};
+    b.addEventListener('click',function(){
+      if(id){clearInterval(id);id=null;b.textContent='Iniciar '+fmt(min*60);return}
+      left=min*60;b.textContent=fmt(left)+' · parar';
+      id=setInterval(function(){left--;if(left<=0){clearInterval(id);id=null;b.textContent='¡Tiempo!';return}b.textContent=fmt(left)+' · parar'},1000);
+    });
+  });
+  document.querySelectorAll('#trampas input[type=checkbox]').forEach(function(c){
+    var k='aycd-prob-'+c.id;
+    try{c.checked=localStorage.getItem(k)==='1'}catch(e){}
+    c.addEventListener('change',function(){try{localStorage.setItem(k,c.checked?'1':'0')}catch(e){}});
+  });
+})();
+</script>

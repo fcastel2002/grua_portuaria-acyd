@@ -1,0 +1,462 @@
+<title>Mis fallos AyCD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#EEF1F0; --surface:#FFFFFF; --sunken:#E3E8E6;
+  --ink:#1A2126; --muted:#56626A; --line:#C9D1CE;
+  --blue:#1D5AA6; --blue-soft:#DCE8F6;
+  --yellow:#F2C230; --yellow-soft:#FBEFC4; --yellow-ink:#5A4300;
+  --red:#C23A2E; --red-soft:#F8DEDA;
+  --green:#2F7D4F;
+  --code-bg:#1E252B; --code-ink:#E4E9EC; --code-dim:#8FA0AB; --code-kw:#8CC4FF; --code-str:#F2C230;
+  --fs-display:"Barlow Semi Condensed","Arial Narrow",Arial,sans-serif;
+  --fs-body:"IBM Plex Sans","Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --fs-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#11161A; --surface:#182026; --sunken:#0D1215;
+    --ink:#E4E9EC; --muted:#9AA7AF; --line:#2E3A42;
+    --blue:#7DB2F2; --blue-soft:#1B2E45;
+    --yellow:#F2C230; --yellow-soft:#3A3113; --yellow-ink:#F7DA7A;
+    --red:#F0776B; --red-soft:#3D1D1A;
+    --green:#6FCB94;
+    --code-bg:#0B0F12; --code-ink:#E4E9EC; --code-dim:#7E8E98; --code-kw:#8CC4FF; --code-str:#F2C230;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#11161A; --surface:#182026; --sunken:#0D1215;
+  --ink:#E4E9EC; --muted:#9AA7AF; --line:#2E3A42;
+  --blue:#7DB2F2; --blue-soft:#1B2E45;
+  --yellow:#F2C230; --yellow-soft:#3A3113; --yellow-ink:#F7DA7A;
+  --red:#F0776B; --red-soft:#3D1D1A;
+  --green:#6FCB94;
+  --code-bg:#0B0F12; --code-ink:#E4E9EC; --code-dim:#7E8E98; --code-kw:#8CC4FF; --code-str:#F2C230;
+}
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--fs-body);font-size:16px;line-height:1.6;padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:980px;margin-inline:auto}
+.prose{max-width:70ch}
+h1,h2,h3{font-family:var(--fs-display);text-wrap:balance;line-height:1.1;margin:0}
+h1{font-size:clamp(2.2rem,5vw,3.4rem);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(1.6rem,3.2vw,2.15rem);font-weight:700;margin-block:0 .6rem}
+h3{font-size:1.3rem;font-weight:600;margin-block:1.6rem .4rem}
+p{margin-block:.5rem .9rem}
+a{color:var(--blue)}
+code,kbd,.mono{font-family:var(--fs-mono);font-size:.9em}
+:not(pre)>code{background:var(--sunken);padding:.08em .35em;border-radius:4px;white-space:nowrap}
+kbd{border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:0 .3em;background:var(--surface);font-size:.82em}
+.eyebrow{font-family:var(--fs-mono);font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+/* header */
+header.top{padding-block:40px 20px;border-bottom:3px solid var(--ink)}
+header.top .lead{font-size:1.1rem;color:var(--muted);max-width:62ch;margin-top:.8rem}
+.levels{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px;margin-top:22px}
+.level{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.level .tag{font-family:var(--fs-mono);font-size:.75rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase}
+.level.l1{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.level.l1 .tag{color:var(--blue)}
+.level.l2 .tag{color:var(--muted)}
+.level.l3 .tag{color:var(--red)}
+.level b{display:block;font-family:var(--fs-display);font-size:1.2rem;margin-block:2px 4px}
+.level p{margin:0;font-size:.92rem;color:var(--muted)}
+/* nav */
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--ground);border-bottom:1px solid var(--line);margin-inline:-16px;padding:8px 16px;overflow-x:auto;white-space:nowrap}
+nav.toc a{display:inline-block;font-size:.85rem;text-decoration:none;color:var(--ink);padding:4px 10px;border-radius:999px;border:1px solid var(--line);margin-right:6px;background:var(--surface)}
+nav.toc a:hover,nav.toc a:focus-visible{border-color:var(--blue);color:var(--blue);outline:none}
+section{padding-block:44px 8px;border-bottom:1px solid var(--line);scroll-margin-top:52px}
+section:last-of-type{border-bottom:0}
+.sec-num{font-family:var(--fs-mono);font-size:.8rem;color:var(--blue);letter-spacing:.06em}
+/* figures */
+figure{margin:18px 0}
+figure.paper{background:#fff;border:1px solid var(--line);border-radius:6px;padding:10px;max-width:100%}
+figure.paper img{display:block;margin-inline:auto;cursor:zoom-in;height:auto}
+figure figcaption{font-size:.85rem;color:var(--muted);margin-top:8px}
+figure.paper figcaption{color:#56626A}
+.figrow{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;align-items:start}
+.figrow figure{margin:0}
+.zoomhint{font-size:.75rem;color:var(--muted);font-family:var(--fs-mono)}
+/* tables */
+.tscroll{overflow-x:auto;margin-block:14px;border:1px solid var(--line);border-radius:8px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:.92rem}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--fs-mono);font-size:.74rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500;background:var(--sunken)}
+tr:last-child td{border-bottom:0}
+td code{white-space:nowrap}
+/* callouts */
+.note{border-left:4px solid var(--blue);background:var(--blue-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin-block:16px}
+.warn{border-left:4px solid var(--red);background:var(--red-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin-block:16px}
+.key{border-left:4px solid var(--yellow);background:var(--yellow-soft);padding:12px 16px;border-radius:0 8px 8px 0;margin-block:16px}
+.note p,.warn p,.key p{margin-block:.2rem .4rem}
+.note strong:first-child,.warn strong:first-child,.key strong:first-child{font-family:var(--fs-display);font-size:1.05rem}
+/* concept grid */
+.adf{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin-block:14px}
+.adf div{border:1px solid var(--line);border-radius:8px;padding:12px 14px;background:var(--surface)}
+.adf .l{font-family:var(--fs-display);font-size:2rem;line-height:1;font-weight:700}
+.adf .a .l{color:var(--blue)} .adf .d .l{color:var(--red)} .adf .f .l{color:var(--green)}
+.adf p{margin:.3rem 0 0;font-size:.92rem;color:var(--muted)}
+/* diagrams */
+.diagram{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px;overflow-x:auto;color:var(--ink)}
+.diagram svg{display:block;max-width:100%;height:auto;margin-inline:auto}
+.diagram svg text{font-family:var(--fs-body);fill:currentColor}
+.diagram svg .mono{font-family:var(--fs-mono)}
+.diagram svg .dim{fill:var(--muted)}
+.diagram svg .blue{fill:var(--blue)}
+.diagram svg .red{fill:var(--red)}
+/* code */
+.code{position:relative;margin-block:12px}
+pre{background:var(--code-bg);color:var(--code-ink);font-family:var(--fs-mono);font-size:.84rem;line-height:1.55;padding:16px 16px 16px;border-radius:8px;overflow-x:auto;margin:0}
+pre .c{color:var(--code-dim)} pre .k{color:var(--code-kw)} pre .s{color:var(--code-str)}
+.code .label{font-family:var(--fs-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;display:block}
+.copy{position:absolute;right:8px;top:26px;font-family:var(--fs-mono);font-size:.72rem;background:#2B343B;color:#E4E9EC;border:1px solid #46525B;border-radius:5px;padding:3px 8px;cursor:pointer}
+.copy:hover,.copy:focus-visible{background:#3A4650;outline:2px solid var(--yellow);outline-offset:1px}
+/* steps (real sequence) */
+ol.howto{counter-reset:h;list-style:none;padding:0;margin:14px 0}
+ol.howto>li{counter-increment:h;position:relative;padding:0 0 18px 48px;border-left:2px solid var(--line);margin-left:15px}
+ol.howto>li:last-child{border-left-color:transparent}
+ol.howto>li::before{content:counter(h);position:absolute;left:-16px;top:-2px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--ground);font-family:var(--fs-mono);font-size:.85rem;display:grid;place-items:center}
+ol.howto>li>b{font-family:var(--fs-display);font-size:1.15rem;display:block;line-height:1.3}
+/* details */
+details.q{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-block:8px}
+details.q summary{cursor:pointer;padding:10px 14px;font-weight:500}
+details.q summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:8px}
+details.q>div{padding:0 14px 12px;color:var(--muted)}
+details.fold{margin-block:12px}
+details.fold summary{cursor:pointer;font-weight:500;color:var(--blue)}
+/* lightbox */
+#lb{position:fixed;inset:0;background:rgba(10,14,17,.88);z-index:50;overflow:auto;padding:max(16px,env(safe-area-inset-top,0px)) 16px 16px;cursor:zoom-out}
+#lb img{display:block;margin:auto;max-width:none;width:min(1400px,160%);background:#fff;border-radius:4px}
+@media (max-width:700px){#lb img{width:250%}}
+footer{margin-top:40px;font-size:.85rem;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+.sfcwrap{background:var(--surface);border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.stepper{position:sticky;top:calc(env(safe-area-inset-top,0px) + 44px);z-index:4;background:var(--surface);border-bottom:1px solid var(--line);padding:12px 16px;display:grid;gap:6px}
+.stepper .ctrl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.stepper button{font-family:var(--fs-body);font-size:.9rem;font-weight:500;border:1px solid var(--line);background:var(--ground);color:var(--ink);border-radius:6px;padding:6px 12px;cursor:pointer}
+.stepper button.primary{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.stepper button:hover{border-color:var(--blue)}
+.stepper button:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stepper button:disabled{opacity:.4;cursor:default}
+.stepper .count{font-family:var(--fs-mono);font-size:.85rem;color:var(--muted);margin-left:auto}
+.stepper .row{font-size:.92rem}
+.stepper .row .lbl{font-family:var(--fs-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);display:inline-block;min-width:118px}
+.stepper .expl{margin:2px 0 0;font-size:.95rem}
+.chip{display:inline-block;font-family:var(--fs-mono);font-size:.82rem;padding:1px 7px;border-radius:4px;margin:1px 3px 1px 0;background:var(--sunken)}
+.chip.st{background:var(--yellow);color:#1A2126}
+.chip.ev{background:var(--red-soft);color:var(--red);font-weight:500}
+.sfc{padding:12px;overflow-x:auto;color:var(--ink)}
+.sfc svg{display:block;width:100%;max-width:760px;height:auto;margin-inline:auto}
+.sfc text{font-family:var(--fs-mono);font-size:13px;fill:currentColor}
+.sfc .lnk{stroke:currentColor;stroke-width:1.5;fill:none}
+.sfc .bar{stroke:currentColor;stroke-width:1.6}
+.sfc .st rect{fill:var(--surface);stroke:currentColor;stroke-width:1.6}
+.sfc .st .name{font-weight:500}
+.sfc .st.on rect{fill:var(--yellow);stroke:#1A2126}
+.sfc .st.on text{fill:#1A2126}
+.sfc .tok{fill:#1A2126;display:none}
+.sfc .st.on .tok{display:inline}
+.sfc .act rect{fill:var(--sunken);stroke:currentColor;stroke-width:1}
+.sfc .act.on rect{fill:var(--yellow-soft);stroke:var(--yellow);stroke-width:2}
+.sfc .act.on text{font-weight:600}
+.sfc .tr line{stroke:currentColor;stroke-width:3.5}
+.sfc .tr text{fill:var(--muted)}
+.sfc .tr.fired line{stroke:var(--red)}
+.sfc .tr.fired text{fill:var(--red);font-weight:600}
+.sfc .hint{fill:var(--muted);font-family:var(--fs-body);font-size:12px}
+
+.small{font-size:.82rem;color:var(--muted)}
+.enun{margin-top:20px;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;max-width:80ch}
+.enun .label{font-family:var(--fs-mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.enun p{margin:.35rem 0}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px;margin-block:14px}
+.half{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--line);border-radius:8px;padding:12px 16px}
+.half.blueb{border-top-color:var(--blue)} .half.greenb{border-top-color:var(--green)}
+.half .tag{font-family:var(--fs-mono);font-size:.75rem;text-transform:uppercase;letter-spacing:.06em;font-weight:500}
+.blueb .tag{color:var(--blue)} .greenb .tag{color:var(--green)}
+.half p{margin:.3rem 0} .half ul{margin:.3rem 0 0;padding-left:1.1rem}
+.pill{display:inline-block;font-family:var(--fs-mono);font-size:.76rem;padding:1px 8px;border-radius:999px;border:1px solid var(--line);margin:1px 2px;white-space:nowrap}
+.pill.on{background:var(--yellow);color:#1A2126;border-color:var(--yellow)}
+.pill.blue{color:var(--blue);border-color:var(--blue)} .pill.red{color:var(--red);border-color:var(--red)}
+.bt{color:var(--blue);font-size:.85rem} .gt{color:var(--green);font-size:.85rem}
+tr.grp td{background:var(--sunken);font-family:var(--fs-mono);font-size:.74rem;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.diagram svg .gtxt,.diagram svg .gtxt text{fill:var(--green)}
+.diagram svg .btxt,.diagram svg .btxt text{fill:var(--blue)}
+.diagram svg .sub{font-size:11.5px}
+.diagram svg .gtxt .sub,.diagram svg .btxt .sub{fill:var(--muted)}
+.rules{display:grid;gap:10px;margin-block:14px}
+.rule{display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:start;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px}
+.rule .L{font-family:var(--fs-display);font-size:2.6rem;font-weight:700;color:var(--blue);line-height:1;text-align:center}
+.rule b{font-family:var(--fs-display);font-size:1.15rem}
+.rule .q{display:block;font-style:italic;color:var(--muted);font-size:.9rem}
+.rule p{margin:.25rem 0 0}
+.sw{display:inline-block;width:18px;height:4px;vertical-align:middle;border-radius:2px;margin-inline:2px}
+.sw.grey{background:var(--muted)} .sw.blue{background:var(--blue)} .sw.red{background:var(--red)}
+.sfc .tr line{stroke:var(--muted)}
+.sfc .tr.val line{stroke:var(--blue)} .sfc .tr.val text{fill:var(--blue);font-weight:600}
+.sfc .tn{fill:var(--muted);font-size:11px}
+.stepper button:disabled{opacity:.4}
+.answer{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--ink);border-radius:0 8px 8px 0;padding:14px 20px;max-width:80ch}
+.answer ul,.answer ol{padding-left:1.2rem} .answer li{margin-bottom:.35rem}
+.check{list-style:none;padding:0;max-width:80ch}
+.check li{padding:7px 0;border-bottom:1px dashed var(--line)}
+.check input{margin-right:8px;accent-color:var(--blue);width:16px;height:16px;vertical-align:-2px}
+@media (max-width:799px){.stepper{position:static}}
+
+figure.paper img{max-width:100%}
+p code,td code,li code,figcaption code,.small code{white-space:normal;overflow-wrap:anywhere}
+
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-width:78px;display:grid}
+.stat b{font-family:var(--fs-display);font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:.75rem;color:var(--muted);font-family:var(--fs-mono);text-transform:uppercase;letter-spacing:.05em}
+.stat.big{border-color:var(--blue);box-shadow:inset 0 0 0 1px var(--blue)}
+.stat.big b{color:var(--blue)}
+.tg{font-family:var(--fs-mono);font-size:.82rem;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer;margin-right:4px}
+.tg span{color:var(--muted)}
+.tg[aria-pressed="true"]{background:var(--ink);color:var(--ground);border-color:var(--ink)}
+.tg[aria-pressed="true"] span{color:var(--ground);opacity:.7}
+.tg:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.howto-f{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 16px;margin-block:16px;max-width:80ch}
+.howto-f p{margin:0}
+.ctrlrow{display:flex;flex-wrap:wrap;gap:8px 20px;margin-block:10px}
+.swt{display:flex;align-items:center;gap:8px;font-size:.92rem;cursor:pointer}
+.swt input{width:18px;height:18px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-block:8px 4px}
+.grp{margin-top:26px}
+.grp h2{margin-bottom:8px}
+.fl{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-block:10px}
+.fl-top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.fl h3{margin:0 0 8px;font-size:1.05rem}
+.st{font-family:var(--fs-mono);font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;border-radius:999px;padding:2px 9px;white-space:nowrap;border:1px solid transparent}
+.st-p{background:var(--red-soft);color:var(--red);border-color:var(--red)}
+.st-m{background:var(--yellow-soft);color:var(--yellow-ink);border-color:var(--yellow)}
+.st-o{background:#E1F0E6;color:var(--green);border-color:var(--green)}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+@media (max-width:700px){.cols{grid-template-columns:1fr}}
+.col{border-radius:8px;padding:10px 12px;font-size:.93rem;line-height:1.5}
+.col .lab{font-family:var(--fs-mono);font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:6px}
+.dijo{background:var(--red-soft);border-left:4px solid var(--red)}
+.dijo .lab{color:var(--red)}
+.dijo ul{margin:0;padding-left:0;list-style:none}
+.dijo li{margin-block:4px}
+.dijo li.ok{background:#E1F0E6;border-radius:6px;padding:2px 6px}
+.dijo .d{font-family:var(--fs-mono);font-size:.72rem;color:var(--muted);margin-right:4px}
+.va{background:#E9F4ED;border-left:4px solid var(--green);position:relative}
+.va .lab{color:var(--green)}
+.va .tap{display:none}
+body.quiz .va:not(.shown){cursor:pointer}
+body.quiz .va:not(.shown) .vtxt{visibility:hidden}
+body.quiz .va:not(.shown) .tap{display:block;position:absolute;inset:28px 12px 10px;display:flex;align-items:center;justify-content:center;border:1px dashed var(--green);border-radius:6px;color:var(--green);font-size:.88rem}
+.va:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.fl .src{font-family:var(--fs-mono);font-size:.72rem;color:var(--muted);margin-top:8px}
+</style>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">AyCD · Parcial 1 · repaso</div>
+  <h1>Mis fallos</h1>
+  <p class="lead">Lo que respondiste al lado de lo que va, pregunta por pregunta, con la fuente. Cada vez que corrijo una hoja tuya, se suma acá. Las pendientes son las que todavía no respondiste bien.</p>
+  <div class="stats" id="stats" aria-live="polite"></div>
+</header>
+
+<section aria-label="Cómo usarla">
+  <div class="howto-f">
+    <p><strong>Cómo repasar.</strong> Activá el modo repaso: la columna "Lo que va" queda tapada. Leé lo que escribiste, decí en voz alta qué está mal y tocá para destapar. Empezá por las pendientes. Las mismas están como tarjetas en el tema <b>Fallos</b> de las flashcards, para repetirlas espaciadas.</p>
+  </div>
+  <div class="ctrlrow">
+    <label class="swt"><input type="checkbox" id="quiz"> Modo repaso (tapar lo que va)</label>
+    <label class="swt"><input type="checkbox" id="onlyPend"> Solo pendientes y a medias</label>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filtrar por pregunta"></div>
+</section>
+
+<div id="list"></div>
+
+<footer>
+  <p class="small"><strong>Estados.</strong> <span class="st st-p">Pendiente</span> todavía no lo respondiste bien · <span class="st st-m">A medias</span> mejoró pero le falta algo · <span class="st st-o">Corregido</span> la última vez salió bien (igual repasalo).</p>
+  <p class="small"><strong>Fuentes.</strong> Deck U1 y U2 AyCD 2026 (páginas en cada fallo). Tus textos están copiados de tus hojas y mensajes, con la ortografía corregida. El registro completo, con fechas, está en <code>02 REGISTRO DE FALLOS.md</code>.</p>
+</footer>
+</div>
+
+<script>
+(function(){
+var F=[
+// ---------------- P1 ----------------
+{p:'P1',t:'Watchdog',e:'m',s:'U2 p. 22',
+ h:[['22/09 diagnóstico','Lo definiste como vigilancia de entradas analógicas (seguro al 95 %).'],
+    ['27/09 hoja 1','"Es un pulso de señal que alimenta la CPU y se refresca. En caso de falla o error, no envía señal a la CPU y la misma no puede continuar."'],
+    ['27/09 hoja 2','"La CPU actualiza en cada ciclo un watchdog con un pulso. Si el watchdog no se actualiza, finaliza su timer y desenergiza la planta, llevándola a un estado seguro."',1]],
+ v:'<b>Circuito interno de vigilancia</b> de la CPU: un temporizador de hardware que la CPU reinicia en cada ciclo. Manda una señal de <b>pulso de vida</b> (heartbeat) <b>al sistema de protección o de emergencia</b>. Si la CPU se cuelga, el pulso se corta y la protección lleva la planta a estado seguro (o resetea). Falta usar el nombre del profe y decir a dónde va el pulso.'},
+{p:'P1',t:'Componentes del esquema',e:'o',s:'U1 p. 9–10',
+ h:[['22/09 diagnóstico','No los recordaste y los mezclaste con entry / during / exit de un estado.'],
+    ['27/09 hoja','El esquema te salió bien a la segunda.',1]],
+ v:'HMI/SCADA · funciones de seguridad (nivel 0) · controlador automático (nivel 1 supervisor + nivel 2 regulatorio) · actuadores · planta · sensores, en lazo: controlador → actuadores → planta → sensores → controlador.'},
+{p:'P1',t:'Controlador: faltan los niveles',e:'p',s:'U1 p. 10',
+ h:[['27/09 hoja','"Generalmente en un PLC, contiene los estados de la planta y su evolución. Mediante entradas y salidas, envía las señales de consigna hacia los actuadores."']],
+ v:'PLC o PAC (hardware + software). <b>Nivel 1, supervisor</b>: autómata discreto por eventos (FSM) que maneja modos de operación, diagnóstico y fallas. <b>Nivel 2, regulatorio</b>: lazo cerrado (FBK/FFW) digital con datos muestreados. Objetivo: el <b>desempeño en condiciones normales</b> de operación.'},
+{p:'P1',t:'Consigna vs señal de control',e:'p',s:'U1 p. 9–10',
+ h:[['27/09 hoja','Usaste "consigna" para lo que va del controlador a los actuadores, y también para lo que reciben los actuadores.']],
+ v:'La <b>consigna</b> (setpoint) va de la <b>HMI al controlador</b>. Del <b>controlador a los actuadores</b> van las <b>señales de control</b>, y los actuadores actúan sobre las entradas manipuladas de la planta.'},
+{p:'P1',t:'HMI incompleta',e:'p',s:'U1 p. 9–10',
+ h:[['27/09 hoja','"Interfaz hombre máquina, mediante la cual el encargado puede visualizar la situación de la planta y enviar consignas a la misma."']],
+ v:'<b>HMI/SCADA</b>: comandos y consignas, monitoreo y supervisión, <b>registro de datos y alarmas</b>.'},
+{p:'P1',t:'¿La seguridad es siempre independiente?',e:'o',s:'U2 p. 23–27',
+ h:[['27/09 hoja 1','"Es independiente del controlador."'],
+    ['27/09 hoja 2','"[El PLC safety] puede estar integrado o por separado del PLC principal."',1]],
+ v:'Puede ser <b>separada</b> (cadena cableada, relé de seguridad o Safety PLC aparte) o <b>integrada</b> (un solo PLC de seguridad que hace control y seguridad).'},
+{p:'P1',t:'Redundancia de CPU',e:'o',s:'U2 p. 22',
+ h:[['27/09 hoja 1','"Tener una CPU dedicada para la seguridad, safety + security, independiente del controlador, con sus entradas y salidas duplicadas."'],
+    ['27/09 hoja 2','"Hay casos en los que una parada es muy costosa… una CPU adicional puede funcionar en caso de que la primera CPU falle."',1]],
+ v:'CPU de <b>respaldo</b> con el mismo programa, sincronizada; si falla la principal, toma el control sin interrupción (hot standby). Para sistemas de <b>misión crítica o de alto costo de parada</b>: busca disponibilidad.'},
+{p:'P1',t:'Diagnóstico y detección de fallos',e:'p',s:'U2 p. 22',
+ h:[['27/09 hoja 1','No aparece.'],
+    ['27/09 hoja 2','Lo mezclaste dentro de redundancia de E/S: "para verificar que un actuador realizó la acción correctamente…"']],
+ v:'Es una medida <b>aparte</b>: <b>realimentación del estado</b> (verificar que lo ordenado ocurrió, por ejemplo con el contacto auxiliar de un contactor) y <b>validación</b> de señales (valores imposibles, cable cortado). Ante un fallo detectado: alarma o estado seguro.'},
+{p:'P1',t:'Cuántas medidas de seguridad',e:'m',s:'U2 p. 22',
+ h:[['27/09 hoja 1','Pusiste 2.'],['27/09 hoja 2','Pusiste 5 de 6 (faltó diagnóstico).']],
+ v:'Son 6, de adentro hacia afuera: <b>watchdog</b> · <b>redundancia de CPU</b> · <b>redundancia y protección de E/S</b> · <b>diagnóstico y detección de fallos</b> · <b>dispositivos de seguridad externos</b> (SIS) · <b>seguridad funcional integrada</b>.'},
+{p:'P1',t:'Sistema independiente de seguridad (SIS)',e:'m',s:'U2 p. 23',
+ h:[['27/09 hoja 2','"Cables por separado, detectando fallos y frenando el sistema en caso de detectarlos, con un relé maestro."']],
+ v:'Cadena de contactos de seguridad cableada o <b>relé maestro</b>. Es <b>intrínsecamente seguro (fail-safe)</b>, <b>redundante</b> y está <b>en espera activa</b>. Vigila variables sensibles y ante una situación crítica hace la <b>parada de emergencia</b> → estado seguro, sin depender del PLC.'},
+{p:'P1',t:'PLC de seguridad (seguridad funcional integrada)',e:'m',s:'U2 p. 24–27',
+ h:[['27/09 hoja 2','"Sigue una serie de normas y está certificado para detectar fallos."']],
+ v:'Certificado para cumplir <b>requisitos de seguridad</b> (IEC 61508, IEC 61131-6: niveles de reducción de riesgo), no "para detectar fallos". Cumple <b>funciones de control + funciones de seguridad ante averías</b>: detecta sus fallos internos con <b>redundancia y diagnóstico</b>. Convencional (separado): independencia, pero duplica redes y cableado. Integrado: más barato y simple.'},
+// ---------------- P2 ----------------
+{p:'P2',t:'Moore vs Mealy',e:'o',s:'U1 p. 52–54 · tu Resumen Parcial 1, p. 3',
+ h:[['22/09 diagnóstico','Los invertiste (seguro al 80 %).'],
+    ['28/09 hoja 1','"En Moore las entradas no alteran directamente la salida, sino que modifican el estado… En Mealy las salidas son función directa de las entradas E y del estado Q."',1],
+    ['28/09 hoja 2','"Moore: las salidas dependen únicamente del estado y evolucionan de manera sincrónica con el estado, O = g(Q)… Mealy: …de manera asincrónica con el estado y de manera directa con las entradas, O = g(Q, E)."',1]],
+ v:'Moore: y = g(X), influencia <b>indirecta</b> de las entradas, <b>sincrónica</b> con el cambio de estado; acciones en los estados. Mealy: y = g(X, u), <b>transferencia directa</b>, <b>asincrónica</b>; acciones en las transiciones. Te falta solo el <b>diagrama de bloques</b> (f → reg → g, y en Mealy la flecha de entradas a g).'},
+{p:'P2',t:'Afirmación sin fuente',e:'o',s:'No está en el deck U1 ni en tus resúmenes',
+ h:[['28/09 hoja 1','"Es más complejo de diagramar el paradigma de Mealy, por lo que siempre se recomienda comenzar por un paradigma de Moore."'],
+    ['28/09 hoja 2','La sacaste.',1]],
+ v:'Escribí solo lo que podés respaldar con la cátedra.'},
+{p:'P2',t:'Definición de FSM',e:'m',s:'U1 p. 50–53 · tu Resumen Parcial 1, p. 2',
+ h:[['28/09 hoja 1','"Una máquina FSM es una máquina abstracta secuencial de estados discretos finitos."'],
+    ['28/09 hoja 2','"Una máquina abstracta que modela sistemas físicos con finita cantidad de estados discretos, cuya evolución depende de las entradas actuales y de la serie histórica de entradas almacenadas en los estados, es decir, tienen memoria."']],
+ v:'Máquina abstracta <b>secuencial</b> que modela sistemas de estados discretos <b>activados por eventos</b> (DEDS, sistemas <b>reactivos</b>), con número finito de estados; tiene <b>memoria</b>: la salida depende de las entradas actuales y de la secuencia anterior. En la hoja 2 sumaste la memoria (bien), pero perdiste "secuencial" y pusiste "sistemas <b>físicos</b>": eso es un error, los físicos son los de estados continuos.'},
+{p:'P2',t:'Componentes: acciones',e:'m',s:'U1 p. 51 y 53 · tu Resumen Parcial 1, p. 2',
+ h:[['28/09 hoja 1','"Son secuencias que ocurren en los estados o en las transiciones."'],
+    ['28/09 hoja 2','"Son sucesos que ocurren en un estado y/o transición (Mealy) o solo en un estado (Moore)." (La ubicación Moore/Mealy, bien.)']],
+ v:'Son las <b>salidas</b>: efectos o acciones de control que ejecuta el autómata, en un estado (Moore) o también al producirse una transición (Mealy). No uses "sucesos": los sucesos son los <b>eventos</b>.'},
+{p:'P2',t:'Componentes: eventos o condiciones',e:'o',s:'U1 p. 51 · tu Resumen Parcial 1, p. 2',
+ h:[['28/09 hoja 1','En blanco.'],
+    ['28/09 hoja 2','"Son los activadores o validadores de las transiciones. Puede ser una variable booleana o un suceso (flanco). Se encuentran sobre las transiciones en el diagrama."',1]],
+ v:'Sucesos, entradas o valores de variables que disparan las transiciones; en la tupla, E: conjunto finito de <b>eventos asincrónicos</b>.'},
+{p:'P2',t:'Grafo: falta marcar el estado inicial',e:'p',s:'U1 p. 51 y 53 (Small Machine)',
+ h:[['28/09 hoja 2','Dibujaste la Small Machine bien, pero sin la flecha de entrada a Idle y sin escribir q0 = I.']],
+ v:'El estado inicial se marca con una <b>flecha entrante sin origen</b>, y en la tupla va <b>q0 = I</b>. Para la parte de acciones, sumá también las salidas: en Moore, g(I) = oI, g(W) = oW, g(D) = oD dentro de cada estado.'},
+{p:'P2',t:'O no es un "vector de salidas"',e:'p',s:'U1 p. 52–53',
+ h:[['28/09 hoja 2','"O como vector de salidas".']],
+ v:'O es el <b>alfabeto de salida</b>: conjunto finito de acciones de salida. Y en la notación va f: Q <b>×</b> E → Q (producto), no "Q, E".'},
+// ---------------- P3 ----------------
+{p:'P3',t:'Definición de GRAFCET',e:'p',s:'U1 p. 77',
+ h:[['27/09 hoja a)','"Es un lenguaje gráfico de especificaciones del comportamiento lógico-funcional de la etapa secuencial de un autómata."'],
+    ['27/09 flashcards','Dudaste.']],
+ v:'Lenguaje gráfico de <b>especificación</b> para la descripción funcional del comportamiento lógico <b>determinista</b> de la <b>parte secuencial</b> de sistemas de automatización y control (IEC 60848). "Etapa" no: en GRAFCET es un componente.'},
+{p:'P3',t:'GRAFCET vs SFC',e:'m',s:'U1 p. 77',
+ h:[['22/09 diagnóstico','Los confundiste.'],['27/09 flashcards','Dudaste.']],
+ v:'GRAFCET (IEC 60848) es un lenguaje de <b>especificación</b>. SFC (IEC 61131-3) es un lenguaje de <b>programación</b> del PLC.'},
+{p:'P3',t:'Qué indica una transición y sus estados',e:'p',s:'U1 p. 79',
+ h:[['27/09 hoja a)','"Indican la posibilidad de unión entre estados. Puede estar validada o no validada."']],
+ v:'Indica la posibilidad de <b>evolución</b> entre dos o más <b>etapas</b>. Estados: invalidada → validada (habilitada) → <b>franqueable</b> (= ejecutable = despejable).'},
+{p:'P3',t:'Estados del enlace y de la receptividad',e:'p',s:'U1 p. 79',
+ h:[['27/09 hoja a)','No los escribiste (el enunciado los pide para cada componente).']],
+ v:'Enlace dirigido: <b>no tiene estado</b>, es una regla de sintaxis. Receptividad: <b>falsa o verdadera</b>; puede ser un evento (flanco ↑/↓) o una expresión booleana de entradas o variables internas.'},
+{p:'P3',t:'Acciones',e:'m',s:'U1 p. 79 y 82',
+ h:[['22/09 diagnóstico','Tipos de acción errados.'],
+    ['27/09 hoja a)','Concepto bien, pero sin la frase del profe ni las variantes.',1],
+    ['27/09 flashcards','Fallaste "asignación según estado / según evento".']],
+ v:'Continua = asignación <b>según estado</b>; memorizada = asignación <b>según evento</b>. Continuas: simple, condicional, retardada (<code>t/Xi</code>), limitada. Memorizadas: al activarse (↑), al desactivarse (↓), ante un evento.'},
+{p:'P3',t:'Etapa inicial y Regla 1',e:'m',s:'U1 p. 80',
+ h:[['27/09 hoja a)','La dibujaste, no la explicaste.'],
+    ['27/09 hoja b)','"Se recomienda que la etapa inicial sea segura."']],
+ v:'Doble recuadro. La situación inicial es el <b>conjunto</b> de etapas activas al energizar (puede haber más de una etapa inicial). El profe lo pide como obligación: <b>"elegir situación inicial SEGURA"</b>.'},
+{p:'P3',t:'Reglas de evolución (las 5)',e:'o',s:'U1 p. 80',
+ h:[['22/09 diagnóstico','0 de 5.'],['27/09 hoja b)','Las 5, en orden y con el contenido correcto.',1]],
+ v:'1 situación inicial · 2 franqueamiento · 3 evolución de etapas activas · 4 evoluciones simultáneas · 5 activación y desactivación simultánea (mnemotecnia IF ESA).'},
+{p:'P3',t:'Regla 2: tiempo de franqueo',e:'p',s:'U1 p. 80',
+ h:[['27/09 hoja b)','"Una transición se franquea en tiempo no nulo (de forma instantánea)…"']],
+ v:'Se franquea <b>inmediatamente, en tiempo nulo</b>, si está validada (todas las etapas <b>inmediatamente</b> precedentes activas) y su receptividad es verdadera.'},
+{p:'P3',t:'Regla 4: falta la idea clave',e:'p',s:'U1 p. 80',
+ h:[['27/09 hoja b)','"Si 2 o más transiciones son franqueables, se franquean de manera simultánea."']],
+ v:'Además: "consistencia en t", cambio instantáneo y completo de situación, <b>sin situaciones intermedias</b>. Por eso las receptividades de una selección tienen que ser excluyentes.'},
+{p:'P3',t:'Regla 5',e:'o',s:'U1 p. 80',
+ h:[['22/09 diagnóstico','Errada.'],['27/09 hoja b)','"Si una etapa se activa y desactiva simultáneamente, permanece activa."',1]],
+ v:'Si una etapa activa es desactivada y activada a la vez, <b>permanece activa</b>.'},
+// ---------------- P4 / P5 ----------------
+{p:'P4',t:'Definición y características (4 a)',e:'m',s:'IEC 60050 351-56-25 · U2 p. 5, 9 y 13',
+ h:[['28/09 hoja','Definición bien, casi textual. Características con la mnemotecnia del soldado, ámbito bien. "Obedece: programable por el usuario, mediante una serie de instrucciones." "Es puntual: tiempo real, con activación continua o por eventos."',1]],
+ v:'Sumá: en <b>aguanta</b>, las interferencias (EMI/EMC); en <b>se conecta</b>, E/S "locales o distribuidas"; en <b>obedece</b>, qué puede hacer: lógica combinacional y secuencial, <b>temporización, conteo y cálculo</b>; en <b>es puntual</b>, tareas <b>periódicas</b> o por evento (no "continua"). Ámbito: automatización de máquinas y <b>procesos</b>.'},
+{p:'P4',t:'Componentes funcionales del PLC (Figura 1)',e:'m',s:'IEC 61131-1 (Figura 1) · U2 p. 12',
+ h:[['22/09 diagnóstico','Solo nombraste E/S y mencionaste el retenedor de orden cero, que es de sistemas muestreados.'],
+    ['28/09 dibujo','Están las 6 funciones: fuente con la red, CPU (SO, memoria, ejecución), E/S con sensores y actuadores, operador y programador. Pero comunicación, HMI y programación quedaron en una sola caja, y faltan las etiquetas de arriba y abajo.']],
+ v:'Seis funciones <b>separadas</b>, cada una mirando a su "cliente": <b>comunicación</b> arriba (otros sistemas, SCADA), <b>HMI</b> y <b>programación, depuración y ensayo</b> a la derecha (operador y programador), <b>E/S</b> abajo (máquina / proceso), <b>fuente</b> a la izquierda (red). En la CPU van <b>dos</b> memorias: de programa y de datos. Y una línea de texto por función: el enunciado dice "describir".'},
+{p:'P4',t:'Falta el modelo de hardware',e:'p',s:'IEC 61131-1 (Figura 1, abajo)',
+ h:[['28/09 dibujo','Hiciste solo la estructura funcional. La 4 b) pide también el modelo de hardware.']],
+ v:'Tres hojas apiladas: <b>unidad principal</b> (memoria y procesador; módulos de entrada, salida, comunicación; fuente; subsistemas del fabricante), <b>estaciones remotas de E/S</b> y <b>periféricos</b> (programación, HMI).'},
+{p:'P5',t:'Modelo de software (Figura 2)',e:'m',s:'IEC 61131-3 (Figura 2) · U2 p. 16',
+ h:[['22/09 diagnóstico','No lo recordaste y dudaste qué define cuándo y con qué prioridad corre un programa.'],
+    ['28/09 dibujo','Configuración, recursos, tareas, programas y FB bien. Faltaron variables y comunicación.',1],
+    ['29/09 hoja','Texto muy bien hasta las variables globales. Pero: "bloques funcionales… derivados"; faltan las directamente representadas; y "funciones de red… acondicionamiento de señales, sensores y actuadores" (eso es de la Figura 1).']],
+ v:'Van: instancias de <b>bloques de función (FB)</b>, estándar (TON) o propios, con memoria. Barra de <b>variables globales y directamente representadas</b> (%I, %Q, %M). Adentro, abajo: <b>rutas de acceso</b> (para que otros sistemas lean o escriban variables). Afuera: <b>función de comunicación</b> (IEC 61131-5) con otros sistemas (SCADA, otros PLC). El acondicionamiento de señales y los sensores/actuadores son la <b>interfaz de E/S de la Figura 1</b>, no van acá.'},
+{p:'P5',t:'Elementos de lenguaje (Figura 3)',e:'m',s:'IEC 61131-3 (Figura 3)',
+ h:[['29/09 dibujo','Las tres columnas y las flechas bien (funciones y FB alimentan FB y programa; programas y recursos, la configuración). Pero pusiste "INT, TIME" en la columna de declaraciones, "variables derivadas", y dejaste vacía la columna del medio.']],
+ v:'INT, TIME son <b>tipos estándar de librería</b> (columna izquierda); lo que se obtiene son <b>tipos de datos derivados</b> (STRUCT). La columna del medio son las <b>declaraciones en los lenguajes</b>: (2) IL, ST, LD, FBD; (3) y (4) además elementos SFC; (5) variables globales, rutas de acceso y tareas. Numerá los caminos (1) a (5).'},
+// ---------------- P6 ----------------
+{p:'P6',t:'R_TRIG (flanco)',e:'p',s:'Ficha P6',
+ h:[['27/09 flashcards','Fallaste (todavía no viste ST).']],
+ v:'<code>rt(CLK := Boton);</code> en cada ciclo, fuera del CASE. <code>rt.Q</code> vale TRUE <b>un solo ciclo</b>, cuando Boton pasa de 0 a 1. Evita que un pulsador apretado haga avanzar varias etapas.'},
+// ---------------- R1 ----------------
+{p:'R1',t:'Statecharts: superestado y etiqueta',e:'p',s:'U1 p. 58–63',
+ h:[['22/09 diagnóstico','No recordabas qué era un superestado ni la etiqueta de transición de Stateflow.']],
+ v:'<b>Superestado</b>: estado con subestados. OR = uno activo a la vez; AND = regiones en paralelo. Etiqueta: <code>evento[condición]{acción de condición}/acción de transición</code>.'}
+];
+var ORDER=['P1','P2','P3','P4','P5','P6','R1'];
+var EN={p:['st-p','Pendiente'],m:['st-m','A medias'],o:['st-o','Corregido']};
+var $=function(id){return document.getElementById(id)};
+var sel='Todas';
+function stats(){
+  var n={p:0,m:0,o:0};F.forEach(function(f){n[f.e]++});
+  $('stats').innerHTML='<div class="stat big"><b>'+F.length+'</b><span>fallos anotados</span></div>'+
+    '<div class="stat"><b>'+n.p+'</b><span>pendientes</span></div><div class="stat"><b>'+n.m+'</b><span>a medias</span></div><div class="stat"><b>'+n.o+'</b><span>corregidos</span></div>';
+}
+function chips(){
+  var tags=['Todas'].concat(ORDER.filter(function(p){return F.some(function(f){return f.p===p})}));
+  $('chips').innerHTML=tags.map(function(t){var c=t==='Todas'?F.length:F.filter(function(f){return f.p===t}).length;return '<button type="button" class="tg" data-t="'+t+'" aria-pressed="'+(t===sel)+'">'+t+' <span>'+c+'</span></button>'}).join('');
+  Array.prototype.forEach.call(document.querySelectorAll('#chips .tg'),function(b){b.addEventListener('click',function(){sel=b.getAttribute('data-t');chips();render()})});
+}
+function render(){
+  var only=$('onlyPend').checked, html='';
+  ORDER.forEach(function(p){
+    if(sel!=='Todas'&&sel!==p)return;
+    var items=F.filter(function(f){return f.p===p&&(!only||f.e!=='o')});
+    if(!items.length)return;
+    html+='<section class="grp"><h2>'+p+'</h2>';
+    items.forEach(function(f){
+      var hist=f.h.map(function(x){return '<li class="'+(x[2]?'ok':'')+'"><span class="d">'+x[0]+(x[2]?' ✓':'')+'</span> '+x[1]+'</li>'}).join('');
+      html+='<article class="fl"><div class="fl-top"><h3>'+f.t+'</h3><span class="st '+EN[f.e][0]+'">'+EN[f.e][1]+'</span></div>'+
+        '<div class="cols"><div class="col dijo"><div class="lab">Lo que escribiste</div><ul>'+hist+'</ul></div>'+
+        '<div class="col va" tabindex="0" role="button" aria-label="Destapar lo que va"><div class="lab">Lo que va</div><div class="vtxt">'+f.v+'</div><div class="tap">Tocá para destapar</div></div></div>'+
+        '<div class="src">Fuente: '+f.s+'</div></article>';
+    });
+    html+='</section>';
+  });
+  $('list').innerHTML=html||'<p class="small">No hay fallos con este filtro.</p>';
+  Array.prototype.forEach.call(document.querySelectorAll('.va'),function(v){
+    var o=function(){v.classList.add('shown')};
+    v.addEventListener('click',o);v.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();o()}});
+  });
+}
+function load(k){try{return localStorage.getItem(k)==='1'}catch(e){return false}}
+function save(k,v){try{localStorage.setItem(k,v?'1':'0')}catch(e){}}
+$('quiz').checked=load('aycd-fallos-quiz');$('onlyPend').checked=load('aycd-fallos-pend');
+document.body.classList.toggle('quiz',$('quiz').checked);
+$('quiz').addEventListener('change',function(){document.body.classList.toggle('quiz',this.checked);save('aycd-fallos-quiz',this.checked);render()});
+$('onlyPend').addEventListener('change',function(){save('aycd-fallos-pend',this.checked);render()});
+stats();chips();render();
+})();
+</script>

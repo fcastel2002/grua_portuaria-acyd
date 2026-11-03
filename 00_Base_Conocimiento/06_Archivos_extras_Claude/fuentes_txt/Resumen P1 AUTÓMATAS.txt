@@ -1,0 +1,232 @@
+FUENTE: 05_Examenes/Parcial 1/Resumen P1 AUTÓMATAS.pdf
+
+=== pág 1 ===
+                            PARCIAL 1 AUTÓMATAS
+
+
+
+
+a)
+ DIAGRAMA DE BLOQUES CONCEPTUAL DE SISTEMA DE AUTOMATIZACIÓN Y CONTROL INDUSTRIAL:
+
+
+
+
+HMI/SCADA: es el componente que se encarga de establecer la interacción con el usuario, para
+que este pueda visualizar y controlar el sistema.
+
+Controlador Automático: es el hardware y software que se encarga de las Funciones de Control.
+Tiene como objetivo asegurar el buen desempeño del sistema (por lo menos en las condiciones
+normales de operación).
+Esto lo logra mediante un control que se puede clasificar como:
+         - Control Regulatorio (Continuo): Es el Nivel 2 del sistema. Puede ser ya sea
+             retroalimentado (FBK) o en avance (FFW). Y posee una implementación digital en
+             tiempo discretizado, mediante el muestreo de los datos.
+         - Control Supervisor (Secuencial): Es el Nivel 1 del sistema. Normalmente es un
+             control basado en una Máquina De Estados Finitos Activados Por Eventos. Supervisa
+             la operación de todos los subsistemas.
+         - Control Híbrido: es la suma un Control Regulatorio y Control Supervisor.
+
+Funciones de Seguridad: Es el Nivel 0 del sistema. El concepto de seguridad engloba a sus dos
+posibles traducciones en el inglés:
+        - SAFETY: Protege al sistema ante una avería, y lo lleva a un estado seguro.
+        - SECURITY: Protege al sistema contra sabotajes (como por ejemplo ciberataques).
+
+Actuadores: son los encargados de influir sobre planta, reciben un tipo de energía y la
+transforman en otra.
+
+Sensores: son los encargados de medir las variables de la planta (ya sea de forma continua en el
+tiempo o de manera muestreada), para poder ser realimentadas al controlador.
+
+Planta: es el sistema físico que se desea controlar.
+
+
+=== pág 2 ===
+b)
+- Watchdog (perro guardián): Temporizador interno de la unidad de control (UC), que dispone
+de su propio oscilador RC interno, que provoca un reset del sistema en caso de que éste se haya
+bloqueado.
+- Redundancia de I/O: para poder tener mayor información (observación) y control sobre el
+proceso.
+- Cadena de Emergencia Cableada: para llevar al sistema a un estado seguro, ante la aparición
+de una falla.
+
+
+
+
+------------------------------------------------------------------------------------------------------------------------------
+
+
+
+
+Los SISTEMAS DINÁMICOS se pueden clasificar en 3 TIPOS:
+  - SD FÍSICOS: Responden a Leyes Físicas de la naturaleza. Pueden ser modelados tanto en
+Tiempo Continuo como en Tiempo Discreto:
+        - Modelado en Tiempo Continuo:
+Poseen Variables de Estados, de Entradas y Salidas que evolucionan en Tiempo Continuo. A su
+vez, pueden subclasificarse en sistemas: LIT, LVT, LPV y NL.
+        - Modelado en Tiempo Discreto:
+Los SD Físicos pueden ser representados en tiempo discreto mediante muestreo (utilizando el
+Método de Zero-Order Hold). Poseen Variables de Estados, de Entradas y Salidas que
+evolucionan en Tiempo Continuo, con valores cuantizados que evolucionan mediante intervalos
+de tiempo.
+  - SD SIMBÓLICOS: Posee estados de funcionamiento, que son discretos, y su cambio (de un
+estado a otro) es producido por determinados eventos puntuales (dados por consignas o
+evolución del sistema). Sus Variables evolucionan con valores discretos en intervalos de tiempo.
+  - SD HÍBRIDOS: Es todo SD que está compuesto por la combinación de un SD FÍSICO con un SD
+SIMBÓLICO.
+
+
+=== pág 3 ===
+
+
+=== pág 4 ===
+a)
+Autómata secuencial finito o Máquina de Estados Finitos (FSM):
+Una FSM es una representación (modelo) del comportamiento de un sistema, mediante un
+número determinado de modos de operación (estados), y un número determinado de
+Transiciones entre dicho Estados.
+En donde, las transiciones de un estado a otro se producen al validar y franquear una condición
+mediante eventos de entrada externos e internos; a su vez estas transiciones y/o subsecuentes
+estados pueden generar otros eventos de salida.
+[El número de estados (y de transiciones) es finito, ya que si fuera infinito no se podría modelar
+en una computadora].
+Con una FSM se puede lograr el Control Supervisor (Secuencial).
+
+                         Representación Gráfica Genérica de una FSM:
+
+
+
+
+b)
+                               PARADIGMAS DE AUTÓMATAS:
+Autómata de Moore: Las salidas sólo dependen del estado actual del sistema, (es decir: no
+dependen directamente de sus entradas en cada momento de tiempo).
+Por lo que las salidas cambian en forma demorada con cambio de entradas. (Es decir, son
+sincrónicas con cambio en estados).
+
+
+=== pág 5 ===
+Autómata de Mealy: Las salidas dependen del estado actual del sistema, y también de sus
+entradas en cada momento de tiempo (es decir: existe una transferencia directa de las entradas
+a las salidas).
+Por lo que las salidas pueden cambiar en forma inmediata con cambio de entradas. (Es decir, son
+asincrónicas con cambio en estados).
+En el diagrama de estados incluirá las señales de entrada junto con las de salida dentro
+de la lógica combinacional para obtener el siguiente estado.
+
+
+
+
+a)
+GRAFCET [GRAfo Funcional de Control Etapa-Transición]:
+Es un Lenguaje Gráfico de representación (especificación) del comportamiento lógico
+(determinista), de sistemas de control secuenciales.
+
+                                                COMPONENTES BÁSICOS:
+
+
+La SITUACIÓN es el conjunto de todas las Etapas que se encuentran Activas, (es decir: es el Estado Global del sistema).
+
+ETAPAS O PASOS (E): Son los modos de operación (es decir, los estados a los que puede pasar el
+sistema). [Sus ‘estados’ posibles son Activo o Inactivo]. Y solo en los casos donde se tiene
+Concurrencia (es decir: Paralelismo) se puede tener más de una etapa activa simultáneamente;
+sino siempre hay solamente una única etapa activa.
+
+TRANSICIONES (T): Indican la posibilidad de evolución entre dos o más etapas. [Sus ‘estados’
+posibles son: Validada, No validada (invalidada), y Franqueable (ejecutable)].
+
+ENLACES DIRIGIDOS: Son las Reglas de Sintaxis que indican el camino de evolución posible del
+sistema. Los enlaces entre etapas y transiciones siempre van o bien desde una E a una T, o bien
+
+
+=== pág 6 ===
+desde una T a una E. Es decir: nunca se va desde una E directamente a otra E, ni de una T
+directamente a otra T.
+
+
+
+Relaciona las Variable de Entrada, con la Estructura, y la estructura con las Variables de Salidas
+(que son las Acciones que están asociadas a cada etapa).
+
+ACCIONES (A): Son las acciones que se encuentran asociadas a las Etapas, y se realizan sobre
+alguna variable de salida (“externa”) o variable interna del sistema.
+
+CONDICIÓN DE TRANSICIÓN (C): Son las evaluaciones lógicas (de expresión booleana) formadas
+con variables de entrada (externa) y/o variables internas del sistema, que se encuentran
+asociadas a las Transiciones. [Sus ‘estados’ posibles son: Verdadero o Falso].
+
+
+b)
+                                    REGLAS DE EVOLUCIÓN:
+
+Regla 1: SITUACIÓN INICIAL
+Es el conjunto de Etapas activas en el instante inicial (por ejemplo, al energizar el controlador
+secuencial). Se debe elegir como situación inicial, una situación segura.
+
+Regla 2: EJECUCIÓN = FRANQUEAMIENTO DE UNA TRANSICIÓN
+Cuando la transición es validada y su condición (de transición) es verdadera, entonces la
+transición se ejecuta (se franquea) inmediatamente (en tiempo nulo).
+
+Regla 3: EVOLUCIÓN DE ETAPAS ACTIVAS
+Cuando una etapa es Franqueada (ejecutada), entonces luego simultáneamente:
+        - se activan todas las etapas inmediatas siguientes,
+        - y se desactivan todas las etapas inmediatas precedentes.
+
+Regla 4: EVOLUCIONES SIMULTÁNEAS (Constancia en el tiempo)
+Cuando se tiene concurrencia (paralelismo), las transiciones deben ser siempre ejecutadas
+simultáneamente, para tener un cambio instantáneo de una situación a otra situación del
+sistema (sin intermedios).
+
+Regla 5: ACTIVACIÓN Y DESACTIVACIÓN SIMULTÁNEA DE UNA ETAPA
+Si una Etapa activa es simultáneamente desactivada y activada, entonces se considera que la
+etapa permanece activa. En otras palabras: la activación (de una etapa) tiene precedencia por
+sobre la desactivación.
+
+
+=== pág 7 ===
+a)
+Un Controlador Programable (PLC) es un dispositivo electrónico-digital utilizado para controlar
+y automatizar una planta. Sus características principales son su robustez (ya que están diseñados
+para soportar, ambiente donde hay polvo, humedad, altas temperaturas, ruido
+electromagnético, etc.), su fácil integración, y funciones de seguridad ante averías lo que los hace
+muy confiables. Estas características son debidas a que su ámbito natural de aplicación es el
+ámbito industrial.
+
+b)
+
+
+=== pág 8 ===
+Sus COMPONENTES FUNCIONALES BÁSICOS son:
+       - CPU: procesa las señales de entrada que le brindan los sensores y la memoria
+         interna, para generar señales de salida a actuadores y almacenar datos internos (si
+         es que lo requiere la aplicación).
+       - INTERFAZ DE ENTRADAS Y SALIDAS: permite el pasaje de señales entre el PLC y el
+         mundo exterior, mediante el acondicionamiento de las mismas (como
+         decodificación, codificación, amplificación, “filtrado”, etc.).
+       - COMUNICACIÓN: permite el intercambio de datos con otros sistemas.
+       - HMI: permite la interacción con el operador humano, para que este pueda visualizar
+         y controlar la planta.
+       - PROGRAMACIÓN Y DEPURACIÓN: permite la generación del programa, permite
+         ensayarlo en una simulación sin comprometer al equipo, permite su carga al PLC.
+       - FUENTE DE ALIMENTACIÓN: entrega la energía eléctrica necesaria para el
+         funcionamiento del PLC.
+
+_La ejecución del programa es en tiempo real.
+_La arquitectura es centralizada, ya que posee un solo recurso con una sola tarea, (mientras que
+la distribuida posee varios recursos y varias tareas).
+_LENGUAJES GRÁFICOS: (LD) Ladder Diagram, (FBD) Function Block Diagram.
+_LENGUAJES TEXTUALES: (IL) Instruction List, (ST) Structured Text.
+
+
+
+
+a)
+
+b)
+
+
+=== pág 9 ===
+
+
+=== pág 10 ===

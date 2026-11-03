@@ -1,0 +1,748 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Moore o Mealy?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=Source+Serif+4:opsz,wght@8..60,400;8..60,600&display=swap">
+<style>
+:root{
+  --bg:#EFF2F1; --surface:#FAFBFA; --surface-2:#E6EBE9;
+  --ink:#141F1D; --ink-soft:#54625E; --ink-faint:#7E8C88;
+  --accent:#0E6A5F; --accent-soft:#D5E6E2;
+  --signal:#BC5F16; --signal-soft:#F4E2D2;
+  --rule:#CFD8D5; --rule-soft:#E1E8E6;
+  --shadow:0 1px 2px rgba(20,31,29,.06),0 8px 24px -12px rgba(20,31,29,.18);
+  --display:"IBM Plex Sans Condensed",ui-sans-serif,system-ui,sans-serif;
+  --body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --mono:"IBM Plex Mono",ui-monospace,"SFMono-Regular",Menlo,monospace;
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1513; --surface:#151E1B; --surface-2:#1D2825;
+    --ink:#E3EAE7; --ink-soft:#9AA8A3; --ink-faint:#77857F;
+    --accent:#54BCAB; --accent-soft:#17332E;
+    --signal:#E09A55; --signal-soft:#33241612;
+    --rule:#2A3733; --rule-soft:#202B28;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1513; --surface:#151E1B; --surface-2:#1D2825;
+  --ink:#E3EAE7; --ink-soft:#9AA8A3; --ink-faint:#77857F;
+  --accent:#54BCAB; --accent-soft:#17332E;
+  --signal:#E09A55; --signal-soft:#332416;
+  --rule:#2A3733; --rule-soft:#202B28;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 8px 24px -12px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:var(--body); font-size:17px; line-height:1.62;
+  font-optical-sizing:auto;
+}
+.wrap{max-width:960px;margin:0 auto;padding:0 28px 100px}
+.measure{max-width:64ch}
+
+/* ---------- cabecera ---------- */
+header.top{
+  border-bottom:1px solid var(--rule);
+  padding:56px 0 30px;margin-bottom:8px;
+}
+.eyebrow{
+  font-family:var(--display);font-weight:600;font-size:12.5px;
+  letter-spacing:.14em;text-transform:uppercase;color:var(--accent);
+  display:flex;flex-wrap:wrap;gap:10px;align-items:center;
+}
+.eyebrow span.sep{color:var(--ink-faint)}
+h1{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(2.6rem,7vw,4.1rem);line-height:1.02;
+  margin:14px 0 0;letter-spacing:-.015em;text-wrap:balance;
+}
+.dek{
+  font-size:1.16rem;color:var(--ink-soft);margin:16px 0 0;max-width:56ch;
+}
+.stamp{
+  margin-top:24px;font-family:var(--mono);font-size:12.5px;
+  color:var(--ink-faint);display:flex;flex-wrap:wrap;gap:6px 20px;
+}
+
+/* ---------- secciones ---------- */
+section{padding-top:52px}
+.sec-head{display:flex;gap:16px;align-items:baseline;margin-bottom:6px}
+.sec-mark{
+  font-family:var(--mono);font-size:13px;color:var(--signal);
+  font-weight:500;flex:none;padding-top:6px;
+}
+h2{
+  font-family:var(--display);font-weight:700;
+  font-size:clamp(1.6rem,3.4vw,2.15rem);line-height:1.14;
+  margin:0;letter-spacing:-.01em;text-wrap:balance;
+}
+h3{
+  font-family:var(--display);font-weight:600;font-size:1.22rem;
+  margin:38px 0 8px;letter-spacing:-.005em;
+}
+h4{
+  font-family:var(--display);font-weight:600;font-size:.85rem;
+  letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);
+  margin:0 0 10px;
+}
+p{margin:0 0 15px;max-width:64ch}
+ul,ol{margin:0 0 15px;padding-left:1.25em;max-width:64ch}
+li{margin-bottom:7px}
+li::marker{color:var(--ink-faint)}
+strong{font-weight:600}
+code,.m{font-family:var(--mono);font-size:.88em;background:var(--surface-2);
+  padding:.1em .35em;border-radius:3px;color:var(--ink)}
+a{color:var(--accent)}
+hr.rule{border:0;border-top:1px solid var(--rule);margin:44px 0 0}
+
+/* ---------- tarjetas / cajas ---------- */
+.card{
+  background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+  padding:22px 24px;box-shadow:var(--shadow);
+}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin:22px 0}
+.note{
+  border-left:3px solid var(--signal);background:var(--surface);
+  padding:16px 20px;margin:24px 0;border-radius:0 4px 4px 0;
+}
+.note p:last-child,.card p:last-child{margin-bottom:0}
+.note h4{color:var(--signal)}
+.key{
+  background:var(--accent-soft);border:1px solid var(--accent);
+  border-radius:4px;padding:20px 24px;margin:26px 0;
+}
+.key p{margin-bottom:0;font-size:1.08rem}
+.key h4{color:var(--accent)}
+
+/* ---------- tablas ---------- */
+.tw{overflow-x:auto;margin:22px 0;border:1px solid var(--rule);border-radius:4px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:560px;font-size:15px}
+th,td{text-align:left;padding:11px 15px;border-bottom:1px solid var(--rule-soft);vertical-align:top}
+thead th{
+  font-family:var(--display);font-weight:600;font-size:12px;letter-spacing:.09em;
+  text-transform:uppercase;color:var(--ink-soft);background:var(--surface-2);
+  border-bottom:1px solid var(--rule);white-space:nowrap;
+}
+tbody tr:last-child td{border-bottom:0}
+td.mono,th.mono{font-family:var(--mono);font-size:13px;white-space:nowrap}
+.tag{
+  font-family:var(--display);font-size:11px;font-weight:600;letter-spacing:.07em;
+  text-transform:uppercase;padding:2px 7px;border-radius:3px;white-space:nowrap;
+  border:1px solid currentColor;
+}
+.tag.now{color:var(--signal)}
+.tag.later{color:var(--ink-faint)}
+.tag.done{color:var(--accent)}
+
+/* ---------- figuras ---------- */
+figure{margin:32px 0;padding:0}
+figure svg{display:block;width:100%;height:auto;max-width:100%;color:var(--ink)}
+.figbox{
+  background:var(--surface);border:1px solid var(--rule);border-radius:4px;
+  padding:22px 20px 8px;overflow-x:auto;
+}
+figcaption{
+  font-size:14px;color:var(--ink-soft);margin-top:14px;
+  padding-left:2px;max-width:70ch;line-height:1.5;
+}
+figcaption b{color:var(--ink);font-weight:600}
+.svg-accent{color:var(--accent)}
+.svg-signal{color:var(--signal)}
+text{font-family:"IBM Plex Sans Condensed",sans-serif}
+
+/* ---------- comparador Moore/Mealy ---------- */
+.vs{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0;margin:26px 0;
+  border:1px solid var(--rule);border-radius:4px;overflow:hidden;background:var(--surface)}
+.vs>div{padding:22px 24px}
+.vs>div+div{border-top:1px solid var(--rule)}
+@media(min-width:660px){.vs>div+div{border-top:0;border-left:1px solid var(--rule)}}
+.vs h4{font-size:1.05rem;letter-spacing:0;text-transform:none;font-weight:700}
+.vs.moore h4{color:var(--accent)}
+.vs.mealy h4{color:var(--signal)}
+.vs .eq{
+  font-family:var(--mono);font-size:14px;background:var(--surface-2);
+  padding:9px 12px;border-radius:3px;margin:0 0 14px;display:block;
+}
+.vs ul{margin-bottom:0;padding-left:1.1em}
+.vs li{font-size:15.5px}
+
+/* ---------- test de 3 preguntas ---------- */
+.test{counter-reset:q;margin:26px 0;display:flex;flex-direction:column;gap:0;
+  border:1px solid var(--rule);border-radius:4px;background:var(--surface);overflow:hidden}
+.test>div{padding:20px 24px;display:grid;grid-template-columns:auto 1fr;gap:0 18px}
+.test>div+div{border-top:1px solid var(--rule-soft)}
+.test .qn{
+  counter-increment:q;font-family:var(--mono);font-size:12px;color:var(--signal);
+  grid-row:1/span 2;padding-top:5px;
+}
+.test .qn::before{content:counter(q,decimal-leading-zero)}
+.test .q{font-family:var(--display);font-weight:600;font-size:1.05rem;margin:0 0 8px}
+.test .a{margin:0;font-size:15.5px;color:var(--ink-soft)}
+.test .a b{color:var(--ink)}
+
+/* ---------- ruta del curso ---------- */
+.route{list-style:none;padding:0;margin:24px 0;max-width:100%}
+.route li{
+  display:grid;grid-template-columns:76px 1fr auto;gap:16px;align-items:start;
+  padding:13px 0;border-top:1px solid var(--rule-soft);margin:0;
+}
+.route li:first-child{border-top:1px solid var(--rule)}
+.route li:last-child{border-bottom:1px solid var(--rule)}
+.route .u{font-family:var(--mono);font-size:12.5px;color:var(--ink-faint);padding-top:3px}
+.route .t{font-size:15.5px}
+.route .t b{font-family:var(--display);font-weight:600;font-size:1rem;display:block}
+.route li.here{background:var(--accent-soft);margin:0 -14px;padding-left:14px;padding-right:14px}
+.route li.here .u{color:var(--accent)}
+
+footer{margin-top:64px;padding-top:24px;border-top:1px solid var(--rule);
+  font-size:13.5px;color:var(--ink-faint);font-family:var(--mono);line-height:1.7}
+@media (prefers-reduced-motion:no-preference){
+  a{transition:opacity .15s ease}
+}
+a:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div class="eyebrow">
+    <span>317&nbsp;AyCD</span><span class="sep">/</span>
+    <span>Unidad 1&nbsp;·&nbsp;D</span><span class="sep">/</span>
+    <span>Mecatrónica&nbsp;UNCuyo</span>
+  </div>
+  <h1>¿Moore o Mealy?</h1>
+  <p class="dek">Todo lo que va de la Unidad 1, ordenado — y sobre todo, cómo contestar sin dudar la pregunta que el profe repite en cada diagrama.</p>
+  <div class="stamp">
+    <span>Martes 25/08/2026 · clase 4 de 15</span>
+    <span>Prof. Ing. Gabriel L. Julián</span>
+  </div>
+</header>
+
+<!-- ============================================================ -->
+<section id="ruta">
+  <div class="sec-head"><div class="sec-mark">01</div><h2>Dónde estás parado</h2></div>
+  <p class="measure">La Unidad 1 tiene cuatro bloques y hoy arranca el último. Los tres anteriores fueron construyendo el vocabulario; este los junta.</p>
+
+  <ul class="route">
+    <li><span class="u">1&nbsp;·&nbsp;A</span><span class="t"><b>Introducción y motivación</b>Estructura de un sistema de automatización: planta, sensores, actuadores, controlador, HMI, seguridad. Control jerárquico centralizado vs. distribuido.</span><span class="tag done">visto</span></li>
+    <li><span class="u">1&nbsp;·&nbsp;B</span><span class="t"><b>Fundamentos de autómatas (DES)</b>Sistemas digitales combinacionales vs. secuenciales. FSM: la 4-tupla y la 6-tupla. <b style="display:inline">Paradigmas de Moore y de Mealy.</b> Statecharts de Harel: jerarquía y concurrencia.</span><span class="tag done">visto</span></li>
+    <li><span class="u">1&nbsp;·&nbsp;C</span><span class="t"><b>Especificación formal</b>Redes de Petri (ISO/IEC 15909), teoría de control supervisor, y GRAFCET (IEC 60848): etapas, transiciones, receptividades, reglas de evolución.</span><span class="tag done">visto</span></li>
+    <li class="here"><span class="u">1&nbsp;·&nbsp;D</span><span class="t"><b>Sistemas dinámicos híbridos</b>Interacción de estados continuos y discretos. Modos de operación, conmutación, autómatas híbridos. Modelado y simulación en Stateflow + Simulink.</span><span class="tag now">hoy</span></li>
+  </ul>
+
+  <p class="measure">Después de esto el curso baja del modelo al fierro: la Unidad 2 es el PLC y la norma IEC 61131, la 3 son los métodos de diseño e implementación, la 4 son las comunicaciones industriales y la 5 vuelve al control híbrido pero ya implementado en un autómata programable real.</p>
+
+  <div class="note">
+    <h4>Fechas que importan</h4>
+    <p><b>Parcial 1 — martes 29/09</b>, sobre Unidades 1, 2 y 3. <b>Parcial 2 — 10/11</b>, sobre Unidades 4 y 5. No hay promoción directa: la nota final es <span class="m">0,50 × PGI + 0,25 × P1 + 0,25 × P2</span>, así que el Proyecto Global Integrador pesa tanto como los dos parciales juntos.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============================================================ -->
+<section id="hilo">
+  <div class="sec-head"><div class="sec-mark">02</div><h2>El hilo conductor de toda la materia</h2></div>
+  <p class="measure">Si tuvieras que resumir la materia en una idea, es ésta: <strong>una planta mecatrónica real no es continua ni discreta, es las dos cosas a la vez</strong>, y por eso necesita dos controladores de naturaleza distinta trabajando en simultáneo.</p>
+
+  <div class="grid2">
+    <div class="card">
+      <h4>Estados continuos</h4>
+      <p>Velocidad, posición, temperatura, presión. Evolucionan <strong>con el tiempo</strong>, en forma demorada, porque hay almacenamiento de energía. Variables tipo <em>flow</em>. Se modelan con ecuaciones diferenciales y se controlan con un lazo cerrado muestreado a período <span class="m">Ts</span>.</p>
+    </div>
+    <div class="card">
+      <h4>Estados discretos</h4>
+      <p>Modo de operación, etapa de la secuencia, condición de falla. Evolucionan <strong>por eventos</strong> asincrónicos, saltando de un valor a otro sin pasar por valores intermedios. Variables tipo <em>jump</em>. Se modelan con autómatas.</p>
+    </div>
+  </div>
+
+  <p class="measure">El sistema que junta ambos es un <strong>sistema dinámico híbrido</strong>, y eso es exactamente lo que es un sistema mecatrónico. La práctica del motor que venís haciendo en Simulink es el caso mínimo: la velocidad <span class="m">ω</span> es el estado continuo, el relé ON/OFF es el estado discreto, y cada uno cambia al otro.</p>
+
+  <figure>
+    <div class="figbox">
+      <svg viewBox="0 0 720 410" role="img" aria-label="Diagrama en capas: el control supervisor discreto manda modos al control regulatorio continuo, que actúa sobre la planta; la planta devuelve muestreo al regulatorio y eventos al supervisor; la cadena de seguridad actúa sobre la planta por fuera de esa jerarquía.">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+
+        <!-- supervisor -->
+        <rect x="80" y="26" width="300" height="72" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <text x="230" y="52" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">CONTROL SUPERVISOR</text>
+        <text x="230" y="71" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".72">autómata de estados discretos</text>
+        <text x="230" y="87" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".72">activado por EVENTOS</text>
+
+        <!-- regulatorio -->
+        <rect x="80" y="164" width="300" height="72" rx="3" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <text x="230" y="190" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">CONTROL REGULATORIO</text>
+        <text x="230" y="209" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".72">lazo cerrado, datos muestreados</text>
+        <text x="230" y="225" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".72">activado por TIEMPO (Ts)</text>
+
+        <!-- planta -->
+        <rect x="80" y="302" width="300" height="76" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        <text x="230" y="329" text-anchor="middle" font-size="14" font-weight="600" fill="currentColor">PLANTA</text>
+        <text x="230" y="348" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".72">estados continuos + estados discretos</text>
+        <text x="230" y="364" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".72">multivariable, híbrida</text>
+
+        <!-- bajadas -->
+        <line x1="150" y1="98" x2="150" y2="160" stroke="currentColor" stroke-width="1.4" marker-end="url(#ar)"/>
+        <text x="158" y="124" font-size="11.5" fill="currentColor" opacity=".8">modo, consigna r</text>
+        <line x1="150" y1="236" x2="150" y2="298" stroke="currentColor" stroke-width="1.4" marker-end="url(#ar)"/>
+        <text x="158" y="254" font-size="11.5" fill="currentColor" opacity=".8">u(kT) → actuadores</text>
+
+        <!-- subida corta: muestreo -->
+        <line x1="320" y1="298" x2="320" y2="240" stroke="currentColor" stroke-width="1.4" marker-end="url(#ar)"/>
+        <text x="312" y="290" font-size="11.5" text-anchor="end" fill="currentColor" opacity=".8">y(kT) ← sensores</text>
+
+        <!-- subida larga: eventos -->
+        <path d="M 380 340 L 418 340 L 418 62 L 384 62" fill="none" stroke="currentColor" stroke-width="1.4" marker-end="url(#ar)"/>
+        <text x="426" y="196" font-size="11.5" fill="currentColor" opacity=".8">eventos,</text>
+        <text x="426" y="211" font-size="11.5" fill="currentColor" opacity=".8">status, fallas</text>
+
+        <!-- seguridad -->
+        <g class="svg-signal">
+          <rect x="510" y="164" width="180" height="72" rx="3" fill="none" stroke="currentColor" stroke-width="1.6" stroke-dasharray="5 3"/>
+          <text x="600" y="192" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">SEGURIDAD</text>
+          <text x="600" y="210" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".85">cadena independiente</text>
+          <text x="600" y="226" text-anchor="middle" font-size="11.5" fill="currentColor" opacity=".85">del lazo de control</text>
+          <path d="M 600 236 L 600 340 L 384 340" fill="none" stroke="currentColor" stroke-width="1.6" marker-end="url(#ar)"/>
+          <text x="500" y="326" font-size="11.5" text-anchor="middle" fill="currentColor">corte → estado seguro</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption><b>Las dos jerarquías de control y la tercera vía que las esquiva.</b> El regulatorio corre a período fijo; el supervisor sólo se despierta cuando llega un evento. La cadena de seguridad se dibuja punteada porque llega a la planta <em>sin pasar</em> por el controlador: si el PLC se cuelga, la parada de emergencia igual funciona.</figcaption>
+  </figure>
+</section>
+
+<hr class="rule">
+
+<!-- ============================================================ -->
+<section id="paradigmas">
+  <div class="sec-head"><div class="sec-mark">03</div><h2>Los dos paradigmas</h2></div>
+
+  <p class="measure">Primero, sacate una idea equivocada de encima: <strong>Moore y Mealy no son dos tipos de máquina distintos.</strong> Son dos convenciones sobre <em>dónde se escribe la salida</em>. La parte del autómata que define estados y transiciones es idéntica en los dos casos. Fijate en la definición formal que dio el profe: la 4-tupla no distingue nada.</p>
+
+  <p class="measure" style="font-family:var(--mono);font-size:15px;background:var(--surface-2);padding:14px 18px;border-radius:3px">G = ⟨ Q, E, f, q₀ ⟩</p>
+
+  <p class="measure">Con <span class="m">Q</span> los estados, <span class="m">E</span> el alfabeto de eventos de entrada, <span class="m">f: Q×E → Q</span> la función de transición y <span class="m">q₀</span> el estado inicial. Recién cuando querés explicitar <strong>las salidas</strong> tenés que elegir, y ahí la 4-tupla se convierte en 6-tupla agregando <span class="m">O</span> (alfabeto de salida) y <span class="m">g</span> (función de salida). Toda la diferencia entre Moore y Mealy vive en el dominio de esa única función <span class="m">g</span>.</p>
+
+  <div class="vs">
+    <div class="moore">
+      <h4>Moore</h4>
+      <span class="eq">g : Q → O</span>
+      <ul>
+        <li>La salida es una <strong>propiedad del estado</strong>.</li>
+        <li>Para cambiar la salida tenés que <strong>cambiar de estado</strong>. No hay otra forma.</li>
+        <li>Las entradas influyen en la salida <strong>indirectamente</strong>: sólo empujando la transición.</li>
+        <li>La salida cambia <strong>en forma demorada</strong>, sincronizada con el cambio de estado.</li>
+        <li>Se dibuja <strong>adentro del círculo</strong> del estado.</li>
+      </ul>
+    </div>
+    <div class="mealy">
+      <h4>Mealy</h4>
+      <span class="eq">g : Q × E → O</span>
+      <ul>
+        <li>La salida es una <strong>propiedad de la transición</strong>: del par (estado, evento).</li>
+        <li>La salida puede cambiar <strong>sin cambiar de estado</strong>, si cambia la entrada.</li>
+        <li>Las entradas influyen en la salida <strong>directa e inmediatamente</strong>: hay transferencia directa.</li>
+        <li>La salida cambia <strong>en el acto</strong>, asincrónica respecto del cambio de estado.</li>
+        <li>Se dibuja <strong>sobre la flecha</strong>, con la notación <span class="m">evento / acción</span>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <figure>
+    <div class="figbox">
+      <svg viewBox="0 0 720 286" role="img" aria-label="La misma maquina de dos estados dibujada dos veces: en Moore la salida esta escrita dentro de cada estado; en Mealy la misma salida esta escrita sobre cada flecha de transicion.">
+        <defs>
+          <marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <line x1="378" y1="14" x2="378" y2="272" stroke="currentColor" stroke-width="1" opacity=".2"/>
+
+        <!-- MOORE -->
+        <text x="190" y="22" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="1.3" fill="currentColor" opacity=".55">LA SALIDA VIVE EN EL ESTADO</text>
+        <path d="M 118 112 Q 190 42 262 112" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar2)"/>
+        <path d="M 262 180 Q 190 250 118 180" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar2)"/>
+        <text x="190" y="56" text-anchor="middle" font-size="12.5" fill="currentColor">u = 1</text>
+        <text x="190" y="240" text-anchor="middle" font-size="12.5" fill="currentColor">u = 0</text>
+        <circle cx="90" cy="146" r="44" fill="var(--surface)" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="290" cy="146" r="44" fill="var(--surface)" stroke="currentColor" stroke-width="1.6"/>
+        <text x="90" y="141" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">PARADO</text>
+        <text x="290" y="141" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">MARCHA</text>
+        <g class="svg-accent">
+          <text x="90" y="163" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">y = 0</text>
+          <text x="290" y="163" text-anchor="middle" font-size="14.5" font-weight="700" fill="currentColor">y = 1</text>
+        </g>
+        <text x="190" y="274" text-anchor="middle" font-size="12" font-weight="700" letter-spacing=".9" fill="currentColor" opacity=".5">MOORE</text>
+
+        <!-- MEALY -->
+        <text x="566" y="22" text-anchor="middle" font-size="11.5" font-weight="700" letter-spacing="1.3" fill="currentColor" opacity=".55">LA SALIDA VIVE EN LA TRANSICIÓN</text>
+        <path d="M 494 112 Q 566 42 638 112" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar2)"/>
+        <path d="M 638 180 Q 566 250 494 180" fill="none" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar2)"/>
+        <g class="svg-signal">
+          <text x="566" y="56" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">u = 1 / y := 1</text>
+          <text x="566" y="240" text-anchor="middle" font-size="13" font-weight="700" fill="currentColor">u = 0 / y := 0</text>
+        </g>
+        <circle cx="466" cy="146" r="44" fill="var(--surface)" stroke="currentColor" stroke-width="1.6"/>
+        <circle cx="666" cy="146" r="44" fill="var(--surface)" stroke="currentColor" stroke-width="1.6"/>
+        <text x="466" y="152" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">PARADO</text>
+        <text x="666" y="152" text-anchor="middle" font-size="13" font-weight="600" fill="currentColor">MARCHA</text>
+        <text x="566" y="274" text-anchor="middle" font-size="12" font-weight="700" letter-spacing=".9" fill="currentColor" opacity=".5">MEALY</text>
+      </svg>
+    </div>
+    <figcaption><b>Misma máquina, misma especificación, dos convenciones de dibujo.</b> Los estados, las flechas y las condiciones son idénticos. Lo único que se movió de lugar es el texto de la salida: adentro del círculo a la izquierda, encima de la flecha a la derecha. Cuando el profe señala un diagrama y pregunta, ésta es literalmente la pregunta que está haciendo.</figcaption>
+  </figure>
+
+  <h3>Por qué importa: el retardo de un paso</h3>
+  <p class="measure">Que la salida esté escrita en un lado o en el otro no es sólo notación. Cambia <em>cuándo</em> reacciona el sistema, y eso se ve en un diagrama de tiempos.</p>
+
+  <figure>
+    <div class="figbox">
+      <svg viewBox="0 0 740 330" role="img" aria-label="Diagrama de tiempos con cuatro trazas: la entrada u, el estado, la salida Moore y la salida Mealy. La salida Mealy cambia en el mismo paso que la entrada; la salida Moore cambia un paso después, junto con el estado.">
+        <defs>
+          <marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <!-- grilla -->
+        <g opacity=".16" stroke="currentColor" stroke-width="1">
+          <line x1="120" y1="38" x2="120" y2="298"/><line x1="195" y1="38" x2="195" y2="298"/>
+          <line x1="270" y1="38" x2="270" y2="298"/><line x1="345" y1="38" x2="345" y2="298"/>
+          <line x1="420" y1="38" x2="420" y2="298"/><line x1="495" y1="38" x2="495" y2="298"/>
+          <line x1="570" y1="38" x2="570" y2="298"/><line x1="645" y1="38" x2="645" y2="298"/>
+          <line x1="720" y1="38" x2="720" y2="298"/>
+        </g>
+        <!-- guías destacadas -->
+        <line x1="270" y1="38" x2="270" y2="308" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" opacity=".55"/>
+        <line x1="345" y1="38" x2="345" y2="308" stroke="currentColor" stroke-width="1.2" stroke-dasharray="4 3" opacity=".55"/>
+
+        <!-- u -->
+        <text x="108" y="77" text-anchor="end" font-size="13" font-weight="600" fill="currentColor">u</text>
+        <text x="108" y="93" text-anchor="end" font-size="10.5" fill="currentColor" opacity=".6">entrada</text>
+        <polyline points="120,88 270,88 270,55 570,55 570,88 720,88" fill="none" stroke="currentColor" stroke-width="2"/>
+
+        <!-- estado -->
+        <text x="108" y="142" text-anchor="end" font-size="13" font-weight="600" fill="currentColor">q</text>
+        <text x="108" y="158" text-anchor="end" font-size="10.5" fill="currentColor" opacity=".6">estado</text>
+        <rect x="120" y="120" width="225" height="32" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+        <rect x="345" y="120" width="300" height="32" fill="currentColor" opacity=".1"/>
+        <rect x="345" y="120" width="300" height="32" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <rect x="645" y="120" width="75" height="32" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".55"/>
+        <text x="232" y="141" text-anchor="middle" font-size="12" fill="currentColor">PARADO</text>
+        <text x="495" y="141" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">MARCHA</text>
+
+        <!-- moore -->
+        <g class="svg-accent">
+          <text x="108" y="207" text-anchor="end" font-size="13" font-weight="700" fill="currentColor">y</text>
+          <text x="108" y="223" text-anchor="end" font-size="10.5" fill="currentColor">Moore</text>
+          <polyline points="120,223 345,223 345,190 645,190 645,223 720,223" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        </g>
+        <!-- mealy -->
+        <g class="svg-signal">
+          <text x="108" y="275" text-anchor="end" font-size="13" font-weight="700" fill="currentColor">y</text>
+          <text x="108" y="291" text-anchor="end" font-size="10.5" fill="currentColor">Mealy</text>
+          <polyline points="120,291 270,291 270,258 570,258 570,291 720,291" fill="none" stroke="currentColor" stroke-width="2.4"/>
+        </g>
+
+        <!-- anotacion retardo -->
+        <line x1="272" y1="176" x2="343" y2="176" stroke="currentColor" stroke-width="1.3" marker-start="url(#ar3)" marker-end="url(#ar3)"/>
+        <text x="307" y="170" text-anchor="middle" font-size="11.5" font-weight="600" fill="currentColor">1 paso</text>
+
+        <!-- eje -->
+        <line x1="120" y1="304" x2="726" y2="304" stroke="currentColor" stroke-width="1" opacity=".4"/>
+        <g font-size="10.5" fill="currentColor" opacity=".55" text-anchor="middle">
+          <text x="120" y="320">k</text><text x="195" y="320">k+1</text><text x="270" y="320">k+2</text>
+          <text x="345" y="320">k+3</text><text x="420" y="320">k+4</text><text x="495" y="320">k+5</text>
+          <text x="570" y="320">k+6</text><text x="645" y="320">k+7</text><text x="720" y="320">k+8</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption><b>La entrada sube en k+2; el estado recién cambia en k+3.</b> La salida Mealy ya se movió en k+2, porque lee la entrada de <em>ahora</em>. La salida Moore espera al cambio de estado. Ese hueco de un paso es toda la diferencia práctica — y es la razón por la que Mealy suele necesitar menos estados pero es más sensible al ruido de la entrada: un glitch de la entrada aparece en la salida Mealy y no en la Moore.</figcaption>
+  </figure>
+
+  <h3>La misma idea, vista como circuito</h3>
+  <p class="measure">Si te resulta más cómodo pensarlo en bloques, la diferencia es un solo cable.</p>
+
+  <figure>
+    <div class="figbox">
+      <svg viewBox="0 0 700 368" role="img" aria-label="Dos diagramas de bloques. En Moore la entrada llega sólo a la lógica de próximo estado y la lógica de salida se alimenta únicamente del registro de estado. En Mealy existe además un cable directo desde la entrada hasta la lógica de salida.">
+        <defs>
+          <marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+            <path d="M 0 0 L 10 5 L 0 10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <!-- ===== MOORE ===== -->
+        <text x="20" y="24" font-size="12" font-weight="700" letter-spacing="1.2" fill="currentColor" opacity=".6">MOORE</text>
+        <line x1="20" y1="82" x2="86" y2="82" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar4)"/>
+        <text x="24" y="74" font-size="12" fill="currentColor">u</text>
+        <rect x="90" y="56" width="118" height="52" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="149" y="79" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">f</text>
+        <text x="149" y="95" text-anchor="middle" font-size="10.5" fill="currentColor" opacity=".7">próx. estado</text>
+        <line x1="208" y1="82" x2="246" y2="82" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar4)"/>
+        <rect x="250" y="56" width="130" height="52" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <text x="315" y="79" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">q</text>
+        <text x="315" y="95" text-anchor="middle" font-size="10.5" fill="currentColor" opacity=".7">memoria</text>
+        <line x1="380" y1="82" x2="426" y2="82" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar4)"/>
+        <rect x="430" y="56" width="108" height="52" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="484" y="79" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">g</text>
+        <text x="484" y="95" text-anchor="middle" font-size="10.5" fill="currentColor" opacity=".7">salida</text>
+        <line x1="538" y1="82" x2="600" y2="82" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar4)"/>
+        <text x="606" y="87" font-size="12" fill="currentColor">y</text>
+        <path d="M 403 82 L 403 138 L 130 138 L 130 112" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#ar4)"/>
+        <circle cx="403" cy="82" r="3" fill="currentColor"/>
+        <text x="266" y="152" font-size="11" fill="currentColor" opacity=".7">realimentación del estado actual</text>
+
+        <line x1="20" y1="180" x2="680" y2="180" stroke="currentColor" stroke-width="1" opacity=".22"/>
+
+        <!-- ===== MEALY ===== -->
+        <text x="20" y="212" font-size="12" font-weight="700" letter-spacing="1.2" fill="currentColor" opacity=".6">MEALY</text>
+        <line x1="20" y1="270" x2="86" y2="270" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar4)"/>
+        <text x="24" y="262" font-size="12" fill="currentColor">u</text>
+        <rect x="90" y="244" width="118" height="52" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="149" y="267" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">f</text>
+        <text x="149" y="283" text-anchor="middle" font-size="10.5" fill="currentColor" opacity=".7">próx. estado</text>
+        <line x1="208" y1="270" x2="246" y2="270" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar4)"/>
+        <rect x="250" y="244" width="130" height="52" rx="3" fill="none" stroke="currentColor" stroke-width="2.2"/>
+        <text x="315" y="267" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">q</text>
+        <text x="315" y="283" text-anchor="middle" font-size="10.5" fill="currentColor" opacity=".7">memoria</text>
+        <line x1="380" y1="270" x2="426" y2="270" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar4)"/>
+        <rect x="430" y="244" width="108" height="52" rx="3" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <text x="484" y="267" text-anchor="middle" font-size="12" font-weight="600" fill="currentColor">g</text>
+        <text x="484" y="283" text-anchor="middle" font-size="10.5" fill="currentColor" opacity=".7">salida</text>
+        <line x1="538" y1="270" x2="600" y2="270" stroke="currentColor" stroke-width="1.5" marker-end="url(#ar4)"/>
+        <text x="606" y="275" font-size="12" fill="currentColor">y</text>
+        <path d="M 403 270 L 403 224 L 130 224 L 130 240" fill="none" stroke="currentColor" stroke-width="1.3" marker-end="url(#ar4)"/>
+        <circle cx="403" cy="270" r="3" fill="currentColor"/>
+        <!-- feedthrough -->
+        <g class="svg-signal">
+          <path d="M 56 270 L 56 352 L 484 352 L 484 300" fill="none" stroke="currentColor" stroke-width="2.2" marker-end="url(#ar4)"/>
+          <circle cx="56" cy="270" r="3.4" fill="currentColor"/>
+          <text x="270" y="337" text-anchor="middle" font-size="12" font-weight="700" fill="currentColor">transferencia directa: u llega a la salida sin pasar por la memoria</text>
+        </g>
+      </svg>
+    </div>
+    <figcaption><b>El cable naranja es Mealy.</b> Sacalo y tenés Moore. Ese camino directo es también el motivo por el que un chart Mealy puede generarte un <em>algebraic loop</em> en Simulink si cerrás la realimentación alrededor de él, y un Moore nunca: el registro de estado rompe el lazo algebraico.</figcaption>
+  </figure>
+
+  <h3>Cómo contestar cuando el profe pregunta</h3>
+  <p class="measure">No hace falta razonar de cero cada vez. Aplicá estas tres preguntas en orden; con la primera casi siempre alcanza.</p>
+
+  <div class="test">
+    <div><span class="qn"></span>
+      <p class="q">¿Dónde está escrita la salida en el dibujo?</p>
+      <p class="a">Adentro del círculo o del rectángulo del estado → <b>Moore</b>. Sobre la flecha, con la barra de <span class="m">evento / acción</span> → <b>Mealy</b>. Es la respuesta directa el 90&nbsp;% de las veces.</p></div>
+    <div><span class="qn"></span>
+      <p class="q">Si cambio una entrada pero no cambio de estado, ¿cambia la salida?</p>
+      <p class="a">Si cambia → <b>Mealy</b>, porque la salida está leyendo la entrada. Si no cambia → <b>Moore</b>, porque la salida sólo sabe en qué estado está.</p></div>
+    <div><span class="qn"></span>
+      <p class="q">¿La salida es un nivel sostenido o un pulso instantáneo?</p>
+      <p class="a">Un nivel que dura todo lo que dura el modo → <b>Moore</b>. Un pulso que ocurre en el instante de la transición y después se va → <b>Mealy</b>. Ojo: un pulso <em>memorizado</em> que queda seteado no cuenta como Mealy, porque lo que quedó es un estado.</p></div>
+  </div>
+
+  <div class="key">
+    <h4>La frase para memorizar</h4>
+    <p><strong>Moore mira sólo dónde está parado. Mealy mira además qué está pasando ahora.</strong></p>
+  </div>
+
+  <h3>Tres cosas que suelen tomarse como repregunta</h3>
+
+  <p class="measure"><strong>Son equivalentes en poder expresivo.</strong> Cualquier máquina de Mealy se puede convertir en una de Moore y viceversa: describen exactamente el mismo conjunto de comportamientos. Lo que cambia es el costo. Pasar de Mealy a Moore normalmente <em>aumenta el número de estados</em>, porque hay que crear un estado distinto por cada combinación de salida que antes vivía en una flecha. Pasar de Moore a Mealy suele reducir estados pero introduce la transferencia directa.</p>
+
+  <p class="measure"><strong>Un sistema sin memoria no es ni Moore ni Mealy: es combinacional.</strong> Si la salida depende sólo del valor instantáneo de las entradas y no hay ningún estado interno, no hay autómata. Esta distinción es la que separa la Unidad 1&nbsp;B en dos: sistemas digitales combinacionales (estáticos, sin memoria) vs. secuenciales (dinámicos, con memoria) — y los secuenciales <em>son</em> los autómatas.</p>
+
+  <p class="measure"><strong>En la práctica casi todo es mixto.</strong> Un diagrama real suele tener algunas salidas atadas a estados y otras atadas a transiciones. Por eso el profe pregunta "¿esto es Moore o Mealy?" señalando <em>una salida en particular</em>, no el diagrama entero. En el material de cátedra esto aparece explícitamente como "paradigma de Moore parcial" y "paradigma de Mealy parcial" cuando se diseña por emulación de biestables S-R.</p>
+</section>
+
+<hr class="rule">
+
+<!-- ============================================================ -->
+<section id="donde">
+  <div class="sec-head"><div class="sec-mark">04</div><h2>Dónde aparece cada paradigma en las herramientas</h2></div>
+
+  <p class="measure">Ésta es la parte que hace que la pregunta deje de ser abstracta: cada herramienta que vas a usar tiene su propia forma de expresar Moore y Mealy, y saber cuál es cuál te da la respuesta gratis.</p>
+
+  <h3>En Stateflow</h3>
+  <p class="measure">Stateflow te obliga a declarar el tipo de chart, y según cuál elijas te prohíbe cosas para garantizar que el modelo <em>realmente</em> cumpla el paradigma.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Tipo de chart</th><th>Dónde se escriben las salidas</th><th>Qué te prohíbe</th></tr></thead>
+      <tbody>
+        <tr><td><b>Classic</b><br><span style="color:var(--ink-soft);font-size:13.5px">el default</span></td><td>Donde quieras: acciones de estado (<span class="m">entry</span>, <span class="m">during</span>, <span class="m">exit</span>) y acciones de transición.</td><td>Nada. Mezcla los dos paradigmas — por eso un chart Classic no es "ni Moore ni Mealy".</td></tr>
+        <tr><td><b>Moore</b></td><td>Sólo en acciones de estado, y escritas <em>sin</em> las palabras clave <span class="m">entry</span>/<span class="m">during</span>/<span class="m">exit</span>.</td><td>No podés usar acciones de transición, ni hacer que la salida dependa de una entrada, ni leer Data Store Memory, ni difundir eventos.</td></tr>
+        <tr><td><b>Mealy</b></td><td>Sólo en las <em>acciones de condición</em> de las transiciones — el bloque <span class="m">{ }</span> que va pegado a la condición.</td><td>No podés usar acciones de estado <em>ni</em> acciones de transición (las que van después de la barra <span class="m">/</span>), ni Data Store Memory, ni difundir eventos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <h4>El detalle fino que casi nadie sabe</h4>
+    <p>En un chart Mealy, Stateflow prohíbe tanto las acciones de estado como las <em>acciones de transición</em>. Suena contradictorio, pero no lo es: las salidas van en la <strong>acción de condición</strong> (se ejecuta al evaluarse la condición, en el mismo instante), no en la <strong>acción de transición</strong> (se ejecuta recién cuando el camino de transición se completa). La distinción existe justamente para que la salida no pueda depender del <em>próximo</em> estado.</p>
+  </div>
+
+  <h3>En GRAFCET (IEC 60848)</h3>
+  <p class="measure">Acá está la traducción que te va a servir más, porque GRAFCET no habla de Moore ni de Mealy pero define exactamente las dos cosas con otros nombres:</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>En GRAFCET</th><th>Comportamiento</th><th class="mono">Paradigma</th></tr></thead>
+      <tbody>
+        <tr><td><b>Acción continua</b><br><span style="color:var(--ink-soft);font-size:13.5px">asignación según estado</span></td><td>La acción está asociada a la <b>etapa</b> y está activa exactamente mientras la etapa esté activa. Se apaga sola al desactivarse la etapa.</td><td><b style="color:var(--accent)">Moore</b></td></tr>
+        <tr><td><b>Acción memorizada</b><br><span style="color:var(--ink-soft);font-size:13.5px">asignación según evento</span></td><td>La acción se dispara por un <b>evento</b> (el franqueo de la transición, un flanco de la receptividad) y queda asignada hasta que otra acción la cambie.</td><td><b style="color:var(--signal)">Mealy</b></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="measure">Así que si te muestra un GRAFCET y pregunta el paradigma, mirá si la acción está dibujada en el rectángulo colgado de la etapa (continua → Moore) o si tiene una condición de evento asociada a la transición (memorizada → Mealy).</p>
+
+  <h3>En tu propia práctica del motor</h3>
+  <p class="measure">El relé con histéresis que simulaste es el ejemplo más limpio que vas a tener a mano, y conviene que lo tengas listo para dar como respuesta:</p>
+
+  <div class="card" style="margin:22px 0">
+    <p><b>Estados:</b> <span class="m">{ ON, OFF }</span> — dos, porque hay memoria.<br>
+    <b>Entrada:</b> <span class="m">ω</span>, la velocidad (viene del subsistema continuo).<br>
+    <b>Transiciones:</b> <span class="m">ON → OFF</span> cuando <span class="m">ω ≥ ω_hi</span>; <span class="m">OFF → ON</span> cuando <span class="m">ω ≤ ω_lo</span>.<br>
+    <b>Salida:</b> <span class="m">s = 1</span> en ON, <span class="m">s = 0</span> en OFF.</p>
+    <p style="margin-top:14px"><b style="color:var(--accent)">Es Moore</b>, y la razón es que la salida <span class="m">s</span> está determinada enteramente por el estado. La velocidad <span class="m">ω</span> es la que dispara las transiciones, pero no toca la salida directamente: llega a ella sólo a través del cambio de estado. Eso es exactamente <span class="m">g : Q → O</span>.</p>
+  </div>
+
+  <div class="note">
+    <h4>El giro que hace que todo encaje</h4>
+    <p>Sacale la histéresis a ese mismo sistema —o sea, poné un único umbral <span class="m">ω_ref</span> en vez de la banda— y <strong>deja de ser un autómata</strong>: <span class="m">s = (ω &lt; ω_ref)</span> es lógica puramente combinacional, sin memoria y sin estados. La banda de histéresis <em>es</em> lo que introduce la memoria. Es el mismo salto conceptual que el profe marca entre sistemas digitales combinacionales y secuenciales, pero en un caso que ya simulaste vos.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============================================================ -->
+<section id="herramientas">
+  <div class="sec-head"><div class="sec-mark">05</div><h2>Las herramientas de especificación</h2></div>
+
+  <p class="measure">Todas modelan lo mismo —comportamiento secuencial de estados discretos— pero cada una agrega algo que la anterior no tenía. Se entienden mejor como una escalera que como alternativas sueltas.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th>Herramienta</th><th>Qué agrega respecto de la anterior</th><th>Para qué sirve mejor</th></tr></thead>
+      <tbody>
+        <tr>
+          <td><b>FSM</b><br><span style="color:var(--ink-soft);font-size:13.5px">Autómata finito</span></td>
+          <td>La base: un conjunto finito de estados, eventos, y una función de transición. Moore y Mealy son sus dos convenciones de salida.</td>
+          <td>Sistemas chicos, un solo hilo secuencial. Se vuelve inmanejable rápido: la cantidad de estados explota.</td>
+        </tr>
+        <tr>
+          <td><b>Statecharts</b><br><span style="color:var(--ink-soft);font-size:13.5px">Harel, 1987</span></td>
+          <td><b>Jerarquía</b> (descomposición OR: un estado contiene sub-estados exclusivos), <b>concurrencia</b> (descomposición AND: regiones paralelas activas a la vez) y <b>comunicación</b> por eventos.</td>
+          <td>Ataca directamente la explosión de estados de la FSM. Es la base de Stateflow y de las máquinas de estado de UML.</td>
+        </tr>
+        <tr>
+          <td><b>Redes de Petri</b><br><span style="color:var(--ink-soft);font-size:13.5px">RdP / PN</span></td>
+          <td>Marcas (<em>tokens</em>) que se reparten entre lugares, lo que permite representar <b>recursos compartidos</b> y sincronización, y sobre todo <b>análisis formal</b>: alcanzabilidad, vivacidad, detección de bloqueos.</td>
+          <td>Cuando necesitás <em>demostrar</em> que el sistema no se traba, no que parece que no se traba. Es la herramienta más matemática de las cuatro.</td>
+        </tr>
+        <tr>
+          <td><b>GRAFCET</b><br><span style="color:var(--ink-soft);font-size:13.5px">Grafo Funcional de Control Etapa-Transición</span></td>
+          <td>Reglas de evolución normalizadas y una notación pensada para la industria: etapas, transiciones, receptividades, acciones, y estructuras de secuencia, selección y paralelismo.</td>
+          <td>Especificar sin ambigüedad qué tiene que hacer el automatismo, en un documento que entiendan tanto el que diseña como el que programa.</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="key">
+    <h4>Trampa clásica de parcial</h4>
+    <p><strong>GRAFCET y SFC se dibujan casi igual, pero no son lo mismo ni los rige la misma norma.</strong> GRAFCET es un lenguaje de <em>especificación</em> (qué debe hacer el sistema) y lo define <span class="m">IEC 60848</span>. SFC es un lenguaje de <em>implementación</em>, ejecutable dentro de un PLC, y lo define <span class="m">IEC 61131-3</span>. Uno describe, el otro corre.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============================================================ -->
+<section id="normas">
+  <div class="sec-head"><div class="sec-mark">06</div><h2>Cómo está regulado todo esto</h2></div>
+
+  <p class="measure">Quién dicta qué: la <strong>IEC</strong> (International Electrotechnical Commission) cubre casi todo lo eléctrico y electrónico industrial; <strong>ISO</strong> aparece en lo general y en seguridad de maquinaria; <strong>IEEE</strong> en redes. <strong>PLCopen</strong> no es un organismo de normalización sino una asociación de fabricantes que arma perfiles y certificaciones <em>sobre</em> la IEC 61131-3 — no confundir.</p>
+
+  <div class="tw">
+    <table>
+      <thead><tr><th class="mono">Norma</th><th>Qué regula</th><th>Dónde aparece</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">IEC 60848<br>Ed. 3.0 (2013)</td><td>El lenguaje GRAFCET de especificación para diagramas funcionales secuenciales. Sigue vigente.</td><td>Unidad 1&nbsp;C</td></tr>
+        <tr><td class="mono">ISO/IEC 15909</td><td>Redes de Petri de alto nivel: conceptos y notación gráfica, formato de intercambio (PNML), extensiones.</td><td>Unidad 1&nbsp;C</td></tr>
+        <tr><td class="mono">IEC 61131</td><td>La familia completa de autómatas programables. Parte 1: información general. Parte 2: requisitos de hardware. Parte 6: seguridad funcional.</td><td>Unidad 2</td></tr>
+        <tr><td class="mono">IEC 61131-3</td><td>Lenguajes de programación de PLC: LD, FBD, ST, SFC (IL quedó obsoleto) más las extensiones de orientación a objetos, y el modelo de software: configuración, recursos, tareas, POUs.</td><td>Unidades 2 y 3</td></tr>
+        <tr><td class="mono">IEC 61508</td><td>La norma madre de seguridad funcional para sistemas E/E/PE. Define los niveles SIL. Ed. 2 (2010).</td><td>Unidad 2&nbsp;B</td></tr>
+        <tr><td class="mono">IEC 62061</td><td>Seguridad funcional aplicada a maquinaria, en clave SIL. Ed. 2 (2021). Convive con ISO 13849-1, que resuelve lo mismo en clave PL (<em>performance level</em>).</td><td>Unidad 2&nbsp;B</td></tr>
+        <tr><td class="mono">IEC 61800-5-2</td><td>Seguridad funcional en accionamientos eléctricos de velocidad variable (las funciones STO, SS1, SLS y compañía).</td><td>Unidad 2&nbsp;B</td></tr>
+        <tr><td class="mono">ISO/OSI<br>IEEE 802.3</td><td>El modelo de 7 capas (que en buses de campo se simplifica a física–enlace–aplicación) y Ethernet, base de PROFINET, EtherNet/IP y EtherCAT.</td><td>Unidad 4</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="note">
+    <h4>Un dato que puede sumarte</h4>
+    <p>El material de la cátedra referencia la <b>IEC 61131-3 Ed. 3.0 (2013)</b>, pero en mayo de 2025 se publicó la <b>Ed. 4.0</b>. Si lo mencionás, aclará que la estructura general —los cinco lenguajes, el modelo de software, las POUs— no cambió; la revisión afina definiciones y las extensiones de orientación a objetos.</p>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============================================================ -->
+<section id="catedra">
+  <div class="sec-head"><div class="sec-mark">07</div><h2>Qué vas a usar en la cátedra</h2></div>
+
+  <div class="grid2">
+    <div class="card">
+      <h4 style="color:var(--signal)">Ahora — Unidades 1 y 5</h4>
+      <p><b>MATLAB / Simulink / Stateflow.</b> Es la herramienta de la clase de hoy. Simulink para la parte continua (la planta), Stateflow para el autómata discreto, y los dos juntos para el sistema híbrido. Es también donde vas a hacer el diseño basado en modelos (MBD) y las simulaciones Model-in-the-Loop.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--signal)">Ahora — Unidad 1&nbsp;C</h4>
+      <p><b>GRAFCET</b> a mano, más <b>GRAFCET Studio</b> como entorno de dibujo y simulación. Acá lo importante no es la herramienta sino dominar las cinco reglas de evolución, que es lo que se toma.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--ink-faint)">Después — Unidades 2, 3 y 5</h4>
+      <p><b>CODESYS</b> y <b>TIA Portal STEP7 / PLCSIM</b> (Siemens). Son los IDE donde vas a programar en los lenguajes IEC 61131-3 e implementar de verdad el control secuencial en un PLC, incluida la generación automática de código ST desde Stateflow.</p>
+    </div>
+    <div class="card">
+      <h4 style="color:var(--ink-faint)">El cierre</h4>
+      <p><b>Co-simulación Software-in-the-Loop</b> entre Simulink y el PLC: la planta simulada en Simulink, el control corriendo en el autómata (o en PLCSIM). Es el objetivo al que apunta todo el recorrido, y probablemente el formato del Proyecto Global Integrador.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="rule">
+
+<!-- ============================================================ -->
+<section id="check">
+  <div class="sec-head"><div class="sec-mark">08</div><h2>Autochequeo antes del parcial</h2></div>
+  <p class="measure">Si podés contestar estas sin mirar, la Unidad 1 la tenés. Están calcadas del estilo de preguntas que ya viste.</p>
+  <ol class="measure">
+    <li>Esquematizar la estructura conceptual de un sistema de automatización y decir qué hace cada componente.</li>
+    <li>Definir sistema dinámico y clasificarlo: físico de estados continuos, simbólico de estados discretos, e híbrido. Decir qué tipo de variable maneja cada uno (<em>flow</em>, <em>jump</em>) y qué almacena e intercambia cada uno (energía, información).</li>
+    <li>Definir FSM y sus cuatro componentes: estados, transiciones, acciones, eventos o condiciones. Escribir la 4-tupla y la 6-tupla.</li>
+    <li><b>Explicar Moore vs. Mealy y las diferencias.</b> Poder dibujar la misma máquina de las dos formas y explicar el retardo de un paso.</li>
+    <li>Describir la estructura de GRAFCET (etapas, transiciones, enlaces dirigidos) y su interpretación (acciones, receptividades), con los estados posibles de cada elemento.</li>
+    <li>Enunciar las cinco reglas de evolución de GRAFCET.</li>
+    <li>Explicar qué es un sistema dinámico híbrido y dar un ejemplo con su modo de operación y su ley de conmutación. <span style="color:var(--ink-soft)">— esto es lo de hoy, y tu práctica del motor ya es la respuesta.</span></li>
+  </ol>
+</section>
+
+<footer>
+  Armado a partir del material de cátedra AyCD 2026 (Programa P1, Planificación P2, deck Unidad 1,<br>
+  IEC 60848 Ed. 3.0, Harel 1987, Stateflow R2026a Getting Started) y de tus propios resúmenes.
+</footer>
+
+</div>
+</body>
+</html>

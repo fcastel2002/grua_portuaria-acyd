@@ -1,0 +1,899 @@
+FUENTE: 04_Material_de_catedra/Unidad 2/AyCD_02b_IEEE IEMag 2014-06_4. Industrial CYBERSECURITY.pdf
+
+=== pág 1 ===
+                                                                     Industrial
+                                                                  Cybersecurity
+
+                                                      T
+Improving Security                                                    he protection of a networked industrial control system (ICS) against
+                                                                      cyberattacks and malicious behavior is a process that should be taken
+Through Access Control                                                into account since the very beginning of the system’s conception. This
+Policy Models                                                         is true, in particular, for the design and verification of access control
+                                                                      policies that build up the core of any protection scheme. The aim of
+                                                                      this article is to assess the general framework and shed some light on
+                                                                      the research activities concerning the analysis and verification of ac-
+                                                      cess policies in ICSs, which are currently being carried out in our laboratory.
+Adriano Valenzano                                        Cyberattacks on ICSs and critical infrastructures have constantly gained
+                                                      popularity in the last years and received increased attention not only from the
+
+                                                      Digital Object Identifier 10.1109/MIE.2014.2311313
+                                                      Date of publication: 19 June 2014
+
+
+
+
+6 IEEE industrial electronics magazine  ■ June 2014                                                                        1932-4529/14©2014IEEE
+
+
+=== pág 2 ===
+          scientific community and             effectively granting a satisfactory level           the exposure of an ICS
+          technical interest groups but        of security for the target system.                  to threats that can be
+          also from management and                 Securing an ICS involves several dif-           launched from inside
+          governmental authorities and         ferent aspects, which range from the                its system has been
+          even mass media.                     assessment of risks to the selection of             recognized for several
+              There is a general consen-       proper security policies, adoption of               years [11] but attacks
+          sus today that protecting ICSs       countermeasures, management of secu-                that originate from
+          against the malicious behav-         rity patches and updates, and detection             the outside and are
+          ior and menaces carried out          and reaction to incidents. Every protec-            carried out by leveraging remote con-
+          through cyberspace is no lon-        tion scheme, however, cannot abstract               nectivity are, surely and unfortunately,
+          ger an option and that security      from the availability of suitable access            gaining more and more popularity. This
+          has to be considered a basic re-     control policies and mechanisms that                is mainly due to the introduction in ICSs
+          quirement in all typical phases      are at the basis of the whole security              of hardware (h/w) and software (s/w)
+          of an ICS’s life cycle, including    framework. Access control alone is not              components, which are based on popu-
+          the design, development, de-         sufficient to grant protection against              lar IT technologies developed and wide-
+          ployment, operation, main-           malicious attacks; in fact, it is not able          ly adopted in other application areas
+          tenance, and even disposal.          to prevent an attacker from impersonat-             such as personal computing and even
+          This concept has been well           ing a legitimate user and carrying out              consumer electronics.
+          assessed in large enterprises        unwanted actions in his/her place. How-                 The progressive replacement of pro-
+          and mastered by those people         ever, access policies and their enforce-            prietary h/w and s/w elements with more
+          who are responsible for manag-       ment are needed as a basic building                 conventional, inexpensive devices of
+          ing and operating huge critical      block for implementing effective coun-              widespread use and off-the-shelf avail-
+          infrastructures such as those        termeasures in ICSs.                                ability, such as MS-Windows or Linux-
+   Image licensed by Ingram Publishing
+
+
+
+
+          concerning power, gas, and wa-                                                           based industrial personal computers
+          ter distribution; transportation     The Security Process                                (PCs), has brought a number of benefits
+          systems; gas and oil produc-         One of the main reasons for finding so              from the points of view of functionality,
+          tion; and food production and        many deep differences in the approach               performance, and cost. However, the
+          distribution. In most of these       to ICS cybersecurity with respect to                same well-known security problems ex-
+          cases, security-­ oriented stan-     more conventional information tech-                 perienced by conventional IT-networked
+          dards and/or good practice           nology (IT) systems is due to the much              systems have been inherited. In the case
+          guidelines have also been de-        longer life of the former. ICSs are often           of general-purpose IT systems, however,
+          veloped that are able to meet        designed and expected to last for de-               the reduced life span and rapid replace-
+          the specific requirements of         cades, which is quite a long time with              ment of technologies have enabled the
+the relevant application areas, and they       respect to the average life of many tech-           adoption of effective countermeasures
+are usually applied rigorously in plan-        nologies used for their implementation              and security approaches that can hardly
+ning and deploying new systems.                (for instance, most types of central pro-           be applied to ICSs [3]. On the one hand, in
+    The situation, however, is a bit differ-   cessing units and microcontrollers have             fact, some popular security solutions and
+ent when small and medium enterprises          a life span of only a few years). Many              common practices, such as the adoption
+(SMEs) are considered, particularly in         ICSs still in use today were originally             of antivirus products and s/w patches
+manufacturing and automation scenar-           conceived as insulated systems, i.e., not           and updates, are out of dispute in many
+ios, where sometimes full awareness of         connected to any (external) communi-                ICSs because of their peculiar needs (e.g.,
+potential risks and their unwanted con-        cation network and/or to the Internet.              real-time and availability requirements).
+sequences has yet to be reached. In fact,      The subsequent interconnection with                     On the other hand, however, engi-
+as far as we can say, in a nonnegligible       other kinds of systems (e.g., office and            neers often respect their basic prin-
+number of SME cases, the protection            enterprise networks) to take advantage              ciples and “never change a running
+against malicious attacks is not consid-       of new appealing features, such as re-              system.” This attitude is not due to a
+ered a mandatory requirement from the          mote monitoring, control, and mainte-               lack of flexibility in the engineers’ under-
+initial conception of a new ICS but rath-      nance, is at the basis of their exposure            standing or will to introduce changes,
+er is treated as a sort of add-on feature      to menaces that were not taken into ac-             but it is instead motivated by pragmatic
+that can be introduced in the system           count at all when those ICSs where origi-           reasons. Many ICSs have to work 24 h/d,
+at a later time, i.e., when the system is      nally designed.                                     7 d/wk with total availability; even short
+deployed and put to work. This assump-             In the last decade, this aspect has been        stops can negatively affect the produc-
+tion, however, is in clear contrast with       pointed out several times in the scientific         tion and/or the quality of products,
+the largely shared belief that the ICS’s       literature [1]–[5], and many solutions              which unavoidably results in finan-
+security should be dealt with not as a         tailored to cope with the typical require-          cial losses. A conservative approach
+product but rather as a process and can        ments of different application areas have           is then more than understandable, in
+lead to difficulty, if not impossibility, in   also been proposed [6]–[10]. Moreover,              particular, in the absence of a suitable
+
+
+                                                                                              June 2014 ■ IEEE industrial electronics magazine  7
+
+
+=== pág 3 ===
+                                                                                                    that the process in ­Figure 1 is iterative
+                                                                                                    and can be triggered/retriggered by
+The reduced life span and rapid replacement                                                         several different kinds of events dur-
+of technologies have enabled the adoption                                                           ing the whole life cycle of the system,
+                                                                                                    including the design, implementation,
+of effective countermeasures and security                                                           operation, and maintenance phases. In
+approaches that can hardly be applied to ICSs.                                                      practice, whenever a change occurs in
+                                                                                                    the real system, for instance, because
+                                                                                                    of upgrades, patches, or detected vul-
+analysis of risks and a careful evaluation            agree that managing the security of in-       nerabilities, the process in Figure 1
+of costs (or losses) due to possible dam-             dustrial systems means taking care of         has to be carried out with respect to the
+ages. The availability of a reliable cost/            the five logical and temporal steps de-       new system’s configuration and iterated
+benefits estimate in these cases would                picted in Figure 1. The word assets used      until the validation step considers the
+likely drive engineers to introduce those             in the picture stands for “whatever has a     proposed solution as satisfactory.
+changes that are needed to enhance the                value to the organization” and includes,          An important aspect of this process
+system’s protection.                                  of course, not only things but also peo-      is checking that the security policies ad-
+    The practical consequence of this                 ple and the environment. Risk assess-         opted for the system, which are usually
+situation, however, is that most ICSs                 ment in Figure 1 is a very critical step      defined at a high level of abstraction,
+today still do not even include basic                 that takes into account the system to be      are correctly matched by the low-level
+mechanisms that can be leveraged to                   protected as a whole and tries to evalu-      protection mechanisms included in
+protect them from cyberattacks or im-                 ate the probability and consequences of       the system’s implementation. This kind
+prove their security level.                           unwanted events. To do this, sophisti-        of verification cannot abstract from
+    There is a general consensus world-               cated models of the system have to be         the availability of a suitable model for
+wide that the security of ICSs must be                used, and several kinds of analysis can       the system, as schematically shown in
+regarded and managed as a process                     be carried out. The results produced by       Figure 2. According to this approach,
+rather than a product. This concept, for              risk assessment are then used to design       the high-level security policies are first
+instance, has been totally recognized by              and select suitable security counter-         checked against the system model, pos-
+main international standardization bod-               measures (also known as security con-         sibly by means of automated/semiauto-
+ies such as the International Organiza-               trols) to be adopted in the system. The       mated analysis s/w tools.
+tion for Standardization/International                final validation step is fundamental in           The results of the analysis are then
+Electrotechnical Commission (IEC) [12],               checking if the selected solutions are re-    used not only to update/correct/refine
+National Institute of Standards and Tech-             ally able to satisfy the security require-    the policies but also to alter the model
+nology [13], and International Society of             ments for protection and mitigate the         and low-level security mechanisms to
+Automation/IEC [14], which, in different              risk of incidents by keeping it under a       obtain a perfect match with the policies
+documents (and although with different                predefined and acceptable threshold. It       themselves. Of course, the changes in
+terminologies, scope, and approaches),                is important to keep in mind, however,        the model have to be reflected in the
+
+
+
+
+      Start                                                                                                                    Validation
+     Process                               Security                                                                               OK
+                    Assets                Policies and                                      Protection
+                                                                       Risk
+                 Identification             Threats                                         Measures              Validation
+                                                                    Assessment
+                                           Definition                                        Design
+
+
+
+
+                            Validation Failures, Incidents, Changes in the System Setup/Configuration, etc.
+
+
+FIGURE 1 – The logical and temporal steps in securing an ICS.
+
+
+
+8 IEEE industrial electronics magazine  ■ June 2014
+
+
+=== pág 4 ===
+real system and vice versa. In other
+words, the system and its model must
+always be kept perfectly aligned; this is
+                                             The high-level security policies are first checked
+another crucial aspect because it has to     against the system model, possibly by means of
+be implemented for the entire life of the
+system, particularly by introducing cor-     automated/semiautomated analysis software tools.
+responding modifications to the model
+whenever anything is changed in the
+real system for whatever reason.             manage embedded devices in ICSs. A                     rights to other users, while granting
+                                             recent research study [15] identified a                and revocation of rights are regulated
+High-Level Access                            number of potential security threats                   by an administrative authority (i.e.,
+Policy Models for ICSs                       for both the tool users and develop-                   the operating system administrator).
+As mentioned previously, the protec-         ers that can affect such a class of                    Mandatory access control (MAC)
+tion of an ICS involves several comple-      s/w applications and proposed some                     instead assigns rights based on the
+mentary aspects such as the analysis         guidelines to mitigate their unwanted                  rules issued by a central authority. A
+and evaluation of risks, the definition      exposure to risks. According to [15],                  very common form of MAC is the mul-
+of security policies and strategies, and     access control is one of the ingredi-                  tilevel security policy [17], [18], based
+the design and deployment of coun-           ents that must be provided when an                     on the classification (i.e., unclassified,
+termeasures that are able to prevent         engineering tool performs accesses                     confidential, secret, and top secret)
+and detect attacks and mitigate their        through the Internet, to download                      of resources to be protected and sub-
+effects on the controlled system. All        patches and updates, or is connected                   jects needing to access them.
+these topics have been tackled exten-        to the system devices. Consequently,                       Role-based access control (RBAC)
+sively in the scientific literature in the   the analysis of the access policy im-                  [19], [20] appeared more recently but
+past several years, and the interested       plementation also has to take into ac-                 gained consensus rapidly as a better
+reader can find an assessment of the         count the tool’s interactions with the                 alternative to DAC and MAC in a large
+state of the art in [3].                     physical system.                                       number of practical applications. In
+    Access policies are a significant            In the past, several techniques                    fact, RBAC maps access policies on
+part of the security policies that can be    were developed for specifying access                   the structure of organizations in a
+adopted to protect ICSs. Protecting a        policies at a high level of abstraction.               more natural way than DAC/MAC by
+system implies that all access to its re-    Discretionary access control (DAC)                     adopting an underlying model based
+sources is controlled and unauthorized       [16], for instance, is based on the iden-              on roles and objects rather than on
+access is filtered out by means of suit-     tities of the users and the explicit rules             users and objects. A role is usually
+able mechanisms. The access policies         stating who is or is not allowed to ex-                a job function or title (e.g., operator,
+define the high-level rules for regulat-     ecute what actions on what resources.                  maintainer, or plant engineer) with
+ing such an access-control process. It is    The discretionary attribute is because                 associated activities and duties. Ac-
+worth repeating that access control is       users can be authorized to pass their                  tually, in most real-world situations,
+not sufficient on its own to grant the se-
+curity of ICSs or assure their protection
+against malicious behaviors. However,
+it represents a fundamental element
+around which the whole security system
+should be built, in the same way that a                     (Abstract)                 (Formal)
+reinforced door is not able on its own to                Security Policies           System Model
+prevent intrusions (for instance, if the
+attacker can steal or capture the key),
+but it is helpful in enforcing controlled
+access to a protected room. A popular                                   (Automated)
+                                                                        Analysis S/W
+example of exactly this is the Stuxnet
+                                                                           Tools
+attack against Siemens’ programmable
+logic controllers (PLCs), which was car-
+ried out by impersonating a legitimate
+user despite the access control mecha-                                    Analysis
+nisms that were operating.                                                Results
+    A further issue concerns the design                                                                       Real System
+and development of more secure engi-
+neering s/w tools that are frequently
+used, for instance, to configure and         FIGURE 2 – The security policy verification process.
+
+
+
+                                                                                           June 2014 ■ IEEE industrial electronics magazine  9
+
+
+=== pág 5 ===
+                                                                                                                                 management of power industry infor-
+     DMZ Room (R_DMZ)                                                                                                            mation infrastructures. Finally, exten-
+                                                  Plant Room (R_P)
+                                                                                                                                 sions of RBAC have also been studied
+                                                                                                                                 and developed to cope with the ac-
+                                        CONTR_A                                     CONTR_B
+                                                                                                                                 cess control needs and features of
+                                                                                                                                 smart grids [22].
+         DATA_LOGGER
+                                                                                                                                     For example, let us consider the
+                                                                                                                                 simple plant sketched in Figure 3,
+                                     CAB_A                                        CAB_B                                          representing two cooperating ma-
+                                                                D_CA                                              D_CB           chines whose controllers (CONTR_A
+                                                                                                                                 and CONTR_B) are enclosed into
+                                                                                                                                 two separate cabinets (CAB_A and
+                                                                                                                                 CAB_B) and connected through an
+                                                                                                                                 Ethernet switch (SW_P) to their con-
+                                                                  SW_P                           PC_P                            trol network (CN). The switch also
+                                                                                                                                 enables connecting the CN to a host
+                   D_DMZ                                                                                          D_PR           (DATA_LOGGER) placed in a demili-
+                                     External Area (R_EXT)
+                                                                                                                                 tarized zone (DMZ). Finally, a conven-
+                                                                                                                                 tional computer is connected to SW_P
+FIGURE 3 – A simple plant example.                                                                                               to enable remote actions on CONTR_A
+                                                                                                                                 or CONTR_B and DATA_LOGGER. The
+                                                                                                                                 CN area and DMZ are disjointed from
+knowing the organizational responsi-               systems. However, several RBAC con-                                           a logical point of view, and they are
+bilities of a user is much more signifi-           cepts have also been included in the                                          also located in distinct rooms. The
+cant than knowing the user’s identity.             definition of major security-related                                          room doors (D_DMZ and D_PR) and
+In RBAC, the access policies are de-               standards and, in particular, in the IEC                                      cabinet doors (D_CA and D_CB) are
+fined by assigning users and permis-               62351 suite concerning the informa-                                           also shown in Figure 3. Moreover, to
+sions to roles. Of course, RBAC also               tion infrastructure of power systems.                                         keep the example as simple as pos-
+includes objects that are acted on by              IEC 62351 part 8 [21], in fact, builds                                        sible, other devices and connections
+roles and operations that can be exe-              on the RBAC users-roles-­permissions                                          (in particular, from the DMZ to the en-
+cuted on objects. Since its acceptance             authorization concept and speci-                                              terprise network and the Internet) are
+as an industry consensus standard in               fies several kinds of elements (i.e.,                                         not considered and are not shown in
+2004, the RBAC approach has been                   extensions to the data models for                                             the figure.
+successfully adopted in a number                   implementing RBAC, the format of                                                  A simple RBAC model definition for
+of technical areas that are typical of             credentials, the transmissions of                                             the system can include, for instance,
+the information technology domain,                 roles over the network, and so on)                                            operator and maintainer roles distinct
+such as those dealing with operating               that are needed to enhance the cy-                                            for A and B (assuming that machines
+systems or database management                     bersecurity of communications in the                                          A and B are of significantly different
+                                                                                                                                 types) and a plant supervisor role. A
+                                                                                                                                 operators are allowed to start/stop
+                                                                                                                                 the machine control service on ma-
+ Table 1- THE RBAC objects, operations, and roles for the example plant.                                                         chine A (plc_A) only, while B opera-
+ OBJECTS                 OPERATIONS                                                   ROLES                                      tors can do the same with machine B
+                                                                                                                                 (plc_B control service). A maintainers,
+                                                                   A_maintainer
+
+
+
+
+                                                                                                   B_maintainer
+
+
+
+
+                                                                                                                                 in addition, are permitted to configure
+                                                   A_operator
+
+
+
+
+                                                                                    B_operator
+
+
+
+
+                                                                                                                    Supervisor
+
+
+
+
+                                                                                                                                 plc_A, and the same is possible for B
+                                                                                                                                 maintainers with respect to B. Finally,
+                                                                                                                                 supervisors can perform any possible
+ plc_A                   Start                         Y               Y             N              N                Y
+                                                                                                                                 action on any machine and, in particu-
+                         Stop                          Y               Y             N              N                Y
+                                                                                                                                 lar, start and stop the data logging ser-
+                         Configure                     N               Y             N              N                Y           vice on DATA_LOGGER.
+ plc_B                   Start                         N               N             Y              Y                Y               Table 1, besides summarizing the
+                         Stop                          N               N             Y              Y                Y           elements relevant to RBAC that are
+                         Configure                     N               N             N              Y                Y
+                                                                                                                                 included in the plant (i.e., objects,
+                                                                                                                                 operations, and roles), also shows
+ data_logging            Start                         N               N             N              N                Y
+                                                                                                                                 the assignment of permissions to
+                         Stop                          N               N             N              N                Y           roles. The definition of the users and
+
+
+10 IEEE industrial electronics magazine  ■ June 2014
+
+
+=== pág 6 ===
+their assignment to roles, as listed in
+Table 2, complete the RBAC descrip-
+tion. The rightmost column in Table 2
+                                            The high abstraction level adopted in RBAC and
+shows all the actions allowed to the        similar techniques facilitates the specification of
+plant users by means of triples (user,
+operation, and object): the set of all
+                                            access policies with a high degree of independence
+triples in the column completely de-        from the actual system implementation.
+scribes “who can do what on what”
+and is the RBAC view of the system in
+Figure 3. By assumption, actions not        in part, and the lessons learned in a                A and B versus user x should not be
+included in the set of Table 2 are for-     number of case studies eventually led                able to log on to host y and upload
+bidden in the modeled system.               us to adopt a different solution, as ex-             files to PLC z).
+    The high abstraction level adopted      plained in the section “A Twofold Mod-            ■■ A disjointed view of the actual
+in RBAC and similar techniques fa-          el for Checking Policies.” The main                  system implementation details
+cilitates the specification of access       reasons that drove this change in the                (i.e., firewalls and switches filter-
+policies with a high degree of indepen-     approach are:                                        ing rules, device configurations,
+dence from the actual system imple-          ■■ In a number of practical situations,             account settings, and so on) can
+mentation; moreover, the verification           we found it quite difficult to include           help in gathering the needed infor-
+of the coherency of policies in a given         in a high-level (RBAC) model some                mation from the system itself in a
+set can be carried out in efficient and         important configuration details,                 semiautomatic/automatic way.
+formally elegant ways. Unfortunately,           such as, for instance, host ac-               ■■ Industrial systems are heteroge-
+the same high-level description frame-          counts and physical locations of                 neous in their nature, and enforcing
+works are of little help in checking            devices, that are more relevant for              high-level policies by altering the
+whether policies are correctly imple-           the policy mapping analysis.                     h/w and s/w architecture of network
+mented in a real system. Unavoidably,        ■■ In real-world situations, different              nodes with mechanisms introduced
+the solutions that appeared in the              teams of people are often responsi-              ad hoc is definitely not feasible.
+literature to overcome this limitation          ble for the definition of high-level pol-
+suffer from two types of drawbacks:             icies and the system configuration/           A Twofold Model
+they either assume that the underlying          setting. Moreover, they are frequently        for Checking Policies
+system is able to guarantee the policy          familiar with different languages and         Some of the limitations listed in the
+enforcement [23]–[25] or rely on h/w            procedures (i.e., operators must not          previous section can be overcome, at
+and s/w extension mechanisms [26]–              be allowed to reprogram machines              least in part, by adopting a new kind
+[28] to grant some kind of enforcement
+nevertheless. For many reasons, how-
+ever, this approach is largely infeasible
+                                             Table 2- THE RBAC users and their assignment to roles.
+for ICSs because ICSs are often very
+                                             ROLE                              USER                 OPERATION ALLOWED TO USER
+heterogeneous in nature, their special
+h/w and s/w components can hardly            A_operator                        Al                   (Al, start, plc_A)
+                                                                                                    (Al, stop, plc_A)
+be changed significantly and, last but
+                                             A_maintainer                      Alfred               (Alfred, start, plc_A)
+not least, they frequently include very                                                             (Alfred, stop, plc_A)
+poor security control mechanisms.                                                                   (Alfred, configure, plc_A)
+    Very few techniques [30]–[32] and
+                                                                               Arnold               (Arnold, start, plc_A)
+s/w tools [29], [33]–[35] that appear                                                               (Arnold, stop, plc_A)
+in the literature enable some correct-                                                              (Arnold, configure, plc_A)
+ness check of policy implementation          B_operator                        Brian                (Brian, start, plc_B)
+in real networked systems without                                                                   (Brian, stop, plc_B)
+assuming the availability of suitable                                          Basil                (Basil, start, plc_B)
+enforcement mechanisms. In particu-                                                                 (Basil, stop, plc_B)
+lar, in [33]–[35], we tried to enrich a      B_maintainer                      Bert                 (Bert, start, plc_B)
+                                                                                                    (Bert, stop, plc_B)
+system description, mostly based on
+                                                                                                    (Bert, configure, plc_B)
+RBAC, with elements and informa-
+                                             Supervisor                        Paul                 (Paul, start, plc_A)
+tion that are able to also take into ac-                                                            (Paul, stop, plc_A)
+count aspects concerning its actual                                                                 (Paul, configure, plc_A)
+                                                                                                    (Paul, start, plc_B)
+implementation such as the network
+                                                                                                    (Paul, stop, plc_B)
+topology, services installed on the dif-                                                            (Paul, configure, plc_B)
+ferent nodes, and so on. That experi-                                                               (Paul, start, data_logging)
+                                                                                                    (Paul, stop, data_logging)
+ence, however, was successful only
+
+
+                                                                                        June 2014 ■ IEEE industrial electronics magazine  11
+
+
+=== pág 7 ===
+                                                                                                  of roles enables the inheritance of roles
+                                                                                                  to users and of permissions to roles.
+Different teams of people are often responsible                                                   For instance, in our example, A main-
+for the definition of high-level policies and the                                                 tainers inherit rights from A operators,
+                                                                                                  and the same happens for the B roles.
+system configuration/setting.                                                                     Supervisors, on the other hand, inherit
+                                                                                                  permissions from both A and B roles
+                                                                                                  (multiple inheritances).
+of model that includes two logically               (i.e., PLCs, numerical controllers, in-            Figure 4 shows how the twofold mod-
+separate views of the system concern-              telligent sensors/actuators) and traffic       el can be used to analyze correctness of
+ing the high-level policies and the low-           control equipment (i.e., switches, rout-       the policy implementation from a con-
+level mechanisms, respectively. For our            ers, and access points), physical loca-        ceptual perspective. One difficult point
+purpose, low-level mechanisms means                tions (e.g., rooms, cabinets) of devices,      in this case could be the ability to put
+all those physical (h/w and s/w) system            and credentials (i.e., physical keys,          into correspondence the two separate
+settings, such as user accounts, pass-             badges, passwords, and certificates)           views of the system in Figure 4, which
+words, and switch and host port config-            needed to access system resources and          are frequently under the responsibil-
+urations that have to be carefully set up          invoke operations on them. A formal            ity of different teams of designers and
+to support the desired access-control              and complete description of this ap-           administrators. While the sets of users
+scheme. Recently, we focused on the                proach can be found in [36].                   in RBAC and in the real system consist
+development of a twofold model [36],                   The high-level view of the system          of very similar groups of people/agents
+[37], which, besides describing poli-              (we call it the specification) is based on     and can be kept aligned with moder-
+cies according to the RBAC framework,              hierarchical RBAC [20] and, in practice,       ate effort, the objects, operations, and
+is also able to capture the fine-grained           allows for describing the access poli-         rights might not be a one-to-one corre-
+implementation details of the system               cies by means of the same kind of triples      spondence in the two views. In particu-
+such as firewall rules, configurations             shown in the right column of Table 2.          lar, in the real system case, access rights
+of both industrial/automation devices              Moreover, the hierarchical organization        are often specified in terms of accounts/
+
+
+
+
+                 No operator shall be able to                  Do high- and low-level
+                                                                                                  No normal user shall be able to
+                  upload part programs to                         policies match?
+                                                                                                  access plc_a with admin rights
+                    moulding machines.                                                              either locally or remotely…
+
+
+
+                         RBAC-Based Model View                                             Physical System Model View
+              Roles                          Permissions
+                                                                                                System Structure
+       – J. Maintainer             – Upload_pp to Moulding
+       – Plant Engineer              Machine                                      – Interconnection Topology
+       – Operator                  – Start Conveyor                               – Account and Groups
+       – Plant Superv.             – Configure Assembly Stat.                     – Device Configurations (Filtering Rules…)
+       –…                          –…                                             – …..
+
+
+
+
+        – Operator_x                                – Upload_pp               – John                                 – Login
+                             – Moulding Mach.                                                    – plc_a
+        – Operator_y                                – Start                   – Ann                                  – Admin
+                             – Conveyor                                                          – Firewall_n
+        – Engineer_k                                – Stop                    – Timmy                                – Read File
+                             – Assembly Stat.                                                    – Cabinet_t
+        – Maintainer_w       –…                     – Configure               – Emily                                – Open Door
+        –…                                          –…                        –…                 –…                  –…
+
+             Users                 Objects             Operations                 Users              Objects            Operations
+
+
+
+FIGURE 4 – A twofold model for the analysis of security policies.
+
+
+
+12 IEEE industrial electronics magazine  ■ June 2014
+
+
+=== pág 8 ===
+usernames and groups, so a user can
+acquire different rights depending on
+                                               A disjointed view of the actual system
+the credentials (e.g., username, physical
+key, and badge) he/she owns at a given         implementation details can help in gathering
+moment. The actual system implemen-
+tation, moreover, usually contains more
+                                               the needed information from the system itself
+(and possibly different) objects than the      in a semiautomatic/automatic way.
+RBAC specification counterpart. The
+inclusion of this kind of information in
+the model, however, is fundamental to          and establishing where a wireless link            The objects have an associated set
+automatically verify whether policies          is accessible in the system. Each host        of operations that can be executed on
+such as “no operator can upload part-          is equipped with a set of communica-          them. A room operation consists of an
+programs to moulding machines” are             tion ports, is associated with a room         action and a set of credentials (e.g.,
+correctly implemented, for instance,           object, and is also bound to a set of         physical key, badge, and access code)
+by correctly configuring the available         filtering rules specifying details about      that users must own to perform the ac-
+h/w and s/w settings included in system        the physical and logical interconnec-         tion itself. For instance, the enter opera-
+and/or introducing additional protec-          tions between the host communication          tion is associated to rooms R_DMZ and
+tion countermeasures. Performing this          ports, the protocols adopted, and the         R_P in Figure 3, and users must own
+verification could mean being able to          condition (allowed/forbidden) for each        credentials crD_DMZ and crD_PR, respec-
+check that any unprivileged user is un-        existing port interconnection path. The       tively, to perform it. The same is true
+able to either physically access the con-      description of the system in Figure 3,        for the open operation (called enter
+trol panel of a PLC or to log in remotely      for instance, specifies that host SW_P        again in the following) and credentials
+to the PLC with administration rights (of      is equipped with ten physical ports, is       crCAB_A and crCAB_B concerning cabinets
+course, this depends on how the mould-         placed in room R_P, and is configured         CAB_A and CAB_B.
+ing machine is actually implemented as         so as to enable bidirectional commu-              The operations affecting host re-
+it may consist, in principle, of a large set   nications only between those ports            sources have a more complex struc-
+of options concerning its h/w and s/w          connected to CONTR_A, CONTR_B,                ture since each action is associated to
+components that cannot be taken into           DATA_LOGGER, and PC_P, respectively.          a set of pre- and postconditions. Pre-
+account directly in the specification              Each host in the model also includes      conditions describe the requirements
+view of the system). We call implemen-         a set of resources representing services      that a user needs to meet to be able to
+tation the model part concerning the           and functionalities installed on the host     perform the relevant action. The model
+description of the physical system. In its     itself and potentially accessible to us-      includes three different types of pos-
+turn, the implementation consists of two       ers in the system. In ­Figure 3, CONTR_A      sible preconditions called physical_ac-
+basic parts: a detailed (static) descrip-      and CONTR_B could be implemented              cess, local_access, and remote_access,
+tion of the system, including its building     as some kind of industrial PC running         which, respectively, take into account
+elements, and a set of rules that are used     a soft PLC application. The resources         the ability of accessing the resource
+to compute all the possible actions that       in this case could be the operating sys-      physically (i.e., a direct access to the
+each user can perform on each object in        tem login service, allowing users to log      host console), locally (a successful
+the system.                                    in to the node, and the soft PLC task         login already performed on the host),
+                                               that provides the PLC functionalities.        or remotely (a successful login through
+Physical System Description                    In the example, another s/w service,          the network from a remote host where
+The physical system description is             like the one offered by an OPC-UA serv-       the user is already logged in). Each
+based on three main sets, which are            er, is also installed on CONTR_A and          type of precondition includes a (possi-
+hosts, rooms, and links. Hosts repre-          CONTR_B to enable data logging. Re-           bly empty) set of required credentials
+sent the nodes in the network and in-          sources for SW_P, instead, include the        taking into account the ability of the
+clude not only computers or special            login service for the switch and a con-       users to access the resource (e.g., pass-
+equipment such as PLCs, but also h/w           figuration service made available for its     word knowledge) and acquire rights
+traffic control devices such as switches       management. Besides the conventional          pertaining to a given user account/
+and firewalls. For instance, DATA_LOG-         login functionality, DATA_LOGGER sup-         group bound to the resource itself. In
+GER, CONTR_A, CONTR_B, SW_C, and               ports a suitable service (e.g., OPC-UA        Figure 3, CONTR_A and CONTR_B ac-
+PC_P are hosts in the system of Figure 3.      client) to collect data remotely from         cept remote connections from PC_P
+Rooms are special objects keeping track        both CONTR_A and CONTR_B. No spe-             and DATA_LOGGER (but outgoing
+of the actual locations of hosts and           cial service is installed on PC_P except      connection requests from the control-
+are used to model areas and cabinets           its operating system login module, as         lers are blocked) so that their control
+(e.g., R_DMZ, R_P, R_EXT, CAB_A, and           it is conceived simply as a remote con-       operations (i.e., the soft PLC applica-
+CAB_B). Rooms are also important               sole for accessing the other nodes in         tions) can be started/stopped by log-
+in modeling wireless communications            the plant.                                    ging into the system with credentials
+
+
+                                                                                       June 2014 ■ IEEE industrial electronics magazine  13
+
+
+=== pág 9 ===
+                                        Enter, R_P                      Room: R_EXT                                  Enter, R_DMZ
+                                                                        Logged: --
+
+
+        Login, PC_P os              Room: R_P                    Enter, R_EXT       Enter, R_EXT                  Room: R_DMZ
+                                    Logged: --                                                                    Logged: --
+
+
+
+                                                                                        Enter, CAB_A                        Login,
+                                                                                                                            DATA_LOGGER os
+                                                       Enter, R_P
+
+       Room: R_P                 Login,                                      Room: CAB_A                        Room: R_DMZ
+       Logged: PC_P              DATA_LOGGER os                              Logged: --                         Logged: DATA_LOGGER
+                                      Room: R_DMZ
+                                      Logged: PC_P
+                                                                                                Start,                                 Stop,
+    Login,                                   DATA_LOGGER
+                                                                                       Login,   data_logging                           data_logging
+    CONTR_A os                                                                         CONTR_A os                          Login,
+                       Start,                                Stop,                                                         CONTR_A os
+                       data_logging                          data_logging
+                                                 Login,
+       Room: R_P                                 CONTR_A os                 Room: CAB_A                          Room: R_DMZ
+       Logged: PC_P,                                                        Logged: CONTR_A                      Logged: DATA_LOGGER,
+              CONTR_A                 Room: R_DMZ                                                                        CONTR_A
+                                      Logged: PC_P
+                                             DATA_LOGGER,
+                                             CONTR_A
+
+    Start,          Stop,                                                Start,     Stop,    config,            Start,                Stop,
+    plc_A           plc_A                                                plc_A      plc_A    plc_A              plc_A                 plc_A
+                                    Start,                  Stop,
+                                    plc_A                   plc_A
+                                                                          (a)
+
+                                  (Al, Enter, R_P)            (Al, Stop, plc_A)          (Al, Login, DATA_LOGGER)
+
+                                  (Al, Login, PC_P)           (Al, Enter, CAB_A)         (Al, Start, data_logging)
+
+                                  (Al, Login, CONTR_A)        (Al, Configure, plc_A)     (Al, Stop, data_logging)
+
+                                  (Al, Start, plc_A)          (Al, Enter, R_DMZ)         (Al, Enter,R_EXT)
+
+                                                                          (b)
+
+FIGURE 5 – (a) The partial LTS construction for the example plant. (b) All the actions on the objects that are permitted to Al in the form of triples
+obtained through the LTS construction.
+
+
+
+cCONTR_A and cCONTR_B, respectively (re-             user logged either locally or remotely              the host resources. In particular, the
+mote access precondition). Another                   on that host (DATA_LOGGER accepts                   effect of a successful login operation
+way to achieve the same result is by                 incoming connections from PC_P, but                 through the service offered by a given
+logging in through the controller em-                PC_P in its turn does not accept in-                host allows the performing user to
+bedded console with credential cCC_A/                coming connections) and only a single               gain access to the resources located
+cCC_B (physical access precondition)                 (administration) account is provided                on that host and the rights assigned
+after opening the relevant cabinet. The              by the relevant login service, which                by the operating system to the user/
+PLC configuration operation, instead,                requires the credentials cDLOG. The con-            group involved in the login operation.
+can be performed only by accessing                   figuration of SW_P can be performed
+the console with cCC_A/cCC_B. Finally,               by logging remotely on that node from               User’s Actions
+the data service running on A and B                  either PC_P or DATA_LOGGER with the                 The set of all possible actions that a
+(OPC-UA server) cannot be started or                 credential cSW_P, while the login service           user can perform in the physical system
+stopped manually and is managed di-                  of PC_P is configured with a single ac-             can be computed by constructing a la-
+rectly by the node operating system.                 count requiring the cPC_P credential.               beled transition system (LTS). This can
+The data logging client on DATA_LOG-                     Postconditions take into account                be done by letting each user move from
+GER can be started/stopped by each                   the effect of operations performed on               one room to the other and carry out all
+
+
+14 IEEE industrial electronics magazine  ■ June 2014
+
+
+=== pág 10 ===
+the operations he/she is enabled to per-
+form on resources located on hosts in            Table 3 - THE operations permitted to THE users in the example plant.
+the rooms. By basic assumption, in our
+                                                                                    Object                       Operation      User
+model, the actions of one user cannot
+affect the behavior of the others, so the
+
+
+
+
+                                                                                                                                                Arnold
+                                                                                                                                       Alfred
+
+
+
+
+                                                                                                                                                         Brian
+
+                                                                                                                                                                 Basil
+
+
+
+
+                                                                                                                                                                                Paul
+                                                                                                                                                                         Bert
+implementation view, which consists of
+
+
+
+
+                                                                                                                                Al
+the set of all allowed (user, object, and
+                                                                                    plc_A                        Start
+operation) triples, can be obtained by
+combining the independent contribu-                                                                              Stop
+tions of the different users.
+
+
+
+
+                                                   Specification + Implementation
+    The LTS construction is based on                                                                             configure
+
+the definition of the user’s state and
+a set of rules (inference rules) stating                                            plc_B                        Start
+
+how the user’s capabilities can be put                                                                           Stop
+into correspondence with the precon-
+ditions required to perform operations                                                                           Configure
+on resources. For instance, the rule
+for crossing a door d and moving from                                               data_logging                 Start
+
+room x to room y (enter operation)                                                                               Stop
+specifies that, to perform the action,
+rooms x and y must be adjacent and                                                  R_P                          Enter
+separated by door d, the current posi-
+tion of the user must be in room x and,                                             R_DMZ                        Enter
+
+if a credential (i.e., a physical key) is
+                                                                                    R_EXT                        Enter
+needed to open the door, the user must
+also own it. The effect of the action                                               CAB_A                        Enter
+execution is that the user moves from
+x to y, thus gaining physical access to                                             CAB_B                        Enter
+                                                   Implementation Only
+
+
+
+
+the hosts in the destination room. A
+                                                                                    DATA_LOGGER login service    Login
+complete and formal discussion of all
+the inference rules in the model can be
+                                                                                    PC_P login service           Login
+found in [36].
+    In general, each state of the LTS                                               CONTR_A login service        Login
+should consist of both the current state
+of the user and an updated description                                              CONTR_B login service        Login
+of the physical system. The proposed
+approach, however, makes use of a                                                   SW_P login service           Login
+
+static system description, so that its in-
+                                                                                    SW_P configuration service   Configure
+clusion in the LTS state can be avoided
+to keep the computation simpler.
+    In Figure 3, let us assume that all         has been omitted for each state in the                                         the form of triples obtained through the
+uses are initially in the external area (R_     picture. Please be warned that the                                             LTS construction. The overall implemen-
+EXT) and the set of credentials (crD_DMZ,       structure of the LTS shown in the pic-                                         tation view of the model, which is the
+crD_RP, crCAB_A, cCONTR_A, cCC_A, cDLOG, and    ture has only an illustrative purpose:                                         set of all allowed triples for all users, can
+cPC_P) is assigned to both operators and        it is not minimal, complete, or the best                                       then be obtained by simply combining
+maintainers of machine A, while the set         one, and our construction algorithms                                           the different users’ contributions that
+(crD_RP, crCAB_B, cCONTR_B, cCC_B, cDLOG, and   actually build the LTS in a different and                                      are independent by assumption.
+cPC_P) is granted to B maintainers. B op-       more efficient way. This aspect is gen-
+erators are given the same set of main-         erally crucial in approaches based on                                          Policy Mapping Verification
+tainers’ credentials with the exception         model checking where the number of                                             As mentioned before, the mapping of
+of crCAB_B. Plant supervisors, however,         states of the LTS must be kept as small                                        policies onto access mechanisms can
+are given all the credentials existing in       as possible and the computation time                                           be checked by comparing the triples
+the system.                                     is a critical issue for the applicability of                                   in the specification and implementa-
+    Figure 5 shows a possible construc-         the analysis techniques to systems of                                          tion views of the model. Table 3 sum-
+tion of a partial LTS concerning user Al,       significant size.                                                              marizes the situation for the plant
+where, for the sake of conciseness, the             Figure 5(b) shows all the actions on                                       in Figure 3, where allowed triples in
+constant set of the user’s credentials          the objects that are permitted to Al, in                                       the two model views are shown in
+
+
+                                                                                                                         June 2014 ■ IEEE industrial electronics magazine  15
+
+
+=== pág 11 ===
+                                                                                              enforcement. Most ICSs today are still
+                                                                                              very heterogeneous in nature, include
+The set of all possible actions that a user can                                               special-purpose devices and equip-
+perform in the physical system can be computed                                                ment, and make use of a very small
+                                                                                              number of poor low-level protection
+by constructing a labeled transition system.                                                  mechanisms. Exploiting the configura-
+                                                                                              tion of such simple elements and their
+                                                                                              moderate capabilities is often the only
+different colors, which are green for                 The detection and correction of         viable way for designers to make their
+the specification and yellow for the              these unwanted situations can ap-           access schemes, which are conceived
+implementation, respectively. Each                pear a trivial task, which can be eas-      at a relatively high abstraction level,
+purple cell corresponds to an action              ily carried out by hand, when simple        work as expected in the real system.
+on the object in the cell row that is             examples such as that in Figure 3 are           As in most solutions based on mod-
+not allowed to the user in the cell col-          considered. Unfortunately, real sys-        el-checking techniques, the explosion
+umn in both the specification and im-             tems are much larger and more com-          of the state space (i.e., the number
+plementation views. The upper part                plex, and an exhaustive check of the        of states in the LTS) is a crucial issue
+of the table concerns objects appear-             correct policy implementation can           for the feasibility of the proposed ap-
+ing in both the high- and low-level de-           hardly be performed without the aid         proach, and this depends, in our case,
+scriptions, while the lower part deals            of suitable modeling techniques such        on the number of rooms, nodes, users,
+with the objects not included in the              as those presented in this article.         and possible actions. Some assump-
+RBAC specification. By comparing                                                              tions on which our model is based
+triples in the upper part of Table 3,             Conclusions                                 (such as the independence of user be-
+we can see that some RBAC policies                The constant increase of menaces car-       haviors, the assignment of permissions
+have their correct counterparts in                ried out through cyberspace pushes          to roles instead of users, and the static
+the implementation: this occurs for               toward the adoption of efficient defen-     configuration of the physical system,
+the cells colored in both green and               sive measures for securing critical in-     which cannot be changed by the users’
+yellow. However, some situations                  frastructures and ICSs. Access control,     actions) can be exploited to construct
+(only yellow cells) exist where the in-           although not able to grant security         the LTS in a quasi-minimized form. Al-
+volved operations are possible in the             on its own, is a fundamental element        though performance figures are not
+actual system, even though they are               for building any protection scheme          available yet, our initial experiments
+not allowed by the RBAC policies. For             for ICSs. Risk mitigation, in fact, also    are encouraging from this point of view
+instance, operator Al can configure               implies a reduction of the probability      as systems consisting of a few hundred
+plc_A because of the wrong assign-                of unwanted events, but this can be         nodes and several roles can be ana-
+ment of credentials crCAB_A and cCC_A ,           obtained only with the support of ef-       lyzed in a reasonable amount of time
+which enable him to open cabinet A                ficient access control techniques.          with ordinary computing resources.
+and log in to the controller. This prob-              Access control policies, however,           However, while the LTS construction
+lem can be easily fixed by removing               are often defined at a high level of        and analysis can be almost completely
+either crCAB_A , or cCC_A (but removing           abstraction, which makes them inde-         automatized, a significant part of the
+both is better) from the credential set           pendent from their actual implemen-         system description still has to be car-
+assigned to the A operators. Similar-             tation in the physical system, but,         ried out by hand with the aid of graphi-
+ly, all operators and maintainers are             consequently, the correct mapping           cal editing supports. For this reason,
+allowed to start/stop the data-logging            of policies onto the low-level access       we are investigating the possibility of
+process. This occurs because A op-                mechanisms (i.e., configurations and        extracting (part of) the needed infor-
+erators and maintainers are enabled               settings) of the system devices is a dif-   mation directly from the device config-
+to enter R_DMZ and log into DATA_                 ficult and often error-prone task. The      uration files and databases, possibly
+LOGGER; moreover, all users are al-               twofold model presented in this article     in an automatic/semiautomatic way.
+lowed to log in to PC_P and remotely              is a tentative though appealing ap-         A second area that needs significant
+connect to the data logger host in                proach to bridge the semantic gap be-       manual intervention (and expertise) is
+R_DMZ. An obvious fix is to not as-               tween the abstract definition of access     the evaluation of results produced by
+sign credential cDLOG to all maintain-            policies for ICSs and their correct map-    the analysis to fix unwanted situations.
+ers and operators or, alternatively,              ping onto the low-level access control      We are conscious that much work still
+to configure DATA_LOGGER to also                  mechanisms provided by the actual           has to be done to make this task easier
+reject connection requests coming                 system. This aspect is particularly im-     and more intuitive.
+from PC_P and restricting the access              portant in ICSs, where the policy im-           Future work will primarily focus on
+to room R_DMZ by removing cD_DMZ                  plementation cannot rely on suitable        the development of efficient LTS con-
+from the credential set assigned to A             h/w and/or s/w extensions and sup-          struction and analysis algorithms and
+operators and maintainers.                        port able to grant some kind of policy      on the removal of some constraints
+
+
+16 IEEE industrial electronics magazine  ■ June 2014
+
+
+=== pág 12 ===
+currently adopted in the model such                        [4] L. Piètre-Cambacédès, M. Tritschler, and                    [23] V. C. Hu, E. Martin, J. Hwang, and T. Xie, “Con-
+                                                                  G. N. Ericsson, “Cybersecurity myths on                       formance checking of access control poli-
+as the assumption of users’ indepen-                              power control systems: 21 misconceptions                      cies specified in XACML,” in Proc. 31st IEEE
+dence. The availability of an automated                           and false beliefs,” IEEE Trans. Power Delivery.,              Annual Int. Computer Software Applications
+                                                                  vol. 26, no. 1, pp. 161–172, 2011.                            Conf. (COMPSAC), Beijing, July 23–27, 2007,
+s/w tool prototype, currently under de-                    [5] P. Radmand, A. Talevski, S. Petersen, and                        pp. 275–280.
+velopment, will also enable the analysis                          S. Carlsen, “Taxonomy of wireless sensor net-            [24] K. Fisler, S. Krishnamurthi, L. A. Meyerov-
+                                                                  work security attacks in the oil and gas indus-               ich, and M. C. Tschantz, “Verification and
+of a number of case studies concerning                            tries,” in Proc. 24th IEEE Int. Conf. Advanced                change-impact analysis of access-control
+real-world systems and a more effec-                              Information Networking Applications (AINA),                   policies,” in Proc. 27th ACM Int. Conf. Soft-
+                                                                  Perth, Apr. 20–23, 2010, pp. 949–957.                         ware Engineering (ICSE), St. Louis, May 15–
+tive evaluation of the benefits and dis-                   [6] S. C. Patel, G. D. Bhatt, and J. H. Graham, “Im-                 21, 2005, pp. 196–205.
+advantages of the proposed approach                               proving the cybersecurity of SCADA commu-                [25] M. Masood, A. Ghafoor, and A. Mathur, “Con-
+                                                                  nication networks,” Commun. ACM, vol. 52,                     formance testing of temporal role-based ac-
+in practical situations.                                          no. 7, pp. 139–142, 2009.                                     cess control systems,” IEEE Trans. Depend-
+                                                           [7] F. M. Cleveland, “Cybersecurity issues for                       able Secure Comput., vol. 7, no. 2, pp. 144–158,
+                                                                                                                                2010.
+Acknowledgment                                                    advanced metering infrastructure (AMI),” in
+                                                                  Proc. IEEE Power Energy Society General Meet-            [26] G. Faden, “RBAC in UNIX administration,”
+This work was partially supported by                              ing—Conversion and Delivery of Electrical En-                 in Proc. 4th ACM Workshop Role-Based Ac-
+                                                                  ergy in the 21st Century, Pittsburgh, PA, July                cess ­Control, Fairfax, VA, Oct. 28–29, 1999,
+the National Research Council of Italy                                                                                          pp. 95–101.
+                                                                  20–24, 2008, pp. 1–5.
+in the framework of the flagship proj-                     [8] J. Liu, Y. Xiao, S. Li, W. Liang, and C. L. P. Chen,        [27] T. L. Hinrichs, D. Martinoia, W. C. Garrison,
+                                                                  “Security and privacy issues in smart grids,”                 A. J. Lee, A. Panebianco, and L. Zuck, “Appli-
+ect “Factory of the Future,” GECKO                                                                                              cation-sensitive access control evaluation us-
+                                                                  IEEE Commun. Surv. Tutorials, vol. 14, no. 4,
+“Generic Evolutionary Control Knowl-                              pp. 981–997, 2012.                                            ing parameterized expressiveness,” in Proc.
+                                                                                                                                26th IEEE Computer Security Foundations Symp.
+edge-based mOdule” subproject.                             [9] A. A. Cardenas, S. Amin, B. Sinopoli, A. Giani,
+                                                                                                                                (CSF), New Orleans, LA, June 26–28, 2013,
+                                                                   A. Perrig, and S. Sastry. (2009, 22–24 July).
+                                                                                                                                pp. 145–160.
+                                                                  “Challenges for securing cyberphysical
+                                                                                                                           [28] A. Cau, H. Janicke, and B. Moszkowski, “Veri-
+Biography                                                         ­systems,” in Proc. Workshop Future Directions
+                                                                                                                                fication and enforcement of access control
+                                                                  Cyber-Physical Systems Security. [Online]. Avail-
+Adriano Valenzano (adriano.valenzano@                             able: http://cimic.rutgers.edu/­positionPapers/
+                                                                                                                                policies,” Formal Meth. Syst. Des., vol. 43, no. 3,
+                                                                                                                                pp. 450–492, 2013.
+ieiit.cnr.it) is a director of research                           cps-security-challenges-Cardenas.pdf
+                                                                                                                           [29] Skybox Security. (2012). Using risk modeling
+                                                           [10] G. N. Ericsson, “Cybersecurity and power
+with the National Research Council                                system communication—Essential parts of a
+                                                                                                                                and attack simulation for proactive cybersecu-
+                                                                                                                                rity. [Online]. Available: http://www.skyboxse-
+of Italy. He is currently with the Is-                            smart grid infrastructure,” IEEE Trans. Power
+                                                                                                                                curity.com
+                                                                  Delivery, vol. 25, no. 3, pp. 1501–1507, 2010.
+tituto di Elettronica e di Ingegneria                      [11] A. Treytl, T. Sauter, and C. Schwaiger, “Security
+                                                                                                                           [30] D. M. Nicol, W. H. Sanders, S. Singh, and M.
+                                                                                                                                Seri, “Usable global network access policy for
+dell’Informazione e delle Telecomu-                             measures in automation systems—A practice-
+                                                                                                                                process control systems,” IEEE Security Priva-
+                                                                oriented approach,” in Proc. 10th IEEE Int. Conf.
+nicazioni, Torino, Italy, where he is                           Emerging Technologies Factory Automation                        cy, vol. 6, no. 6, pp. 30–36, 2008.
+                                                                                                                           [31] D. M. Nicol, W. H. Sanders, M. Seri, and S. Singh,
+responsible for research concerning                             (ETFA), Catania, Sept. 18–21, 2005, pp. 847–855.
+                                                                                                                                “Experiences validating the access policy tool
+                                                           [12] Information Technology—Security Techniques—
+industrial computer networks and                                Information Security Management Systems—­                       in industrial settings,” in Proc. 43rd IEEE Hawaii
+                                                                                                                                Int. Conf. System Sciences (HICSS), Koloa, HI,
+systems. He is a Senior Member of the                           Requirements, ISO/IEC Std. 27 001, 2005.
+                                                                                                                                Jan. 8–10, 2010, pp. 1–8.
+                                                           [13] Recommended Security Controls for Federal In-
+IEEE and vice president of the Pied-                            formation Systems and Organizations, NIST SP               [32] H. Okhravi, R. H. Kagin, and D. M. Nicol, “Policy
+                                                                                                                                globe: A framework for integrating network
+mont chapter of the Italian National                            800-53 rev. 3, 2010.
+                                                                                                                                and operating system security policies,” in
+                                                           [14] Industrial Communication Networks—Network
+Association for Automation. He is the                           and System Security—Part 1-1: Terminology, Con-                 Proc. 2nd ACM Workshop Assurable Usable Se-
+                                                                                                                                curity Configuration (SafeConfig), Chicago, IL,
+recipient of the 2013 ABB and IEEE In-                          cepts and Models, IEC/TS 62443-1-1, 2009.
+                                                                                                                                Nov. 9–13, 2009, pp. 53–62.
+                                                           [15] A. Hristova, S. Obermeier, and R. Schlegel,
+dustrial Electronics Society Lifetime                             “Secure design of engineering software                   [33] M. Cheminod, I. Cibrario Bertolotti, L. Durante,
+                                                                                                                                and A. Valenzano, “Automatic analysis of secu-
+Contribution to Factory automation                                tools in industrial automation and control
+                                                                                                                                rity policies in industrial networks,” in Proc. 8th
+                                                                  systems,” in Proc. 11th IEEE Int. Conf. Indus-
+award for meritorious technical con-                              trial Informatics (INDIN), Bochum, July 2013,                 IEEE Int. Workshop Factory Communication Sys-
+                                                                                                                                tems (WFCS), Nancy, France, May 18–21, 2010,
+tribution and technical leadership. He                            pp. 695–700.
+                                                                                                                                pp. 109–118.
+                                                           [16] M. H. Harrison, W. L. Ruzzo, and J. D. Ullman,
+has authored/coauthored more than                                 “Protection in operating systems,” Commun.               [34] I. Cibrario Bertolotti, L. Durante, T. Hu, and A.
+                                                                                                                                Valenzano, “A model for the analysis of security
+200 refereed journal and conference                               ACM, vol. 19, no. 8, pp. 461–471, 1976.
+                                                                                                                                policies in industrial networks,” in Proc. 1st Int.
+                                                           [17] D. E. Bell and L. J. LaPadula, “Secure comput-
+papers in the area of computer engi-                              er systems: Mathematical foundations,” Tech.                  Symp. ICS SCADA Cybersecurity (ICS-CSR), Leices-
+                                                                                                                                ter, Sept. 16–17, 2013, pp. 1–11.
+neering. Since 2007, he has served as                             Rep. ESD-TR-278, The Mitre Corporation, Bed-
+                                                                                                                           [35] M. Cheminod, L. Durante, and A. Valenzano,
+                                                                  ford, MA, 1973.
+an associate editor for IEEE Transac-                      [18] K. J. Biba, “Integrity considerations for secure                “System configuration check against security
+                                                                                                                                policies in industrial networks,” in Proc. 7th
+tions on Industrial Informatics.                                  computer systems,” Tech. Rep. TR-3153, The
+                                                                                                                                IEEE Int. Symp. Industrial Embedded Systems
+                                                                  Mitre Corporation, Bedford, MA, 1977.
+                                                           [19] R. S. Sandhu, E. J. Coyne, H. L. Feinstein, and                 (SIES), Karlsruhe, Germany, June 20–22, 2012,
+                                                                  C. E. Youman, “Role-based access control mod-                 pp. 247–265.
+References                                                        els,” IEEE Computer., vol. 29, no. 2, pp. 38–47, 1996.   [36] I. Cibrario Bertolotti, L. Durante, L. Seno, and
+[1] D. Dzung, M. Naedele, T. P. Von Hoff, and M. Cre-      [20] Role Based Access Control, ANSI INCITS 359-                     A. Valenzano, “A twofold model for the de-
+    vatin, “Security for industrial communication               2012, 2012.                                                     scription of access policies in industrial sys-
+    systems,” Proc. IEEE, vol. 93, no. 6, pp. 1152–1177,   [21] Power Systems Management and Associated                         tems,” CNR-IEIIT Tech. Rep. CENG/2013-12/01,
+    2005.                                                       Information Exchange—Data and Communica-                        Torino, Italy, Dec. 2013.
+[2] A. Creery and E. J. Byres, “Industrial cybersecu-           tions Security—Part 8: Role-Based Access Con-              [37] M. Cheminod, L. Durante, L. Seno, and A. Va-
+    rity for power system and SCADA networks,” in               trol, IEC/TS 62351-8, 2011.                                     lenzano, “On the description of access control
+    Proc. IEEE IAS Annual Petroleum and Chemical           [22] D. Rosic, U. Novak, and S. Vukmirovic,                          policies in networked industrial systems,” in
+    Industry Conf., Sept. 12–14, 2005, pp. 303–309.             ­“Role-based access control model support-                      Proc. 10th IEEE Int. Workshop Factory Communi-
+[3] M. Cheminod, L. Durante, and A. Valenzano,                   ing regional division in smart grid system,”                   cation Systems (WFCS), Toulouse, France, May
+    “Review of security issues in industrial net-                in Proc. 5th IEEE Int. Conf. Computational                     5–7, 2014, to appear.
+    works,” IEEE Trans. Ind. Informat., vol. 9, no. 1,           ­Intelligence, Communication Systems Networks
+    pp. 277–293, 2013.                                            (CICSyN), Madrid, June 6–7, 2013, pp. 197–201.           
+
+
+
+
+                                                                                                                    June 2014 ■ IEEE industrial electronics magazine  17

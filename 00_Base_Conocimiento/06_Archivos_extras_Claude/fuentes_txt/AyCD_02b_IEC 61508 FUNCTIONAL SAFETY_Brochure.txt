@@ -1,0 +1,302 @@
+FUENTE: 04_Material_de_catedra/Unidad 2/AyCD_02b_IEC 61508 FUNCTIONAL SAFETY_Brochure.pdf
+
+=== pág 1 ===
+       ®
+
+
+
+
+Functional safety
+Essential to overall safety
+
+
+=== pág 2 ===
+What is Functional safety?
+In public spaces, factories, offices or homes; we are surrounded by an increasing number
+of electric and electronic devices and systems. Many of them could cause harm to humans,
+animals or the environment if they didn’t have built-in safety mechanisms that activate
+exactly when needed to reduce potential risks down to a tolerable level.
+
+
+
+Safe function of a device or                  Tolerable risk
+system                                        —
+—                                             The aim of Functional safety is to bring risk
+Functional safety is part of the overall      down to a tolerable level and to reduce
+safety of a system or piece of equipment      its negative impact; however, there is no
+and generally focuses on electronics          such thing as zero risk. Functional safety
+and related software. It looks at aspects     measures risk by how likely it is that a
+of safety that relate to the function of      given event will occur and how severe it
+a device or system and ensures that it        would be; in other words: how much harm
+works correctly in response to commands       it could cause.
+it receives. In a systemic approach
+Functional safety identifies potentially
+dangerous conditions, situations or events
+that could result in an accident that could
+harm somebody or destroy something. It
+enables corrective or preventive actions to
+avoid or reduce the impact of an accident.
+
+
+For example, when you enter a shop you
+want the automatic doors to open fast
+enough and close safely behind you. If you
+walk slower than the programmed time,
+built-in sensors will make certain that
+the door doesn’t close on you, avoiding
+that you get hurt. The same is true, when
+you slip off your water-scooter or tip over
+with your lawn-mower; built-in safety
+mechanisms will shut them off in time to
+avoid that you get run over and injured.
+
+
+
+
+                                                                   2
+
+
+=== pág 3 ===
+Fact
+—
+Identify dangerous conditions to prevent accidents
+
+
+
+
+                     3
+
+
+=== pág 4 ===
+Functional safety is
+everywhere
+The concept applies to everyday life and every industry you can think of. It is fundamental for most safety-related systems. The oil and gas
+industry, nuclear plants, the manufacturing sector, your car, medical devices, transportation all rely heavily on Functional safety to achieve
+safety in areas where the operation of equipment can give rise to hazards.
+
+
+
+
+Automotive                                      Transportation                                   Medical
+—                                               —                                                —
+In your car, Functional safety ensures that     When you board a train, the subway or            In healthcare the presence or absence
+airbags instantly deploy during impact          a cable car, Functional safety ensures           of Functional safety protocols can mean
+to protect you and your loved ones,             that the doors close before the vehicle          the difference between life and death
+but absolutely not when you are simply          departs and that they don’t open while it        of a patient. In addition to electric or
+driving. It controls the fuel injector to       is in movement. They also ensure that the        mechanical aspects that impact safety,
+ensure that your car doesn’t accelerate         railway signalling system helps avoid that       Functional safety ensures that a given
+when you didn’t give the command;               an oncoming train crosses your train’s           apparatus functions correctly in response
+it makes certain that your ABS brakes           path.                                            to inputs. For example, if an infusion
+activate when needed. When your child                                                            pump malfunctions, Functional safety
+has her hands on the electric rear-window       Aviation is among the safest industries in       protocols will ensure that alarms are
+you are closing, Functional safety              the world and it applies Functional safety       activated to signal the malfunction and
+protocols ensure that this resistance           in many areas, including for example             if relevant that the pump is deactivated
+stops the window from cutting her fingers       the automated flight control system. The         to protect the patient from harm through
+off. Functional safety ensures the correct      two-axis autopilot system controls the           over-dosing. A different set of safety
+operation of all automotive electronics         pitch and roll of the aircraft and controls      protocols ensures that a patient who
+and its control software.                       heading and altitude, all of which are           undergoes cancer radiation therapy only
+                                                programmed to respect certain Functional         receives exactly the programmed dose of
+                                                safety parameters, activating alarms and         gamma radiation, no more.
+                                                other measures when they are breached.
+
+
+
+
+                                                                      4
+
+
+=== pág 5 ===
+Manufacturing
+—
+Functional safety is the best way of
+reducing inherent risks in hazardous
+industrial processes both within a factory
+or chemical plant and out in the field. An
+automatic valve closure mechanism will
+ensure that dangerous chemicals are
+mixed in exactly the required quantities.
+A crane safe load indicator will avoid that
+overloading will collapse the crane and kill
+workers or innocent bystanders. Sensors or
+laser barriers will automatically shut-down
+a robot, when a human or object enters
+its activity range, preventing injuries or
+avoiding potentially costly damage to
+machinery. A pressure valve will open or
+close precisely when it is electronically
+given the instruction to do so. When such
+security-devices fail to operate as they                                   Fact
+should, for example during deep-sea oil                                       —
+drilling or during the filling of a chemical              Reduce inherent risks
+tank, major disasters can ensue.               in hazardous industrial processes
+
+
+
+                                                          5
+
+
+=== pág 6 ===
+The challenge
+Electrical, electronic or programmable      arise. These systems are usually complex,
+electronic systems (E/E/PE) carry out       making it impossible in practice to fully
+a multitude of safety functions. The        determine every potential failure, but
+challenge is to design safety-systems       testing is nevertheless essential to rule out
+in such a way as to prevent dangerous       as many as possible.
+failures or to control them when they
+
+
+
+
+Power generation
+—
+Wherever there is electricity, Functional
+safety isn’t far away. When gale-force
+winds hit, a wind turbine must be able
+to turn its blades out of the wind to
+avoid damage or destruction of the
+whole installation from overspinning.
+When vibration levels in a gas turbine
+exceed a certain maximum, an automatic
+shut-down mechanism will prevent
+its disintegration and avoid injuries to
+surrounding workers.
+
+
+
+                                                                 6
+
+
+=== pág 7 ===
+Fact
+—
+Protect wind turbine investment during storms
+
+
+
+
+                     7
+
+
+=== pág 8 ===
+A systems approach
+        Many systems today are designed to automatically prevent dangerous failures or to control
+        them when they arise.
+
+
+        Such failures can arise for example from:      Many technologies
+                                                       —
+           random or systematic failures of            Many safety-related systems that
+           hardware or software                        would have used electro-mechanical
+           human error                                 technology or solid-state electronics
+           environmental circumstances such            now use programmable electronics
+           as for example temperature, weather,        instead. Devices such as programmable
+           electro-magnetic interference or            controllers, programmable logic controllers
+           mechanical phenomena                        (PLCs) and digital communication systems
+           loss of electricity supply or other         (e.g. bus systems) are part of this trend.
+           disturbances                                Furthermore, enabling technologies, such
+           incorrect specifications of the system;     as application specific integrated circuits
+           both hardware or software;                  (ASICs), micro-processors, and intelligent
+           omissions in the specifications of          sensors, transmitters and actuators, are
+           safety requirements (e.g. failure to put    increasingly being integrated into products
+           in place all relevant safety functions in   and systems.’
+           line with different modes of operation).
+
+
+
+        So called electrical, electronic or
+        programmable safety-related systems
+        (E/E/PE) cover all the parts of a device
+        or system that carry out automated
+        safety functions. This includes everything
+        from sensors, through control logic and
+        communication systems, to final actuators,
+        including any critical actions of a human
+        operator as well as environmental
+        conditions.
+
+
+
+
+                            8
+
+
+=== pág 9 ===
+Fact
+—
+Protect man and machine
+
+
+
+
+                          9
+
+
+=== pág 10 ===
+IEC work in
+Functional safety
+The IEC 61508 series are the International Standards for electrical, electronic and programmable electronic safety related systems.
+It supports the assessment of risks to minimize these failures in all E/E/PE safety-related systems, irrespective of where and how they
+are used.
+
+
+IEC 61508 sets out the requirements for ensuring that systems are designed, implemented, operated and maintained to provide the
+required safety integrity level (SIL). Four SILs are defined according to the risks involved in the system application, with SIL4 being used
+to protect against the highest risks.
+
+
+Parts framework of IEC 61508                    The International Standard is used by           Further information
+—                                               a wide range of manufacturers, system           —
+The International Standards consist of          builders, designers and suppliers of            You can find further information on
+seven parts:                                    components and subsystems and serves            IEC 61508 and Functional safety, including
+                                                as the basis for conformity assessment          details on how to obtain the International
+    IEC 61508-1, General requirements;          and certification services. Safety system       Standard, in the Functional safety zone of
+                                                managers use it as a basis for carrying out     the IEC web site:
+    IEC 61508-2, Requirements for               assessments of safety lifecycle activities.     www.iec.ch/functionalsafety
+    electrical/electronic/programmable          The Standard is also used by many IEC TCs
+    electronic safety-related systems;          (Technical Committees) while preparing
+                                                their own sector or product specific
+    IEC 61508-3, Software requirements;         International Standards that have E/E/PE
+                                                safety-related systems within their scope.
+    IEC 61508-4,         Definitions     and    Those include for example International
+    abbreviations;                              Standards for the nuclear sector, for
+                                                machinery and for power drive systems to
+    IEC 61508-5, Examples of methods            mention just a few.
+    for the determination of safety integrity
+    levels;
+
+
+    IEC 61508-6, Guidelines on the
+    application of IEC 61508-2 and
+    IEC 61508-3;
+
+                                                                                                                                     Fact
+    IEC 61508-7, Overview of techniques
+                                                                                                                                        —
+    and measures.
+                                                                                                                   Control the opening and
+                                                                                                                 closing protocols of doors
+
+
+
+                                                                     10
+
+
+=== pág 11 ===
+11
+
+
+=== pág 12 ===
+    International
+    Electrotechnical
+®   Commission
+    3 rue de Varembe                                   T +41 22 919 02 11
+                                                                                                                           IEC Functional safety:2015-03(en)
+
+
+
+
+    PO Box 131                                         info@iec.ch
+    CH-1211 Geneva 20                                  www.iec.ch
+    Switzerland
+
+    ® Registered trademark of the International Electrotechnical Commission. Copyright © IEC, Geneva, Switzerland. 2015.

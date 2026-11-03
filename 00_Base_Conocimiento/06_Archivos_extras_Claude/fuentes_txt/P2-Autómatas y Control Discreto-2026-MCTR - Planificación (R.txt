@@ -1,0 +1,76 @@
+FUENTE: 00_Punto_de_partida/P2-Autómatas y Control Discreto-2026-MCTR - Planificación (Rev.0).pdf
+
+=== pág 1 ===
+                               P2 - PLANIFICACIÓN DE CÁTEDRA
+ Espacio Curricular:         Autómatas y Control Discreto
+ Profesor Titular:          Ing. Gabriel Luis Julián
+ Carrera:                   Ingeniería Mecatrónica
+ Ciclo lectivo: 2026        Semestre: 10°       Horas Semestre: 60                            Horas Semana: 4
+
+
+Ver Formulario P1 - Programa de Espacio Curricular 2026.
+
+
+CARGA HORARIA SEMANAL
+ Clases (Teoría y Práctica): días Martes, 15:00 – 19:00 h (4 h/semana), 2° Semestre.
+ Consultas:                       días Martes, 19:00 – 20:00 h (1 h/semana) , Ambos Semestres.
+
+CRONOGRAMA 2026 – Modalidad Presencial (Rev.0)
+(Referencia: Almanaque Académico 2026, https://ingenieria.uncuyo.edu.ar/calendario-academico-20261789)
+Semana          Unidad y Temas (descripción sintética)
+
+                Unidad 1.          Autómatas, Sistemas Discretos y Sistemas Híbridos
+[1] 04/Ago. Introducción. Fundamentos y aplicaciones mecatrónicas.
+[2] 11/Ago. DES, Autómatas Finitos. Modelado y simulación mediante FSM, Statecharts.
+[3] 18/Ago. DES. Representación y especificación mediante PETRI Nets, GRAFCET.
+[4] 25/Ago. Autómatas y Sistemas Híbridos. Modelado, Simulación (Stateflow y Simulink).
+
+                Unidad 2.          Autómatas Programables de Control – Norma IEC 61131
+[5] 01/Set.     Arquitecturas y funciones. Aplicaciones, componentes y selección de HW.
+                Seguridad (Safety / Security). Seguridad Funcional.
+[6] 08/Set.     IEC 61131-3, SW de aplicación y Programación. Elementos Comunes y
+                Lenguajes. Buenas prácticas. Entornos de desarrollo IDE (CODESYS, TIA Portal).
+
+                Unidad 3.          Diseño de Sistemas de Control Secuencial con Autómatas
+[7] 15/Set.     Métodos clásicos. Métodos sistemáticos y modernos para sistemas complejos.
+                MBD.
+[8] 22/Set.     Aplicaciones y práctica (CODESYS).
+[9] 29/Set.     Evaluación Parcial 1 (teoría y práctica de Unidades 1, 2 y 3).
+
+                Unidad 4.          Arquitecturas Distribuidas y Comunicaciones Industriales
+[10] 06/Oct. Arquitecturas distribuidas. Redes digitales. Modelo OSI.
+[11] 13/Oct. Protocolos industriales de comunicación.
+
+
+
+
+           Centro Universitario (M5502). Ciudad de Mendoza. Provincia de Mendoza. República Argentina.
+               Casilla de correo 405. Tel +54-261-4494002. Sitio web: http://ingeniería.uncuyo.edu.ar
+                                                   Página 1 de 2
+
+
+=== pág 2 ===
+               Unidad 5.          Control Discreto de Sistemas Continuos, Control Híbrido
+[12] 20/Oct. Control digital de sistemas continuos muestreados. Simulación híbrida.
+[13] 27/Oct. Control secuencial supervisor. Integración. Simulación híbrida conjunta.
+             Aplicación práctica de implementación conjunta en autómata programable.
+[14] 03/Nov. Proyecto Global Integrador: Guía de Trabajo y Explicación
+[15] 10/Nov. Evaluación Parcial 2 (teoría y práctica de Unidades 4 y 5).
+[16] 17/Nov. Presentación Regularidad 2026
+
+
+
+
+                                                                          Mendoza, 06 de julio de 2026.
+
+
+
+
+                                                                    Ing. Gabriel L. Julián, Prof. Titular
+
+
+
+
+          Centro Universitario (M5502). Ciudad de Mendoza. Provincia de Mendoza. República Argentina.
+              Casilla de correo 405. Tel +54-261-4494002. Sitio web: http://ingeniería.uncuyo.edu.ar
+                                                  Página 2 de 2

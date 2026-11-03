@@ -1,0 +1,367 @@
+FUENTE: 05_Examenes/Parcial 1/Resumen Parcial 1 Autómatas.pdf
+
+=== pág 1 ===
+U1
+Pregunta 1:
+a) Esquematizar la estructura conceptual y componentes genéricos de un sistema de automatización y
+control industrial (diagrama de bloques conceptual). Indicar qué función básica cumple cada
+componente.
+
+
+
+
+     ●​ HMI: Sistema/interfaz encargado de comunicar al usuario con el sistema de control. Permite ejecutar
+        comandos, realizar monitoreo y supervisión de la planta, registrar datos y generar alarmas.
+     ●​ Sensores: Dispositivos que permiten obtener salidas medidas (o mediciones) de la planta (+ una
+        estimación), generando las señales de retroalimentación que necesita el controlador.
+     ●​ Actuadores: Dispositivos que generan señales de control a partir de las consignas del controlador,
+        permitiendo la actuación sobre las entradas manipuladas de la planta.
+     ●​ Planta: Proceso físico que se quiere controlar. Es un sistema dinámico multivariable (MV o MIMO),
+        híbrido (posee estados continuos y discretos) y complejo (descentralizado o distribuido y jerárquico).
+     ●​ Controlador Automático: Autómata programable encargado de ejecutar funciones de control, cuyo
+        objetivo es asegurar el desempeño de la planta dentro de condiciones normales de operación. Las
+        funciones de control son control supervisor (nivel 1, gestión de los modos de operación, diagnóstico de
+        fallas, monitoreo de eventos externos y status) y control regulatorio a lazo cerrado/realimentado (nivel
+        2, adquisición/muestreo de datos de sensores, ejecución del algoritmo de control y envío de señales
+        de mando a actuadores).
+     ●​ Funciones de Seguridad: Sistema que permite la protección contra fallas (safety) y sabotaje
+        (security) del sistema de control. Su objetivo es la protección de la planta, permitiendo llevar a la
+        misma a un estado seguro ante fallas.
+
+b) Describir algunas medidas de seguridad básicas utilizadas en automatismos industriales.
+Entre las medidas de seguridad básicas encontramos:
+    ●​ Vigilancia interna (Watchdog): Monitorea el funcionamiento del controlador; si detecta que el
+        programa deja de responder, activa una parada segura.
+    ●​ Redundancia I/O: Duplicación de elementos críticos, de módulos de entradas y salidas críticas.
+    ●​ Sistema separado de emergencia cableado (relé maestro de seguridad): Circuito cableado e
+        independiente del controlador que permite detener la planta ante una emergencia
+    ●​ Sistema de Seguridad Intrínseca (H+S): Integración de funciones de seguridad directamente en el
+        controlador, con hardware y software diseñados para cumplir normas de seguridad.
+
+Pregunta 2:
+a) Definir qué es un sistema dinámico y sus clasificaciones. Definir qué es un Autómata secuencial
+finito o Máquina de Estados Finitos (FSM) y sus componentes básicos: Estados, Acciones;
+Transiciones, Eventos o Condiciones. Representar gráficamente (en forma genérica).
+
+Sistema DINÁMICO: Proceso cuyas variables de estado evolucionan en el tiempo en forma demorada, es
+decir, con retardos (almacenamiento de energía, memoria) ante excitaciones o entradas dadas.
+Clasificación de sistemas dinámicos:
+
+
+=== pág 2 ===
+   ●​ Sistemas dinámicos físicos: de estados continuos, activados por tiempo. Almacenamientos e
+      intercambios de energía. Pueden ser de tiempo continuo (subclases más generales: LTI, LPV, LTV,
+      NLI, NLTV, etc.) con variables de tipo “flow”, o discreto con variables de tipo “staircase flow”.
+
+
+
+
+   ●​ Sistemas dinámicos simbólicos: de estados discretos (modos de operación), activados por eventos.
+      Almacenamientos (memoria) e intercambios (comunicación) de información. Variables de tipo “jump”.
+      Estos son los autómatas.
+
+
+
+
+   ●​ Sistemas dinámicos híbridos: activados por tiempo y por eventos. Combinación e interacción de
+      ambos aspectos. Estados Continuos (Físicos) + Discretos (Simbólicos). Almacenamiento e
+      intercambio de energía + información. Estos son los sistemas mecatrónicos.
+
+
+
+
+Sistemas dinámicos activados por eventos: Un sistema dinámico de eventos discretos (DEDS) es un
+sistema de estados discretos, controlado por eventos, cuya evolución depende completamente de la
+ocurrencia de eventos discretos asíncronos a lo largo del tiempo. Aunque similar a los sistemas dinámicos de
+variables continuas (CVDS), los DEDS se componen únicamente de espacios de estados discretos y
+mecanismos de transición de estados controlados por eventos.
+
+Una máquina de estados finitos es una representación de un sistema controlado por eventos. En un
+sistema controlado por eventos (reactivo), el sistema realiza una transición de un estado (modo) a otro si la
+condición que define el cambio es verdadera. Es un sistema cuya salida y comportamiento dependen de un
+número finito de situaciones posibles llamadas estados, y que cambia de un estado a otro en función de
+eventos o condiciones.
+Componentes básicos:
+    ●​ Estados: Describen el modo de funcionamiento de un sistema reactivo. Los estados representan los
+       modos de funcionamiento. Los estados pueden ser activos o inactivos. Son un conjunto de
+       condiciones internas que representan una situación definida del sistema.
+    ●​ Transiciones: Representan el paso del sistema de un modo (estado) a otro. Permiten la evolución
+       secuencial de un modo a otro. Son reglas que definen el paso de un estado a otro. Se activan cuando
+       se cumplen determinadas condiciones.
+    ●​ Acciones: Operaciones que se realizan mientras el sistema permanece en un estado, o al producirse
+       una transición.
+    ●​ Eventos/Condiciones: Sucesos, entradas o valores de variables que disparan las transiciones. Un
+       evento provoca la transición, siempre que la condición, si se especifica, sea verdadera.
+
+
+=== pág 3 ===
+b) Explicar concepto y diferencias de distintos paradigmas de autómatas: Moore vs. Mealy.
+    ●​ Autómata de Moore: El valor actual de las salidas depende solo del Estado actual. Las entradas
+       (eventos) influencian el cambio del Estado actual al próximo Estado. Las entradas influencian
+       INDIRECTAMENTE las salidas (solo a través del cambio a próximo Estado), pero no directamente la
+       salida actual o inmediata. Las salidas cambian en forma demorada con el cambio de entradas
+       (sincrónicas con cambio en estados).
+
+
+
+
+   ●​ Autómata de Mealy: El valor actual de las salidas depende del Estado actual y/o Eventos (entradas)
+      actuales. Las entradas (eventos) influencian el cambio del Estado actual al próximo Estado y también
+      pueden influenciar DIRECTAMENTE e INMEDIATAMENTE las salidas (NO sólo a través del cambio a
+      próximo estado). Las salidas pueden cambiar en forma inmediata con cambio de entradas
+      (asincrónicas con cambio en estados).
+
+
+
+
+Pregunta 3:
+a) Describir los componentes básicos de Estructura de GRAFCET: Etapas o Pasos (E), Transiciones
+(T), Enlaces dirigidos; e Interpretación: Acciones (A), Receptividad (R). Indicar sus “estados” posibles.
+
+GRAFCET: Grafo Funcional de Control Etapa-Transición
+
+
+=== pág 4 ===
+Es un lenguaje gráfico de ESPECIFICACIÓN para descripción funcional del comportamiento lógico
+determinista de la parte secuencial de sistemas de automatización y control.
+
+Estructura: describe las evoluciones posibles de la situación del sistema.
+   ●​ (E) Etapa o Paso (Step) = Estado Discreto: puede estar Inactivo o Activo. Define la Situación (Estado
+      o Modo de Operación) actual de la parte secuencial del sistema.
+   ●​ (T) Transición: Pueden estar invalidadas o validadas/habilitadas. Si está habilitada entonces la
+      transición es ejecutable/despejable/franqueable. Indica la posibilidad de evolución entre dos o más
+      etapas.
+   ●​ Enlace dirigido: indica el camino de evolución posible desde E (1 o más) a T, o de T a E (1 o más).
+
+Interpretación: relaciona variables de entrada (C) con la Estructura y luego con las variables de salida (A).
+    ●​ (C) Condición de Transición / (R) Receptividad: Puede ser Falsa o Verdadera; asociada a cada
+       Transición. Es un evento, o resultado lógico de expresión booleana (variables de entrada o internas)
+    ●​ (A) Acción: sobre variable de salida o variable interna (asociada a una Etapa). Asignación según
+       estado (acción continua) o asignación según evento (acción memorizada).
+
+b) Indicar las reglas básicas de evolución o funcionamiento del sistema representado mediante
+GRAFCET.
+    1)​ Situación inicial: Al arrancar el controlador se define un conjunto de etapas activas seguro
+        (situación), que representa el punto de partida del proceso.
+    2)​ Ejecución/Despeje/Franqueamiento de transición: Una transición está habilitada cuando todas las
+        etapas inmediatas precedentes están activas; si además su Condición de Transición es verdadera, la
+        transición se ejecuta/despeja de inmediato (tiempo nulo).
+    3)​ Evolución de etapas activas: Al ejecutarse una transición, se activan simultáneamente todas las
+        etapas siguientes y se desactivan todas las etapas precedentes.
+    4)​ Evoluciones simultáneas: Si varias transiciones son ejecutables a la vez, todas se realizan de forma
+        instantánea, pasando de la situación inicial a la nueva sin estados intermedios.
+    5)​ Activación–desactivación simultánea de una etapa: Si una etapa es activada y desactivada al
+        mismo tiempo, se mantiene activa.
+
+U2
+Pregunta 4:
+a) Definir qué es un Controlador Programable (PLC), cuáles son sus características principales y su
+ámbito natural de aplicación.
+Un PLC es un Autómata Programable de Control. Un PLC es un controlador electrónico digital basado en
+microprocesador, diseñado para la automatización y control de procesos industriales.
+    ●​ Dispone de una memoria programable que permite almacenar instrucciones definidas por el usuario,
+       tales como funciones lógicas (combinacionales y secuenciales), de temporización, conteo,
+       comparación, etc.
+    ●​ Se comunica con la planta (máquina o proceso) a través de entradas y salidas (I/O) digitales o
+       analógicas, permitiendo la interacción con sensores y actuadores.
+    ●​ Su diseño facilita la integración, programación y mantenimiento, y puede presentarse en formato
+       compacto o modular, según la aplicación.
+
+Un sistema de control completo incluye:
+   ●​ Sistema de PLC + otros componentes
+   ●​ Red de comunicación (interconexión)
+   ●​ Arquitectura centralizada o distribuida
+   ●​ Interfaces I/O
+   ●​ Planta o Proceso Físico
+
+
+=== pág 5 ===
+b) Describir brevemente la estructura funcional y componentes funcionales básicos de un sistema de
+PLC y su modelo de hardware, indicados en la Figura 1 (IEC 61131-1).
+
+
+
+
+Componentes funcionales de un PLC: se comunican entre sí y con señales de la máquina o proceso:
+  ●​ CPU: procesa señales de sensores + datos almacenados. Genera señales a actuadores + datos
+     internos (según programa de aplicación)
+  ●​ Interface I/O a sensores y actuadores: Conversión y acondicionamiento de señales
+  ●​ Comunicación: intercambio de datos con otros sistemas
+  ●​ HMI: interacción con operador humano
+  ●​ Programación y depuración: generación, carga, monitoreo y ensayo del programa
+  ●​ Fuente de Alimentación: energía eléctrica para funcionamiento
+
+
+
+
+Esta segunda imagen se corresponde con la arquitectura de un sistema PLC:
+
+
+=== pág 6 ===
+   ●​ Peripherals (Periféricos): Equipos externos que complementan el PLC (dispositivos de
+      programación, interfaces hombre-máquina (HMI), impresoras, etc). No forman parte del núcleo del
+      PLC, pero se conectan para operación o mantenimiento.
+   ●​ Remote I/O station(s) (Estaciones de E/S remotas): Módulos de entradas y salidas que pueden
+      ubicarse lejos del PLC principal. Se comunican por redes industriales (Profibus, Ethernet/IP, etc.) para
+      ampliar la cantidad de señales sin necesidad de cables largos hasta el armario principal.
+   ●​ Main processing unit (Unidad de procesamiento principal): Es el corazón del PLC, donde se
+      ejecuta el programa de usuario. Los componentes funcionales están descritos arriba.
+
+
+Pregunta 5:
+a) Describir brevemente el modelo de software de un sistema de PLC y sus componentes básicos,
+indicado en la Figura 2 (IEC 61131-3).
+
+
+
+
+El modelo de software de un sistema PLC estandariza la manera de estructurar y programar un sistema de
+automatización, independientemente del fabricante. Se representa mediante niveles jerárquicos y bloques de
+software, compuestos por:
+    ●​ Recursos: Cada recurso corresponde a una CPU o un procesador lógico. Si la configuración posee
+       un único recurso, no se explicita. Es capaz de ejecutar programas.
+    ●​ Tareas: Son las unidades de ejecución. Determinan cuándo y con qué prioridad se ejecuta un
+       programa. Pueden ser asincrónicas (por ejemplo, main task), periódicas o por eventos (por ejemplo,
+       Start/Stop).
+    ●​ POUs: Son las unidades de organización de programación, el código en sí (unidad de código que
+       puede compilarse y reutilizarse). Se clasifican en programas, funciones y bloques de funciones (FB).
+       Los programas son los que se ejecutan directamente, mientras que los bloques de funciones y las
+       funciones son llamadas desde otros POUs para organizar y encapsular la lógica.
+
+Además, la norma define otros elementos como:
+   ●​ Variables: Datos utilizados por los POUs. Pueden ser globales, de programa o de bloque.
+   ●​ Comunicación (Access Paths): Rutas de acceso a variables y funciones de comunicación para
+      intercambiar datos entre recursos, configuraciones o dispositivos externos.
+   ●​ Configuración (Configuration): Es el máximo nivel de un proyecto PLC. Representa todo el sistema
+      de control que se ejecuta en un PLC o en varios PLCs interconectados.
+
+
+=== pág 7 ===
+b) Describir brevemente los elementos de lenguajes de programación del modelo de software de un
+sist. de PLC indicados en la Figura 3 (IEC 61131-3).
+
+
+
+
+La IEC 61131-3 no solo define el modelo de software, sino también los elementos de lenguaje de
+programación que se utilizan para crear los distintos bloques. La norma permite que estos elementos se
+programen en cualquiera de los lenguajes IEC:
+    ●​ IL (Instruction List, obsoleto en ediciones recientes)
+    ●​ ST (Structured Text)
+    ●​ LD (Ladder Diagram)
+    ●​ FBD (Function Block Diagram)
+    ●​ SFC (Sequential Function Chart) → GRAFCET
+    ●​ Extensiones orientadas a objetos
+
+Los tipos de datos, funciones, bloques de función, programas, recursos y la configuración son los elementos
+fundamentales que el programador declara y combina en cualquiera de los lenguajes IEC para construir un
+proyecto de PLC estructurado y estandarizado.
+
+Los tipos de datos, funciones y bloques de funciones pueden provenir de una librería estándar, del fabricante,
+o ser definidas por el usuario (derived).
+
+U2 - Conceptos de confiabilidad y seguridad:
+
+Cualquier sistema de automatización y control industrial debe cumplir especificación de requisitos de
+funcionamiento desempeño, vida útil, calidad, entre otros. Esto tiene dos aspectos relacionados:
+   ●​ Confiabilidad: Asegurar correcto funcionamiento. Dependability: garantía de funcionamiento,
+       confianza justificada en el servicio proporcionado.
+           ○​ Imperfecciones del sistema, como fallas o averías (detección, mitigación).
+           ○​ Elevación de la confiabilidad del sistema (ej. redundancia).
+   ●​ Seguridad: Evitar efectos negativos de mal funcionamiento.
+           ○​ Funcional (Safety): Protección ante fallas o averías (fail-safe).
+           ○​ Sabotaje (Security): Protección frente a acciones deliberadas en contra del sistema
+               (cybersecurity).
+
+
+=== pág 8 ===
+Para mitigar las consecuencias de las averías, hay dos medidas de seguridad que se pueden implementar:
+   ●​ Sistema Independiente de Seguridad (SIS: Safety Instrumented System) → Redundancia
+      (independencia de control y seguridad, duplicación de cableado, más costoso, más mantenimiento,
+      difícil coordinación)
+
+
+
+
+     ●​ Sistema Intrínsecamente Seguro ante Averías (Safety or Fail-Safe Electronic Control System) →
+        Integración (más barato, menos cableado, menor redundancia)
+
+
+
+
+U3
+Etapas básicas de un Proyecto de Automatización:
+
+
+=== pág 9 ===
+Ciclo de Operación básico:
+
+
+
+
+Existen diversos métodos para diseño de control. Estos son los métodos clásicos:
+1. Emulación de biestables S-R: La idea central es modelar cada condición de memoria como un biestable
+S-R.
+
+
+
+
+    ●​   Método intuitivo, bueno para circuitos pequeños.
+    ●​   Se basa en prueba y error, con modificaciones sucesivas.
+    ●​   Carece de sistematización cuando las secuencias se vuelven complejas.
+    ●​   Tradicional en Ladder, pero también se puede traducir a otros lenguajes.
+
+         Diseño orientado hacia las variables de salida:
+            ○​ Si una variable de salida depende sólo del valor instantáneo actual de entradas → lógica
+               combinacional (paradigma de Mealy parcial).
+            ○​ Si una variable de salida depende del valor o secuencia de valores de entradas anteriores →
+               biestable SR de salida (paradigma de Moore parcial).
+            ○​ Estados internos adicionales → biestable SR interno para memorizar secuencias que
+               finalmente activan biestables SR de salida.
+
+​        Diseño orientado hacia las variables de estado interno:
+            ○​ Especificaciones → Definir variables de estado interno (discreto) para memorizar secuencias
+               de variables de entrada → Cada estado interno: biestable SR interno.
+
+
+=== pág 10 ===
+          ○​ Variables de salida: a partir de variables de estado interno y/o de variables de entrada
+             (paradigma de Moore o de Mealy).
+
+2. Emulación del Diagrama de Estados: a partir de GRAFCET: Este método es más moderno y
+sistemático. Parte de un diagrama de estados o de un GRAFCET.
+
+
+
+
+   ●​ Metodología clara y escalable, ideal para procesos secuenciales complejos.
+   ●​ Facilita el mantenimiento y la documentación.
+   ●​ Permite un vínculo directo entre el diseño (GRAFCET) y la implementación (SFC o Ladder).
+
+Para sistemas complejos, además de los métodos clásicos, se aplican enfoques que permiten ordenar y
+dividir el problema para que el diseño sea manejable y escalable:
+1. Descomposición Jerárquica: Dividir el sistema en niveles jerárquicos (por ejemplo: planta → subsistema
+→ módulo → tarea → bloque de función). Divide en niveles/módulos.
+
+
+=== pág 11 ===
+2. Partición del Algoritmo en Fases /Etapas: Identificar fases de operación y desarrollar la lógica de control
+de cada fase. Divide en etapas temporales.
+3. Sequential Function Chart (SFC/Grafcet): Es el método más formalizado y normalizado para control
+secuencial. Modelo gráfico normalizado de pasos y transiciones.
+
+Buenas prácticas al diseñar sistemas de control:
+GEMMA
+
+
+
+
+       Especificación y Concepción del Comportamiento del Controlador
+
+       GEMMA tiene en cuenta 3 cosas a la hora de diseñar un sistema:
+         ●​ Estructura general de una tarea
+         ●​ Coordinación Horizontal
+         ●​ Coordinación Vertical
+
+Ejemplo completo de esto está en el PDF: AyCD_01d_Grafcet-SFC_GEMMA_A systematized approach to
+obtain dependable controller specifications for hybrid plants_NotesGLJ en el aula abierta.

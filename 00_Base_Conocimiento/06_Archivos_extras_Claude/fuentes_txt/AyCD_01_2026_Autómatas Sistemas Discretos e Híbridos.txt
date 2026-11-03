@@ -1,0 +1,2476 @@
+FUENTE: 04_Material_de_catedra/Unidad 1/AyCD_01_2026_Autómatas Sistemas Discretos e Híbridos.pdf
+
+=== pág 1 ===
+                                                                                       Carrera: Ingeniería Mecatrónica
+
+
+
+                         Unidad 1
+               Autómatas, Sistemas Discretos
+                   y Sistemas Híbridos
+
+
+
+UNCUYO   Ingeniería Mecatrónica   317 AyCD   AUTÓMATAS Y CONTROL DISCRETO   Unidad 1     Gabriel L. Julián   04/08/2026   1
+
+
+=== pág 2 ===
+                                                                                           Carrera: Ingeniería Mecatrónica
+
+
+
+         AUTÓMATAS y CONTROL DISCRETO
+Unidades Temáticas:
+1.       Autómatas, Sistemas Discretos y Sistemas Híbridos
+           Aplicaciones y Fundamentos. FSM. STATECHARTS. PETRI Nets. GRAFCET. Sistemas Híbridos.
+
+2.       Autómatas Programables de Control – IEC 61131: Arquitecturas y Lenguajes
+           PLCs, arquitecturas. Seguridad Funcional. Entornos de desarrollo. Configuración. Lenguajes ST/ SFC.
+
+3.       Diseño de Sistemas de Control Secuencial con Autómatas Programables
+           Métodos clásicos. Métodos sistemáticos y modernos para sistemas complejos. Aplicación.
+
+4.       Arquitecturas Distribuidas de Control y Comunicaciones Industriales
+           Arquitecturas distribuidas. Buses de Campo, Redes y Protocolos industriales de comunicación.
+
+5.       Control Discreto de Sistemas Continuos, Control Híbrido
+           Sistemas muestreados. Simulación y Control. Control y Simulación Híbridos. Aplicación.
+
+UNCUYO    Ingeniería Mecatrónica      317 AyCD   AUTÓMATAS Y CONTROL DISCRETO   Unidad 1     Gabriel L. Julián   04/08/2026   2
+
+
+=== pág 3 ===
+                                                                                           Carrera: Ingeniería Mecatrónica
+
+
+
+         AUTÓMATAS y CONTROL DISCRETO
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos
+A.       Concepto y Aplicaciones
+           • Automatización y Control Industrial: Concepto y esquema general. Componentes y estructura.
+           • Aplicaciones Mecatrónicas  Control automático secuencial + control de tiempo discreto.
+B.       Fundamentos de Autómatas Secuenciales de Control
+           • Sistemas secuenciales: estados discretos activados por eventos. Conceptos.
+           • Autómatas finitos. Modelado y representación. FSM. STATECHARTS.
+           • Simulación. STATEFLOW.
+C.       GRAFCET (IEC 60848)
+           • Metodologías de representación y diseño.
+           • Lenguaje GRAFCET. Estructuras Jerarquizadas.
+D.       Sistemas Híbridos. Práctica de Modelado y Simulación
+           • Modelado y Simulación en STATEFLOW. Representación en GRAFCET.
+
+UNCUYO    Ingeniería Mecatrónica      317 AyCD   AUTÓMATAS Y CONTROL DISCRETO   Unidad 1     Gabriel L. Julián   04/08/2026   3
+
+
+=== pág 4 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                  A. Introducción: Automatización Industrial – Industria 4.0
+
+
+Sistemas de Automatización y Control Industrial
+What is INDUSTRIAL AUTOMATION? (Manufacturing & Factory Automation)
+Video (3:41 min), TRADESAFE (2024): https://www.youtube.com/watch?v=GThLZhhx7BY&t=221s
+• Maquinaria Automatizada  Operación Optimizada y Confiable.
+• Interacción con pocas Personas en el Proceso.
+• PLCs, HMI, Lógica y Programación (IT, Tecnologías de Información).
+Cuatro tipos o categorías principales de Automatización:
+1. FIJA: Hardware/Firmware (procesos repetitivos fijos y masivos);
+2. PROGRAMABLE: Software (procesos x lotes, flexible);
+3. FLEXIBLE (alta producción, adaptable);
+4. INTEGRADA (integración completa, datos masivos, consistencia).
+    Industry 4.0; IIOT (Ind. Internet of Things); Robotics; AI (Artificial Intelligence); Big Data; Cloud Computing; Cybersecurity; …
+
+• Sistemas con Estados Continuos + Estados Discretos activados por eventos asincrónicos.
+• Control Regulatorio (Retroalimentación) + Control Digital Secuencial (Autómatas)
+   Sistemas Dinámicos Híbridos (Estados continuos y discretos con acoplamiento explícito).
+Uso en Aplicaciones Industriales: tanto en Fabricación Discreta como en Procesos Continuos.
+Permite Controlar la Alta Complejidad que implican los procesos tecnológicos actuales.
+ UNCUYO   Ingeniería Mecatrónica        317 AyCD   AUTÓMATAS Y CONTROL DISCRETO     Unidad 1      Gabriel L. Julián   04/08/2026   4
+
+
+=== pág 5 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                        A. Introducción: Automatización Industrial – Industria 4.0
+
+
+Sistemas de Automatización y Control Industrial
+What is INDUSTRIAL AUTOMATION? (Manufacturing & Factory Automation)
+Industrial Automation 101 Training, SEW Eurodrive USA (2025):
+Module 1 – Introduction
+(Video 19:28 min)
+https://www.youtube.com/watch?v=172cIvPUDi4
+
+Module 2 – Drives, Motors, and VFDs
+(Video 17:57 min)
+https://www.youtube.com/watch?v=L2TJX0eDIRs
+
+Module 3 – Encoders
+(Video 22:46 min)
+https://www.youtube.com/watch?v=dparF-4lgXg
+
+Module 4 – I/O Devices
+(Video 21:00 min)
+https://www.youtube.com/watch?v=9SC6Sv_bPmI
+
+Module 5 – Controllers and Fieldbuses
+(Video 26:00 min)
+https://www.youtube.com/watch?v=GeVSnQw2LPo
+
+ UNCUYO    Ingeniería Mecatrónica             317 AyCD   AUTÓMATAS Y CONTROL DISCRETO     Unidad 1      Gabriel L. Julián   04/08/2026   5
+
+
+=== pág 6 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Introducción: Automatización Industrial – Industria 4.0
+
+
+Sistemas de Automatización y Control Industrial
+Nueva realidad y Tendencias: Presente  Futuro
+Industry 4.0 (Digital Industry) Overview
+SIEMENS Virtual Tour Digital Industries 2020
+Panorama por Fernando Sanchez Gamboa,
+SIEMENS Nüremberg, Alemania (29/9/2020)
+Video (15 min) https://vimeo.com/463129690 ( ya no disponible aquí  BUSCAR)
+Industria 4.0 o Industria Digital (4ta. Revolución Industrial)
+
+Convergencia de Nuevas Tecnologías en Automatización Industrial:
+• Digitalización e integración …
+• Digital Twin (Gemelo Digital o Virtual) …
+• Big Data  Smart Data …
+• Cloud Computing / Edge Computing …
+• AI: Inteligencia Artificial…
+• Realidad Virtual / Realidad Aumentada …
+• IoT industrial (Internet of Things)…
+• …
+ UNCUYO   Ingeniería Mecatrónica      317 AyCD   AUTÓMATAS Y CONTROL DISCRETO     Unidad 1      Gabriel L. Julián   04/08/2026   6
+
+
+=== pág 7 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                   A. Introducción: Automatización Industrial – Industria 4.0
+
+
+Sistemas de Automatización y Control Industrial
+Nueva realidad y Tendencias: Presente  Futuro
+Industry 4.0 (Digital Industry) Overview
+Inside SIEMENS Electronics Factory Erlangen (Germany)
+AI, Robotics & the Industrial Metaverse in Action
+Video (11:24 min) https://www.youtube.com/watch?v=bblW3UbbzN8
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica         317 AyCD   AUTÓMATAS Y CONTROL DISCRETO     Unidad 1      Gabriel L. Julián   04/08/2026   7
+
+
+=== pág 8 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                                A. Conceptos: Automatización Industrial
+
+
+Sistemas de Automatización y Control Industrial
+SISTEMA: Conjunto de Elementos interrelacionados, considerado como un Todo en contexto
+         definido, y separado de su Entorno o Ambiente, intercambio de variables o señales.
+SYSTEM: Set of interrelated Elements considered as a Whole in a defined context and separated from their
+     Environment.
+•    A system is generally defined with the view of achieving a given objective, for example by performing a                Environment
+     definite function.
+•    Elements of a system may be natural or man-made material objects, as well as modes of thinking and the
+     results thereof (for example forms of organization, mathematical methods, programming languages).
+•    The system is considered to be separated from the environment and the other external systems by an
+     imaginary surface, through which pass the links (i.e. signals or variables) between them and the considered system.
+•    The term "system" should be qualified when it is not clear from the context to what it refers, for example                                STATE
+     control system, calorimetric system, system of units, transmission system.
+
+MODEL: mathematical or physical Representation of a System or a process, based
+with sufficient precision upon known laws, identification or specified suppositions.
+Fuente: IEC 60050 Electropedia: The World's Online Electrotechnical Vocabulary
+https://www.electropedia.org/iev/iev.nsf/display?openform&ievref=351-42-08 /
+https://www.electropedia.org/iev/iev.nsf/display?openform&ievref=351-42-26
+
+Ejemplo: SISTEMA DINÁMICO FÍSICO Continuo (CDS): Elementos físicos (naturales o construidos) que almacenan e intercambian ENERGÍA.
+          Las variables involucradas: entradas, salidas, estado, son CONTINUAS (Reales).
+          MODELO Dinámico: Representación (matemática) Aproximada del SD que permite analizar y simular los aspectos de interés del
+          comportamiento del SD en su evolución temporal.
+Ejemplo: SISTEMA COMPUTACIONAL O SIMBÓLICO (DEDS): Elementos lógicos o simbólicos, almacenan e intercambian INFORMACIÓN.
+    UNCUYO   Ingeniería Mecatrónica                317 AyCD   AUTÓMATAS Y CONTROL DISCRETO             Unidad 1            Gabriel L. Julián           04/08/2026   8
+
+
+=== pág 9 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos               A. Conceptos: Automatización Industrial
+
+
+Sistemas de Automatización y Control Industrial
+Estructura Conceptual
+Planta o Proceso Físico a Controlar:
+• Sistema Dinámico Multivariable (MV o MIMO)
+• Híbrido: Estados Continuos + Estados Discretos
+• Complejo: Descentralizado vs. Distribuido y Jerárquico (niveles)
+
+Funciones de CONTROL: (Regulatorio Continuo + Supervisor Discreto)
+• Comandos, Monitoreo y Supervisión, Registro de datos y alarmas.
+• Salidas Medidas de Planta (+Estimación)Señales de Retroalimentación (Feedback).
+• Señales de Control  Actuación sobre Entradas Manipuladas de Planta.
+Funciones de SEGURIDAD: (PROTECCIÓN x Fallas: Safety / Sabotaje: Security)
+• Vigilancia interna (Watchdog) / Redundancia I/O.
+• Sistema separado de Emergencia cableado (relé maestro de Seguridad) ó
+  Sistema de Seguridad Intrínseca (Hardware + Software).
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1     Gabriel L. Julián   04/08/2026   9
+
+
+=== pág 10 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Conceptos: Automatización Industrial
+
+
+Sistemas de Automatización y Control Industrial
+Estructura Conceptual
+Controlador Automático: (Hardware + Software)
+Autómata Programable (PLC, PAC)
+- Procesador digital + Memoria + Comunicaciones + I/O (A/D)
+- Arquitectura: Centralizada o Distribuida (Remoto)
+
+Funciones de CONTROL  Objetivo: Desempeño, en Condiciones Normales de Operación
+• Control Regulatorio a Lazo Cerrado (Continuo): Retroalimentado (FBK) / en avance (FFW)
+  (implementación digital en tiempo discretizado, datos muestreados)
+       +
+• Control Supervisor (Secuencial), Autómata Discreto activado por Eventos (FSM): Modos de Operación,
+  Diagnóstico de Estado y Monitoreo de Fallas, etc.
+Funciones de SEGURIDAD  Objetivo: Protección, hacia Estado Seguro ante Fallas
+(cadena de Emergencia cableada vs. sistema integrado de seguridad)
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO     Unidad 1     Gabriel L. Julián   04/08/2026   10
+
+
+=== pág 11 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Conceptos: Sistemas DIGITALES (Lógica binaria)
+
+
+Sistemas (Electrónicos) Digitales [Hw/Sw]: Lógica Booleana
+Sistema o Dispositivo DIGITAL: genera, procesa, transmite y/o almacena señales, datos, o
+información codificada en Valores o Estados Discretos (Discontinuos), representables como
+combinación de bits (binary digits: {0,1})  Algebra de Boole (operadores lógicos AND, OR, NOT)
+para Análisis y Síntesis de Sistemas Digitales.
+1. Sistemas Digitales COMBINACIONALES
+   (inmediatos o Estáticos, SIN memoria):
+   Salidas Digitales solo dependen del valor
+   instantáneo actual de sus Entradas Digitales.
+2. Sistemas Digitales SECUENCIALES = AUTÓMATAS                                                                               Diagrama de Estados
+   (demorados o Dinámicos, Con MEMORIA):                                                                                     y Transiciones
+
+   Salidas Digitales dependen del valor instantáneo
+   actual de sus Entradas Digitales, Y de la Secuencia o
+   Evolución (dinámica) de los valores anteriores,
+   o Estado Discreto Interno (Memoria).                                        Biestable (flip-flop) S-R asíncrono
+
+Implementación Física: Hardware Electrónico, Fijo o Programable + Software.
+Modelo: Máquina Abstracta Secuencial (FSM) = Autómata Finito determinístico.
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO      Unidad 1       Gabriel L. Julián   04/08/2026           11
+
+
+=== pág 12 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Conceptos: Autómatas y Control Supervisor
+
+
+AUTÓMATA de Control: Control Lógico Secuencial
+Subsistema de Control Lógico Secuencial
+(ej. Nivel de Control Supervisor)
+Representación Gráfica (Diagrama de Bloques)
+
+• Lógica Secuencial (Memoria  Estados Discretos
+  Transiciones entre Estados: Dinámica=evolución)
+
+
+Especificación de comportamiento lógico secuencial (Estados Discretos activados por Eventos):
+Autómata Finito (FSM)  STATE CHART, GRAFCET
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1      Gabriel L. Julián   04/08/2026   12
+
+
+=== pág 13 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Aplicaciones Mecatrónicas
+
+
+APLICACIONES: Automatización y Control de Movimientos
+Máquinas-Herramienta y Centros de Mecanizado CNC
+• Automatización y Control Secuencial Supervisor:
+     • Generación de Trayectorias de Referencia.
+     • Coordinación de Movimientos entre distintos ejes.
+     • Diagnóstico de Estado y Fallas.
+• Integración en Celdas Flexibles de Fabricación (FMS).
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1      Gabriel L. Julián   04/08/2026   13
+
+
+=== pág 14 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Aplicaciones Mecatrónicas
+
+
+APLICACIONES: Automatización y Control de Movimientos
+ROBÓTICA Industrial / Fabricación Flexible
+• Automatización y Control Secuencial Supervisor:
+     • Generación de Trayectorias de Referencia.
+     • Coordinación de Movimientos entre distintos ejes.
+     • Diagnóstico de Estado y Fallas.
+• Integración en Celdas Flexibles de Fabricación (FMS).
+Fully automated battery module production (KUKA Video 6:18 min, 2020) https://www.youtube.com/watch?v=JESmMRO5CGY
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1      Gabriel L. Julián   04/08/2026   14
+
+
+=== pág 15 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                       A. Aplicaciones Mecatrónicas
+
+
+APLICACIONES: Automatización y Control de Movimientos
+ROBÓTICA Farmacéutica
+• Automatización, Control Secuencial y Gestión de Stock:
+
+Ej. BD Rowa Automation Systems – Vmax Robot
+    dispensador de medicamentos
+    (ver por ejemplo en Farmacia Chester: S.Martín e H.Irigoyen, G.Cruz)
+https://www.youtube.com/watch?v=RwfrZGrtDxA
+(Video 2:33 ‘, 2010-04-22)
+
+
+Ej. GOLLMAN Rapid 2022 – Almacén automatizado
+    y dispensador de medicamentos
+https://www.youtube.com/watch?v=mzXhf40UHD8
+(Video 2:33 ‘, 2021-12-21)
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica          317 AyCD   AUTÓMATAS Y CONTROL DISCRETO      Unidad 1      Gabriel L. Julián   04/08/2026   15
+
+
+=== pág 16 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                    A. Aplicaciones Mecatrónicas: SEMICONDUCTORES
+
+
+APLICACIONES: Fabricación de Microcircuitos Electrónicos
+Dentro de la Fábrica Futurista de Intel en EEUU (Chips or ICs)
+Explore the cutting-edge engineering of Intel microelectronics, where every
+circuit is a testament to the relentless pursuit of innovation and excellence.
+From conceptualizing innovative chip architectures to the precision of the
+semiconductor manufacturing process, this behind-the-scenes tour offers
+a glimpse into the evolution of computing power.
+
+
+Automatización, Control Secuencial:
+https://www.youtube.com/watch?v=SrckOCFGBrs&ab_channel=FRAME
+(Video 17:01 ‘, 2024-02-20)
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica         317 AyCD   AUTÓMATAS Y CONTROL DISCRETO   Unidad 1     Gabriel L. Julián   04/08/2026   16
+
+
+=== pág 17 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Aplicaciones Mecatrónicas
+
+
+APLICACIONES: Automatización y Control de Movimientos
+Sistemas de Izaje y Manipulación de Cargas (GRÚAS)
+• Operación Semi-Automática con control de Movimientos coordinados.
+• Control Manual con comandos del operador procesados por PLC.
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1      Gabriel L. Julián   04/08/2026   17
+
+
+=== pág 18 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Aplicaciones Mecatrónicas
+
+
+APLICACIONES: Automatización y Control de Movimientos
+ABB: Automation & Digitalization for Container Handling
+(Video ABB 2018 6:34 min.) Operación Automática con Supervisión remota - AGVs
+https://www.youtube.com/watch?v=sKtae0UA1Ok&ab_channel=PortTechnology
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1      Gabriel L. Julián   04/08/2026   18
+
+
+=== pág 19 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Aplicaciones Mecatrónicas
+
+
+APLICACIONES: Automatización y Control de Transporte
+Trenes de alta velocidad, Aviones, Aeroespacial
+•   Sistemas de control embebidos y distribuidos
+•   Drive-by-wire
+•   Comunicaciones digitales
+•   etc.
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1      Gabriel L. Julián   04/08/2026   19
+
+
+=== pág 20 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Aplicaciones Industriales
+
+
+APLICACIONES: Automatización y Control Distribuido
+Industrias de PROCESOS Continuos:
+Petróleo y gas, petroquímica, siderurgia y metales,
+pulpa y papel, alimentos, farmacéuticas, etc.):
+•   Procesos por Lotes
+•   Coordinación de operaciones
+•   Supervisión (SCADA)
+•   Control Distribuido y Jerárquico
+•   Etc.
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO     Unidad 1          Gabriel L. Julián   04/08/2026   20
+
+
+=== pág 21 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                          A. Aplicaciones Agropecuarias
+
+
+APLICACIONES: Automatización Agropecuaria
+Ordeñe Automatizado voluntario de Vacas
+Video DeLaval Robot de Ordeñe DeLaval VMS V300 (5,25 min.)
+https://www.youtube.com/watch?v=MoNMF_o_hmg&ab_channel=DeLavalEspa%C3%B1ayPortugal
+https://corporate.delaval.com/
+https://www.delaval.com/es-ar/explore/ordeno/delaval-vms-series/
+
+
+Aplicación de Estudiantes de Ingeniería Mecatrónica de KTH (Suecia)
+Ordeñe robotizado
+https://corporate.delaval.com/2024/07/students-from-kth-helping-to-shape-the-future-of-robotic-milking/
+
+
+
+
+ UNCUYO    Ingeniería Mecatrónica             317 AyCD   AUTÓMATAS Y CONTROL DISCRETO          Unidad 1   Gabriel L. Julián   04/08/2026   21
+
+
+=== pág 22 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Aplicaciones Mecatrónicas
+
+
+APLICACIONES: Automatización y Control de Generación
+CONVERSIÓN de Energía Eléctrica desde Fuentes Renovables
+Turbinas Eólicas Multi-MW
+• Generación a velocidad/frecuencia variable  Conversión a frecuencia de red
+• Control por torque (modo frenado regenerativo en Generador).
+• Control por pitch (ángulo de palas), yaw (orientación de góndola), etc..
+
+
+
+
+           IMPSA IWP-83 2.1MW
+           (Fuente: IMPSA)
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1      Gabriel L. Julián   04/08/2026   22
+
+
+=== pág 23 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                 A. Aplicaciones Mecatrónicas
+
+
+APLICACIONES: Automatización y Control de Generación
+CONVERSIÓN de Energía Eléctrica desde Fuentes Renovables
+Turbinas Eólicas Multi-MW
+      Video IMPSA IWP-100 (7 min.) 
+                                                                                                                   (Fuente: [Wind Power Monthly])
+
+
+
+
+           IMPSA IWP-83 2.1MW
+           (Fuente: IMPSA)
+
+
+
+
+                   IMPSA Unipower® direct-drive concept and main components
+ UNCUYO   Ingeniería Mecatrónica      317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1      Gabriel L. Julián     04/08/2026              23
+
+
+=== pág 24 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                        A. Aplicación Mecatrónica concreta: WIND TURBINE
+
+
+APLICACIÓN: Control Híbrido Multinivel de Turbina Eólica
+Turbina Eólica Multi-MW: Componentes
+ROTOR: eje horizontal (HAWT); gira a velocidad variable.
+•     PALAS: perfil aerodinámico, materiales compuestos (fibra vidrio, etc.);
+          2 palas (antiguos) vs. 3 palas (modernos) – Upwind vs Downwind.
+•     CUBO o CENTRO de Rotor (HUB): vincula palas con eje principal.
+ESTRUCTURA DE SOPORTE:
+•     GÓNDOLA: soporta rotor, se orienta en dirección del viento (Yaw).
+•     TORRE: tubular de acero, hormigón armado, reticulada, etc.
+•     FUNDACIÓN: hormigón armado (gravedad), vs. opciones Offshore.
+MECANISMOS / ACCIONAMIENTOS:
+•     YAW: orientación de góndola, alineada con dirección de viento.
+•     PITCH: ángulo de ataque de palas.
+•     TREN DE TRANSMISIÓN – GENERADOR: conversión de energía mecánica-eléctrica.
+SISTEMA ELÉCTRICO:
+•     CONVERTIDOR ELECTRÓNICO DE POTENCIA: conversión de energía eléctrica.
+•     TRANSFORMADOR / SWITCHGEAR: elevación de tensión; protección y maniobra.
+•     Servicios Auxiliares y Alimentación de Respaldo para Emergencias.                                                  (Fuente: IMPSA)
+
+
+SISTEMA ELECTRÓNICO DE CONTROL Y PROTECCIÓN
+    UNCUYO   Ingeniería Mecatrónica          317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1     Gabriel L. Julián          04/08/2026   24
+
+
+=== pág 25 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Aplicación Mecatrónica concreta: WIND TURBINE
+
+
+APLICACIÓN: Control Híbrido Multinivel de Turbina Eólica
+Turbina Eólica Multi-MW:
+Subsistema de Potencia:
+Generación y Conversión de Energía Eléctrica
+
+
+
+
+Subsistema de Control y Accionamiento:
+Control Híbrido Multinivel, Hardware + Software
+• Accionamientos: Pitch, Yaw, Generación y Conversión de Energía Eléctrica.
+• Control: Regulatorio y Supervisor. Diagnóstico de Fallas. Optimización.
+• Protección: Seguridad ante Emergencias (Safety) y ante Sabotajes (Security)
+                                                                                           (Fuente: IMPSA)
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1                Gabriel L. Julián   04/08/2026   25
+
+
+=== pág 26 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                        A. Aplicación Mecatrónica concreta: WIND TURBINE
+
+
+APLICACIÓN: Control Híbrido Multinivel de Turbina Eólica
+Turbina Eólica:
+Subsistema de Control y
+Accionamiento:
+•      Arquitectura de HARDWARE
+•      Drives
+•      Controladores
+•      Red de Comunicación industrial
+Control Híbrido Multinivel,
+Hardware + Software
+Accionamientos:
+Pitch, Yaw, Generación y Conversión de Energía Eléctrica.
+Control:
+Regulatorio y Supervisor. Diagnóstico de Fallas.
+Optimización.
+Protección:
+Seguridad ante Emergencias (Safety) y
+ante Sabotajes (Security)
+
+                                                   (Fuente: IMPSA)                                 (Fuente: IMPSA)
+
+
+ UNCUYO    Ingeniería Mecatrónica         317 AyCD      AUTÓMATAS Y CONTROL DISCRETO    Unidad 1                Gabriel L. Julián   04/08/2026   26
+
+
+=== pág 27 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Aplicación Mecatrónica concreta: WIND TURBINE
+
+
+APLICACIÓN: Control Híbrido Multinivel de Turbina Eólica
+Turbinas Eólicas: Conceptos de Modelado y Control
+Bloques funcionales                               Control Supervisor y Regulatorio                     Etapas de Análisis y Diseño
+
+
+
+
+                                                             Fuente: [1] Manwell et al.
+Referencias:
+[1] Manwell et al., Wind Energy Explained – Theory, Design and Application. 2nd Ed., Wiley 2009.
+[2] Burton et al., Wind Energy Handbook. 2nd Ed., Wiley 2011.
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO          Unidad 1   Gabriel L. Julián   04/08/2026   27
+
+
+=== pág 28 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Aplicación Mecatrónica concreta: WIND TURBINE
+
+
+APLICACIÓN: Control Híbrido Multinivel de Turbina Eólica
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1     Gabriel L. Julián   04/08/2026   28
+
+
+=== pág 29 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Aplicación Mecatrónica concreta: WIND TURBINE
+
+
+APLICACIÓN: Control Híbrido Multinivel de Turbina Eólica
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1     Gabriel L. Julián   04/08/2026   29
+
+
+=== pág 30 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Aplicación Mecatrónica concreta: WIND TURBINE
+
+
+APLICACIÓN: Control Híbrido Multinivel de Turbina Eólica
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1     Gabriel L. Julián   04/08/2026   30
+
+
+=== pág 31 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Aplicación Mecatrónica concreta: WIND TURBINE
+
+
+APLICACIÓN: Control Híbrido Multinivel de Turbina Eólica
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1     Gabriel L. Julián   04/08/2026   31
+
+
+=== pág 32 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Aplicación Mecatrónica concreta: WIND TURBINE
+
+
+APLICACIÓN: Control Híbrido Multinivel de Turbina Eólica
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1     Gabriel L. Julián   04/08/2026   32
+
+
+=== pág 33 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Aplicación Mecatrónica concreta: WIND TURBINE
+
+
+APLICACIÓN: Control Híbrido Multinivel de Turbina Eólica
+                    Ejemplo de Registración de Datos durante Falla
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1     Gabriel L. Julián   04/08/2026   33
+
+
+=== pág 34 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. Otras Aplicaciones Mecatrónicas
+
+
+Otra APLICACIÓN Interesante:
+Beer Bartender Robot!
+Coordinación y sincronización de movimientos
+Trabajo colaborativo: Robot – Mesa giratoria
+Ingeniería bien aplicada! 
+Video 1 min. aprox.
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO     Unidad 1     Gabriel L. Julián   04/08/2026   34
+
+
+=== pág 35 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. EJERCICIO DE APLICACIÓN: Autómata DISCRETO Simple
+
+
+Control Discreto (ON/OFF) Marcha/Parada de Motor ACIM
+Accionamiento DOL (= Direct On Line): Conexión Directa a Línea trifásica 380 Vac 50 Hz mediante 1 CONTACTOR.
+Operación en 1° y 2° Cuadrantes: FORWARD Motoring/Braking (Motorización/Frenado en Sentido giro DIRECTO).
+[Frenado Regenerativo: SOLO SI LA CARGA LO ARRASTRA, RESBALAMIENTO NEGATIVO]
+ESPECIFICACIÓN de Requisitos de Operación: ([NC] = Normally Closed / [NO] = Normally Open)
+• Condición SEGURA: Motor Detenido (desconectar ante Alarma, Sobrecarga, Falla, o Emergencia).
+• Relé TÉRMICO OL=Overload [NC] se activa (OFF) Desconecta Motor [Prioridad 1: PROTECCIÓN].
+• Pulsador PARADA Normal [NC] se activa (OFF) Desconecta Motor [Prioridad 2: MANIOBRA].
+• Pulsador MARCHA [NO] se activa (ON)  Conecta Motor [Prioridad 3: MANIOBRA], si se cumple
+   que (Lógica Booleana): Motor desconectado Y NO activados (Relé Térmico O Pulsador de Parada).
+Entradas/Salidas (I/O= Inputs/Outputs) del Controlador Discreto (Lógico Secuencial):
+• 1 Salida Discreta (DO): CONTACTOR de Conexión (ON) / Desconexión (OFF) de Línea al Motor.
+• 3 ó 4 Entradas Discretas (DI): Relé TÉRMICO / Pulsador MARCHA / Pulsador PARADA Normal /
+   Contacto Auxiliar de CONTACTOR (Feedback discreto externo) vs Bit Interno para enclavamiento.
+ Hacer:
+1. Implementar en papel, en formas convencionales conocidas:
+     • Lógica cableada (Hardwired)  Lógica de contactos (Ladder Diagram)
+     • Bloques de Funciones Lógicas (Compuertas Booleanas)
+     • Pseudocódigo informático de alto nivel (similar a Pascal, C, etc.)
+2. Tabla de Verdad y Diagrama Lógico Temporal
+3. Diagrama de Estados Discretos y Transiciones     Modelo DISCRETO: NO considera Dinámica Continua de Motor
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1    Gabriel L. Julián   04/08/2026   35
+
+
+=== pág 36 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                A. EJERCICIO DE APLICACIÓN: Autómata DISCRETO Simple
+
+
+Control Discreto Marcha FWD-REV/Parada de Motor ACIM
+Accionamiento DOL (= Direct On Line) con INVERSIÓN: Conexión Directa/Inversa a Línea con 2 CONTACTORES.
+Operación en 4 Cuadrantes: FORWARD/REVERSE Motoring/Braking (Motorización/Frenado en ambos Sentidos).
+[Frenado Regenerativo: SOLO SI LA CARGA LO ARRASTRA, RESBALAMIENTO NEGATIVO]
+ESPECIFICACIÓN de Requisitos de Operación:
+• Condición SEGURA: Motor Detenido (desconectar ante Falla, Emerg.).
+• Relé TÉRMICO [NC] se activa (OFF) Desconecta Motor [Prioridad 1].
+• Pulsador PARADA [NC] se activa (OFF) Desconecta Motor [Prioridad 2].
+• Pulsadores FWD/REV [NO] se activan (ON)  Conectan Motor FWD Ó
+    REV mutuamente excluyentes! (XOR) [Prioridad 3], si se cumple
+    que (Lógica Booleana): Motor desconectado Y NO activados (Relé
+    Térmico O Pulsador de Parada).
+Entradas/Salidas (I/O) del Controlador Discreto (Lógico Secuencial):
+• 2 Salidas Discretas (DO): CONTACTORES FWD/REV de Conexión al Motor.
+• 4 ó 6 Entradas Discretas (DI): Relé TÉRMICO / Pulsadores FWD/REV /
+    Pulsador PARADA Normal / Contactos Auxiliares de CONTACTORES
+    (Feedback discretos externos) vs Bits Internos para enclavamientos.
+ Hacer:
+     • Lógica cableada (Hardwired)  Lógica de contactos (Ladder Diagram) Diagrama Unifilar  Trifilar
+     • Bloques de Funciones Lógicas (Compuertas Booleanas)
+     • Pseudocódigo informático de alto nivel (similar a Pascal, C, etc.)
+2. Tabla de Verdad y Diagrama Lógico Temporal
+3. Diagrama de Estados Discretos y Transiciones        Modelo DISCRETO: NO considera Dinámica Continua de Motor
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1    Gabriel L. Julián   04/08/2026   36
+
+
+=== pág 37 ===
+                                                                                       Carrera: Ingeniería Mecatrónica
+
+
+
+                         Unidad 1
+               Autómatas, Sistemas Discretos
+                   y Sistemas Híbridos
+
+
+
+UNCUYO   Ingeniería Mecatrónica   317 AyCD   AUTÓMATAS Y CONTROL DISCRETO   Unidad 1    Gabriel L. Julián   11/08/2026   37
+
+
+=== pág 38 ===
+                                                                                          Carrera: Ingeniería Mecatrónica
+
+
+
+         AUTÓMATAS y CONTROL DISCRETO
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos
+A.       Concepto y Aplicaciones
+           • Automatización y Control Industrial: Concepto y esquema general. Componentes y estructura.
+           • Aplicaciones Mecatrónicas  Control automático secuencial + control de tiempo discreto.
+B.       Fundamentos de Autómatas Secuenciales de Control
+           • Sistemas secuenciales: estados discretos activados por eventos. Conceptos.
+           • Autómatas finitos. Modelado y representación. FSM. STATECHARTS.
+           • Simulación. STATEFLOW.
+C.       GRAFCET (IEC 60848)
+           • Metodologías de representación y diseño.
+           • Lenguaje GRAFCET. Estructuras Jerarquizadas.
+D.       Sistemas Híbridos. Práctica de Modelado y Simulación
+           • Modelado y Simulación en STATEFLOW. Representación en GRAFCET.
+
+UNCUYO    Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO   Unidad 1    Gabriel L. Julián   11/08/2026   38
+
+
+=== pág 39 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. Fundamentos: Automatización Industrial
+
+
+Sistemas de Automatización y Control Industrial
+Estructura Conceptual
+Planta o Proceso Físico a Controlar:
+• Sistema Dinámico Multivariable (MV o MIMO)
+• Híbrido: Estados Continuos + Estados Discretos
+• Complejo: Descentralizado vs. Distribuido y Jerárquico (niveles)
+
+Funciones de CONTROL: (Regulatorio Continuo + Supervisor Discreto)
+• Comandos, Monitoreo y Supervisión, Registro de datos y alarmas.
+• Salidas Medidas de Planta (+Estimación)Señales de Retroalimentación (Feedback).
+• Señales de Control  Actuación sobre Entradas Manipuladas de Planta.
+Funciones de SEGURIDAD: (PROTECCIÓN x Fallas: Safety / Sabotaje: Security)
+• Vigilancia interna (Watchdog) / Redundancia I/O.
+• Sistema separado de Emergencia cableado (relé maestro de Seguridad) ó
+  Sistema de Seguridad Intrínseca (Hardware + Software).
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1     Gabriel L. Julián   11/08/2026   39
+
+
+=== pág 40 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                                 B. Fundamentos: Sistemas Dinámicos - Conceptos
+
+
+Sistemas Dinámicos (SD): Conceptos
+SISTEMA: Conjunto de Elementos interrelacionados, considerado como un Todo en contexto
+         definido, y separado de su Entorno o Ambiente, intercambio de variables o señales.
+SYSTEM: Set of interrelated Elements considered as a Whole in a defined context and separated from their
+     Environment.
+•     A system is generally defined with the view of achieving a given objective, for example by performing a                 Environment
+      definite function.
+•     Elements of a system may be natural or man-made material objects, as well as modes of thinking and the
+      results thereof (for example forms of organization, mathematical methods, programming languages).
+•     The system is considered to be separated from the environment and the other external systems by an
+      imaginary surface, through which pass the links (i.e. signals or variables) between them and the considered system.
+•     The term "system" should be qualified when it is not clear from the context to what it refers, for example                                STATE
+      control system, calorimetric system, system of units, transmission system.
+
+MODEL: mathematical or physical Representation of a System or a process, based
+with sufficient precision upon known laws, identification or specified suppositions.
+Fuente: IEC 60050 Electropedia: The World's Online Electrotechnical Vocabulary
+https://www.electropedia.org/iev/iev.nsf/display?openform&ievref=351-42-08 /
+https://www.electropedia.org/iev/iev.nsf/display?openform&ievref=351-42-26
+
+SISTEMA DINÁMICO FÍSICO Continuo (CDS): Elementos físicos (naturales o construidos) que almacenan, disipan e intercambian ENERGÍA.
+• Las variables involucradas: entradas, salidas, estado, son CONTINUAS (Reales, ℝ). Evolucionan en tiempo (Time-Driven).
+SISTEMA COMPUTACIONAL, LÓGICO O SIMBÓLICO (DEDS): Elementos lógicos o simbólicos, almacenan e intercambian INFORMACIÓN.
+• Las variables involucradas: entradas, salidas, estado, son DISCRETAS (Naturales, ℕ). Evolucionan activadas por Eventos (Event-Driven).
+SISTEMA DINÁMICO HÍBRIDO (HDS): Conjunción de Elementos físicos y lógicos que almacenan e intercambian ENERGÍA + INFORMACIÓN.
+    UNCUYO    Ingeniería Mecatrónica               317 AyCD   AUTÓMATAS Y CONTROL DISCRETO             Unidad 1             Gabriel L. Julián       11/08/2026   40
+
+
+=== pág 41 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. Fundamentos: Sistemas Dinámicos - Modelos
+
+
+Sistemas Dinámicos (SD): Modelos
+Sistema DINÁMICO:
+Proceso cuyas variables de estado evolucionan en el tiempo en forma demorada = retardos
+(almacenamiento de energía, memoria) ante excitaciones o entradas dadas.
+                                                                                               Environment
+
+
+
+
+                                                                                                                 STATE
+
+
+
+
+Modelado Dinámico:
+Incluir todos los aspectos del sistema que son relevantes (dominantes) para el análisis deseado,
+pero no incluir aspectos innecesarios.
+ MODELO Dinámico: Representación (matemática) Aproximada del SD que permite analizar
+   y simular los aspectos de interés del comportamiento del SD en su evolución temporal.
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1     Gabriel L. Julián       11/08/2026   41
+
+
+=== pág 42 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. Fundamentos: Sistemas Dinámicos - Clasificación
+
+
+Sistemas Dinámicos (SD): Clasificación
+SD FÍSICOS: Estados CONTINUOS, activados x TIEMPO (Time-driven) “FLOW Variables”
+Leyes físicas, fuerzas de la naturaleza (macroscópico).
+SDCTC – Modelos de Estados Continuos en Tiempo Continuo 𝑡 ∈ ℝ
+• Almacenamientos e intercambios de Energía (ej: circuito eléctrico RLC, motor,..);
+• Variables (vectores) de Estado 𝒙 𝑡 , Entrada 𝒖 𝑡 y Salida 𝒚 𝑡 : “FLOW Variables” i.e. toman valores en
+  conj. Continuos, finitos o infinitos (ℝ𝑛 , ℝ𝑚 , ℝ𝑝 ), evolucionando (FLUYENDO) en Tiempo Continuo 𝑡 (𝑡 ∈ ℝ).
+             𝒙ሶ 𝑡 = 𝑨. 𝒙 𝑡 + 𝑩. 𝒖 𝑡 ; 𝒙𝟎 = 𝒙(𝑡0 )             𝒖 𝑡 𝑚×1 , 𝒙 𝑡 𝑛×1 , 𝒚 𝑡 𝑝×1
+  Ej. SLTI ቊ                                       , donde:
+            𝒚 𝑡 = 𝑪. 𝒙 𝑡 + 𝑫. 𝒖 𝑡                             𝑨𝑛×𝑛 , 𝑩𝑛×𝑚 , 𝑪𝑝×𝑛 , 𝑫𝑝×𝑚
+• Subclases más generales: LTI, LPV, LTV, NLI, NLTV, etc.
+SDCTD – Modelos de Estados Continuos en Tiempo Discreto 𝑘 ∈ ℤ
+• Representación muestreada de SDCTC (Zero-Order Hold);
+• Var. Estado, Entrada y Salida: “Staircase FLOW Variables”, i.e. valores en conj. Continuos (o cuantizados), finitos
+  o infinitos (ℝ𝑛 , ℝ𝑚 , ℝ𝑝 ), evolucionando en Tiempo Discreto (o Muestreado) 𝑡 → 𝑘. 𝑇 (𝑡, 𝑇 ∈ ℝ → 𝑘 ∈ ℤ).
+                                                             𝑇
+         𝒙 (𝑘 + 1). 𝑇 = 𝚽 ≡ 𝑒 𝑨.𝑇 . 𝒙 𝑘. 𝑇 + 𝚪 ≡ ‫׬‬0 𝑒 𝑨.𝜂 . 𝑑𝜂 . 𝑩 . 𝒖 𝑘. 𝑇 ; 𝒙𝟎 = 𝒙(0)
+Ej. SLTIቐ
+               𝒚 𝑘. 𝑇 = 𝑪. 𝒙 𝑘. 𝑇 + 𝑫. 𝒖 𝑘. 𝑇
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO     Unidad 1     Gabriel L. Julián   11/08/2026   42
+
+
+=== pág 43 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. Fundamentos: Sistemas Dinámicos - Clasificación
+
+
+Sistemas Dinámicos (SD): Clasificación
+SD SIMBÓLICOS: Estados DISCRETOS, activados x EVENTOS (DEDS)                                                      “JUMP Variables”
+Estados (Discretos): Modos de operación, Etapas, Situación;
+Eventos (Asincrónicos): Comandos de usuario (arranque/parada),
+eventos externos, Fallas, cambio en entradas discretas, comparaciones, etc..
+
+DEDS – Modelos de Estados Discretos activados por Eventos = Autómatas
+• Almacenamientos [Memoria] e intercambios [Comunicación] de Información (= Datos);
+• “Discrete – Events DS”: DEDS = Discrete-States, Events-Driven DS
+• Vectores de Estado, de Entrada y Salida: “JUMP Variables”, i.e. toman valores Discretos en
+  conj. Finitos o Contables (ℕ), evolucionando (SALTANDO O CONMUTANDO INSTANTÁNEAMENTE) en instantes
+  de Tiempo dados, activados por EVENTOS asincrónicos.
+• (ej. control on-off (interruptor), redes de comunicaciones digitales, sistemas digitales secuenciales de control,
+  autómatas = máquinas abstractas (computacionales) de estados finitos FSM, etc.) 
+ Automatización:
+• Control Supervisor
+• Secuenciamiento de Tareas o Modos
+• Gestión de Fallas.
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO     Unidad 1     Gabriel L. Julián     11/08/2026   43
+
+
+=== pág 44 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. EJERCICIO DE APLICACIÓN: Autómata DISCRETO Simple
+
+
+Control Discreto (ON/OFF) Marcha/Parada de Motor ACIM
+Accionamiento DOL (= Direct On Line): Conexión Directa a Línea trifásica 380 Vac 50 Hz mediante 1 CONTACTOR.
+Operación en 1° y 2° Cuadrantes: FORWARD Motoring/Braking (Motorización/Frenado en Sentido giro DIRECTO).
+[Frenado Regenerativo: SOLO SI LA CARGA LO ARRASTRA, RESBALAMIENTO NEGATIVO]
+ESPECIFICACIÓN de Requisitos de Operación: ([NC] = Normally Closed / [NO] = Normally Open)
+• Condición SEGURA: Motor Detenido (desconectar ante Alarma, Sobrecarga, Falla, o Emergencia).
+• Relé TÉRMICO OL=Overload [NC] se activa (OFF) Desconecta Motor [Prioridad 1: PROTECCIÓN].
+• Pulsador PARADA Normal [NC] se activa (OFF) Desconecta Motor [Prioridad 2: MANIOBRA].
+• Pulsador MARCHA [NO] se activa (ON)  Conecta Motor [Prioridad 3: MANIOBRA], si se cumple
+   que (Lógica Booleana): Motor desconectado Y NO activados (Relé Térmico O Pulsador de Parada).
+Entradas/Salidas (I/O= Inputs/Outputs) del Controlador Discreto (Lógico Secuencial):
+• 1 Salida Discreta (DO): CONTACTOR de Conexión (ON) / Desconexión (OFF) de Línea al Motor.
+• 3 ó 4 Entradas Discretas (DI): Relé TÉRMICO / Pulsador MARCHA / Pulsador PARADA Normal /
+   Contacto Auxiliar de CONTACTOR (Feedback discreto externo) vs Bit Interno para enclavamiento.
+ Hacer:
+1. Implementar en papel, en formas convencionales conocidas:
+     • Lógica cableada (Hardwired)  Lógica de contactos (Ladder Diagram)
+     • Bloques de Funciones Lógicas (Compuertas Booleanas)
+     • Pseudocódigo informático de alto nivel (similar a Pascal, C, etc.)
+2. Tabla de Verdad y Diagrama Lógico Temporal
+3. Diagrama de Estados Discretos y Transiciones     Modelo DISCRETO: NO considera Dinámica Continua de Motor
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1    Gabriel L. Julián   11/08/2026   44
+
+
+=== pág 45 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. EJERCICIO DE APLICACIÓN: Autómata DISCRETO Simple
+
+
+Control Discreto (ON/OFF) Marcha/Parada de Motor ACIM
+Accionamiento DOL (= Direct On Line): Conexión Directa a Línea trifásica 380 Vac 50 Hz mediante 1 CONTACTOR.
+Operación en 1° y 2° Cuadrantes: FORWARD Motoring/Braking (Motorización/Frenado en Sentido giro DIRECTO).
+[Frenado Regenerativo: SOLO SI LA CARGA LO ARRASTRA, RESBALAMIENTO NEGATIVO]
+Solución con Lógica Cableada (Hardwired):
+
+
+
+
+                                                             Modelo DISCRETO: NO considera Dinámica Continua de Motor
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1       Gabriel L. Julián   11/08/2026   45
+
+
+=== pág 46 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. EJERCICIO DE APLICACIÓN: Autómata DISCRETO Simple
+
+
+Control Discreto (ON/OFF) Marcha/Parada de Motor ACIM
+Accionamiento DOL (= Direct On Line): Conexión Directa a Línea trifásica 380 Vac 50 Hz mediante 1 CONTACTOR.
+Operación en 1° y 2° Cuadrantes: FORWARD Motoring/Braking (Motorización/Frenado en Sentido giro DIRECTO).
+[Frenado Regenerativo: SOLO SI LA CARGA LO ARRASTRA, RESBALAMIENTO NEGATIVO]
+Solución con Lógica Cableada (Hardwired):
+Formas de Representación (equivalentes):
+• Diagrama de lógica de Contactos
+   (red escalera o “ladder” con enclavamiento):
+• Diagrama de Bloques Funcionales:
+  (Flip-Flop S-R)
+• Diagrama de Evolución Temporal:
+
+• Tabla de Verdad:
+
+
+• Diagrama de Transiciones de Estados Discretos
+                                                             Modelo DISCRETO: NO considera Dinámica Continua de Motor
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1       Gabriel L. Julián   11/08/2026   46
+
+
+=== pág 47 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. EJERCICIO DE APLICACIÓN: Autómata DISCRETO Simple
+
+
+Control Discreto Marcha FWD-REV/Parada de Motor ACIM
+Accionamiento DOL (= Direct On Line) con INVERSIÓN: Conexión Directa/Inversa a Línea con 2 CONTACTORES.
+Operación en 4 Cuadrantes: FORWARD/REVERSE Motoring/Braking (Motorización/Frenado en ambos Sentidos).
+[Frenado Regenerativo: SOLO SI LA CARGA LO ARRASTRA, RESBALAMIENTO NEGATIVO]
+ESPECIFICACIÓN de Requisitos de Operación:
+• Condición SEGURA: Motor Detenido (desconectar ante Falla, Emerg.).
+• Relé TÉRMICO [NC] se activa (OFF) Desconecta Motor [Prioridad 1].
+• Pulsador PARADA [NC] se activa (OFF) Desconecta Motor [Prioridad 2].
+• Pulsadores FWD/REV [NO] se activan (ON)  Conectan Motor FWD Ó
+    REV mutuamente excluyentes! (XOR) [Prioridad 3], si se cumple
+    que (Lógica Booleana): Motor desconectado Y NO activados (Relé
+    Térmico O Pulsador de Parada).
+Entradas/Salidas (I/O) del Controlador Discreto (Lógico Secuencial):
+• 2 Salidas Discretas (DO): CONTACTORES FWD/REV de Conexión al Motor.
+• 4 ó 6 Entradas Discretas (DI): Relé TÉRMICO / Pulsadores FWD/REV /
+    Pulsador PARADA Normal / Contactos Auxiliares de CONTACTORES
+    (Feedback discretos externos) vs Bits Internos para enclavamientos.
+ Hacer:
+     • Lógica cableada (Hardwired)  Lógica de contactos (Ladder Diagram) Diagrama Unifilar  Trifilar
+     • Bloques de Funciones Lógicas (Compuertas Booleanas)
+     • Pseudocódigo informático de alto nivel (similar a Pascal, C, etc.)
+2. Tabla de Verdad y Diagrama Lógico Temporal
+3. Diagrama de Estados Discretos y Transiciones        Modelo DISCRETO: NO considera Dinámica Continua de Motor
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1    Gabriel L. Julián   11/08/2026   47
+
+
+=== pág 48 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. Fundamentos: Sistemas Dinámicos - Clasificación
+
+
+Sistemas Dinámicos (SD): Clasificación
+SD HÍBRIDOS, activados por TIEMPO + EVENTOS:                                            “FLOW Variables” + “JUMP Variables”
+Combinación e interacción de ambos aspectos:
+Estados Continuos (Físicos) + Discretos (Simbólicos).
+SDH – Modelos “Híbridos”
+Almacenamiento e intercambio de Energía + Información;
+Acoplamiento o interacción EXPLÍCITA entre Estados y Entradas
+Continuos (subsistema SDCTC + SDCTD) + Discretos (subsistema SDDE)
+evolucionando en conjunto, parte “fluyendo” en Tiempo continuo
+y parte “saltando” (transiciones “instantáneas”) activado por Eventos (asincrónicos).
+
+Mayoría de SD de Ingeniería y Tecnología: SD HÍBRIDOS
+• Sistemas “Mecatrónicos”: autos, computadoras, aviones, electrodomésticos,
+  máquinas industriales y control de procesos industriales.
+• Estabilización y optimización de SDNL mediante control conmutado (on/off, etc.).
+• Control Digital Secuencial de sistemas físicos en ingeniería (e.g. PLC, PAC, DCS, etc.).
+• Verificación de programas digitales interactuando con ambientes continuos.
+• Control Jerárquico, interacción de paquetes de datos con procesos físicos.
+                                                             Modelo HÍBRIDO: SÍ considera Dinámica Continua de Motor
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO     Unidad 1       Gabriel L. Julián   11/08/2026   48
+
+
+=== pág 49 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. EJERCICIO DE APLICACIÓN: HDS Autómata HÍBRIDO Simple
+
+
+Control Discreto (ON/OFF) Marcha/Parada de Motor ACIM
+Accionamiento DOL (= Direct On Line): Conexión Directa a Línea trifásica 380 Vac 50 Hz mediante 1 CONTACTOR.
+Operación en 1° y 2° Cuadrantes: FORWARD Motoring/Braking (Motorización/Frenado en Sentido giro DIRECTO).
+[Frenado Regenerativo: SOLO SI LA CARGA LO ARRASTRA, RESBALAMIENTO NEGATIVO]
+Considerar Explícitamente:
+1.   Dinámica Continua motor con arranque directo (DOL) con contactor
+     (ej. ley torque carga cuadrática creciente, torque impulsor simplif.): Estado continuo: velocidad
+2.   Autómata Discreto (lógica secuencial) de conmutación ON/OFF: Estado discreto ON/OFF
+Conexión  Arranque (Aceleración) y Marcha (Motorización o Frenado, según carga)
+Desconexión  Desaceleración libre por fricción y carga (Coasting) o Arrastre Libre, según carga)
+MODELAR Y SIMULAR!
+
+
+
+
+                                                             Modelo HÍBRIDO: SÍ considera Dinámica Continua de Motor
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO     Unidad 1       Gabriel L. Julián   11/08/2026   49
+
+
+=== pág 50 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. Fundamentos: Sistemas DIGITALES (Lógica binaria)
+
+
+Sistemas (Electrónicos) Digitales [Hw/Sw]: Lógica Booleana
+Sistema o Dispositivo DIGITAL: genera, procesa, transmite y/o almacena señales, datos, o
+información codificada en Valores o Estados Discretos (Discontinuos), representables como
+combinación de bits (binary digits: {0,1})  Algebra de Boole (operadores lógicos AND, OR, NOT)
+para Análisis y Síntesis de Sistemas Digitales.
+1. Sistemas Digitales COMBINACIONALES
+   (inmediatos o Estáticos, SIN memoria):
+   Salidas Digitales solo dependen del valor
+   instantáneo actual de sus Entradas Digitales.
+2. Sistemas Digitales SECUENCIALES = AUTÓMATAS                                                                               Diagrama de Estados
+   (demorados o Dinámicos, Con MEMORIA):                                                                                     y Transiciones
+
+   Salidas Digitales dependen del valor instantáneo
+   actual de sus Entradas Digitales, Y de la Secuencia o
+   Evolución (dinámica) de los valores anteriores,
+   o Estado Discreto Interno (Memoria).                                        Biestable (flip-flop) S-R asíncrono
+
+Implementación Física: Hardware Electrónico, Fijo o Programable + Software.
+Modelo: Máquina Abstracta Secuencial (FSM) = Autómata Finito determinístico.
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO      Unidad 1       Gabriel L. Julián   11/08/2026           50
+
+
+=== pág 51 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                                              B. Fundamentos: Teoría de Autómatas (Automata Theory)
+
+
+ AUTÓMATA de Estados Finitos Determinístico (FSA / FSM):
+ Finite-State Automaton (FSA): Abstract Sequential Machine (FSM)
+ Sistema Digital Secuencial (DEDS, Estados Discretos activados por Eventos)
+ Sistemas REACTIVOS (reaccionan a Eventos)
+ Definición Formal sin explicitar SALIDAS:                                                              Diagrama de Estados Discretos y Transiciones:
+                                                                                                        Grafo dirigido: vértices=nodos y enlaces c/ dirección
+ 4-tupla(*) 𝐺 = 𝑄, 𝐸, 𝑓, 𝑞0                                                                             Ejemplo: Máquina Elemental (“Small Machine”)
+ 𝑄 = 𝑞0 , 𝑞1 , … 𝑞𝑠 : Conjunto Finito de Estados Discretos (Modos).                                     𝑄 = 𝐈dle, 𝐖ork, 𝐃own
+ 𝐸 = 𝑒1 , 𝑒2 , … 𝑒𝐸 : Alfabeto de Entrada: condición de Transiciones                                    𝐸 = 𝒘𝑜𝑟𝑘, 𝒃𝑟𝑒𝑎𝑘, 𝒓𝑒𝑠𝑒𝑡, 𝒄𝑎𝑛𝑐𝑒𝑙
+                      Conjunto Finito de Eventos asincrónicos.                                          𝑓 I, 𝑤 = W;
+ 𝑓 = 𝑄 × 𝐸 → 𝑄: Función de Transición a próx. estado (PARCIAL:                                          𝑓 W, 𝑏 = D; 𝑓 W, 𝑐 = I
+     𝑓 𝑞, 𝑒 = 𝑞′ NO todas las transiciones están permitidas).                                           𝑓 D, 𝑟 = I;
+ 𝑞0 ∈ 𝑄:              Estado o Modo Inicial o de Arranque.                                              𝑞0 = I
+
+ Esta Definición considera solo Estados y Evolución (Eventos Activación) del Autómata
+ (NO estamos explicitando aún las posibles SALIDAS = ACCIONES del Autómata).
+                                                                                                                                      Diagrama de Estados
+                                                                                                                                      y Transiciones
+ SALIDAS o ACCIONES: Efectos o Acciones de Control Discreto, Supervisión!
+ 2 enfoques o Paradigmas respecto a cuándo se activan las posibles Salidas:
+ Moore FSA vs Mealy FSA: Definición  6-tuple (agregar definición de salidas)
+(*) n-tupla (matemáticas): estructura de datos que tiene lista (secuencia) ordenada y finita de n elementos.
+(**) Grafo (matemáticas): estructura matemática consistente en vertices (o nodos) + enlaces (o conexiones) entre vértices.
+  UNCUYO       Ingeniería Mecatrónica                     317 AyCD     AUTÓMATAS Y CONTROL DISCRETO                    Unidad 1   Gabriel L. Julián         11/08/2026   51
+
+
+=== pág 52 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                                              B. Fundamentos: Teoría de Autómatas (Automata Theory)
+
+
+ AUTÓMATA de Estados Finitos Determinístico (FSA / FSM):
+ Finite-State Automaton (FSA): Abstract Sequential Machine (FSM)
+ Sistema Digital Secuencial (DEDS, Estados Discretos activados por Eventos)
+ Sistemas REACTIVOS (reaccionan a Eventos)
+ Definición Formal explicitando SALIDAS:                                                                Diagrama de Estados Discretos y Transiciones:
+ MOORE FSA: Salidas actuales dependen solo de Estado actual Grafo dirigido: vértices=nodos y enlaces c/ dirección
+ 6-tupla(*) 𝐺 = 𝑄, 𝐸, 𝑓, 𝑞0 , 𝑂, 𝑔                          Ejemplo: Máquina Elemental (“Small Machine”)
+ 𝑄 = 𝑞0 , 𝑞1 , … 𝑞𝑠 : Conjunto Finito de Estados Discretos (Modos).                                     𝑄 = 𝐈dle, 𝐖ork, 𝐃own
+ 𝐸 = 𝑒1 , 𝑒2 , … 𝑒𝐸 : Alfabeto de Entrada: condición de Transiciones                                    𝐸 = 𝒘𝑜𝑟𝑘, 𝒃𝑟𝑒𝑎𝑘, 𝒓𝑒𝑠𝑒𝑡, 𝒄𝑎𝑛𝑐𝑒𝑙
+                      Conjunto Finito de Eventos asincrónicos.                                          𝑓 I, 𝑤 = W;
+ 𝑓 = 𝑄 × 𝐸 → 𝑄: Función de Transición a próx. estado (PARCIAL:                                          𝑓 W, 𝑏 = D; 𝑓 W, 𝑐 = I
+     𝑓 𝑞, 𝑒 = 𝑞′ NO todas las transiciones están permitidas).                                           𝑓 D, 𝑟 = I;
+ 𝑞0 ∈ 𝑄:              Estado o Modo Inicial o de Arranque.                                              𝑞0 = I
+ 𝑂 = 𝑜1 , 𝑜2 , … 𝑜𝑂 : Alfabeto de Salida: condición de Transiciones                                     𝑂 = 𝑜𝐼 , 𝑜𝑊 , 𝑜𝐷
+                      Conjunto Finito de Acciones de Salida.
+ 𝑔 = 𝑄 → 𝑂:           Función de Salida para cada Estado.                                               𝑔 I = 𝑜𝐼 ; 𝑔 W = 𝑜𝑊 ; 𝑔 D = 𝑜𝐷
+                                                                                                                                      Diagrama de Estados
+ MOORE FSA: Valor actual de Salidas depende solo de Estado actual.                                                                    y Transiciones
+ Las entradas (eventos) influencian el cambio de Estado actual a próximo Estado 
+  Entradas influencian INDIRECTAMENTE las salidas (solo a través del Cambio a próximo
+     estado), pero no directamente la salida actual o inmediata.
+ Ref.: https://en.wikipedia.org/wiki/Moore_machine#cite_note-gedanken-1
+(*) n-tupla (matemáticas): estructura de datos que tiene lista (secuencia) ordenada y finita de n elementos.
+(**) Grafo (matemáticas): estructura matemática consistente en vertices (o nodos) + enlaces (o conexiones) entre vértices.
+  UNCUYO       Ingeniería Mecatrónica                     317 AyCD     AUTÓMATAS Y CONTROL DISCRETO                    Unidad 1   Gabriel L. Julián         11/08/2026   52
+
+
+=== pág 53 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                                              B. Fundamentos: Teoría de Autómatas (Automata Theory)
+
+
+ AUTÓMATA de Estados Finitos Determinístico (FSA / FSM):
+ Finite-State Automaton (FSA): Abstract Sequential Machine (FSM)
+ Sistema Digital Secuencial (DEDS, Estados Discretos activados por Eventos)
+ Sistemas REACTIVOS (reaccionan a Eventos)
+ Definición Formal explicitando SALIDAS:                                                                Diagrama de Estados Discretos y Transiciones:
+ MEALY FSA: Salidas actuales dependen de Estado Y Entradas actuales Grafo dirigido: vertices y enlaces dirigidos
+ 6-tupla(*) 𝐺 = 𝑄, 𝐸, 𝑓, 𝑞0 , 𝑂, 𝑔                          Ejemplo: Máquina Elemental (“Small Machine”)
+ 𝑄 = 𝑞0 , 𝑞1 , … 𝑞𝑠 : Conjunto Finito de Estados Discretos (Modos).                                     𝑄 = 𝐈dle, 𝐖ork, 𝐃own
+ 𝐸 = 𝑒1 , 𝑒2 , … 𝑒𝐸 : Alfabeto de Entrada: condición de Transiciones                                    𝐸 = 𝒘𝑜𝑟𝑘, 𝒃𝑟𝑒𝑎𝑘, 𝒓𝑒𝑠𝑒𝑡, 𝒄𝑎𝑛𝑐𝑒𝑙
+                      Conjunto Finito de Eventos asincrónicos.                                          𝑓 I, 𝑤 = W;
+ 𝑓 = 𝑄 × 𝐸 → 𝑄: Función de Transición a próx. estado (PARCIAL:                                          𝑓 W, 𝑏 = D; 𝑓 W, 𝑐 = I
+     𝑓 𝑞, 𝑒 = 𝑞′ NO todas las transiciones están permitidas).                                           𝑓 D, 𝑟 = I;
+ 𝑞0 ∈ 𝑄:              Estado o Modo Inicial o de Arranque.                                              𝑞0 = I
+ 𝑂 = 𝑜1 , 𝑜2 , … 𝑜𝑂 : Alfabeto de Salida: condición de Transiciones                                     𝑂 = 𝑜𝐼 , 𝑜𝑊 , 𝑜𝐷
+                      Conjunto Finito de Acciones de Salida.
+ 𝑔 = 𝑄 × 𝐸 → 𝑂: Función de Salida para cada Estado y/o Evento.                                          𝑔 I = 𝑜𝐼 ; 𝑔 W = 𝑜𝑊 ; 𝑔 D = 𝑜𝐷
+                                                                                                                                      Diagrama de Estados
+ MEALY FSA: Valor actual de Salidas depende de Estado actual y/o Eventos actuales.                                                    y Transiciones
+ Las entradas (eventos) influencian el cambio de Estado actual a próximo Estado y también
+ pueden influenciar DIRECTAMENTE e INMEDIATAMENTE las salidas (NO solo a través del Cambio
+ a próximo estado).
+ Ref.: https://en.wikipedia.org/wiki/Mealy_machine
+(*) n-tupla (matemáticas): estructura de datos que tiene lista (secuencia) ordenada y finita de n elementos.
+(**) Grafo (matemáticas): estructura matemática consistente en vertices (o nodos) + enlaces (o conexiones) entre vértices.
+  UNCUYO       Ingeniería Mecatrónica                     317 AyCD     AUTÓMATAS Y CONTROL DISCRETO                    Unidad 1   Gabriel L. Julián         11/08/2026   53
+
+
+=== pág 54 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                         B. Fundamentos: Teoría de Autómatas (Automata Theory)
+
+
+AUTÓMATA de Estados Finitos Determinístico (FSA / FSM):
+Finite-State Automaton (FSA): Abstract Sequential Machine (FSM)
+Sistema Digital Secuencial (DEDS, Estados Discretos activados por Eventos)
+Ref.: https://www.mathworks.com/help/stateflow/ug/overview-of-mealy-and-moore-machines.htm
+
+DEDS – Paradigmas de Autómatas (Sists. Digitales Secuenciales)
+• Autómata de Moore (Moore FSM)
+    Salidas dependen sólo de estado actual
+    (no dependen directamente de entradas)
+    Salidas cambian en forma
+    demorada con cambio de entradas
+    (sincrónicas con cambio en estados)
+Ver: https://www.mathworks.com/help/stateflow/ug/design-considerations-for-moore-charts.html
+• Autómata de Mealy (Mealy FSM)
+    Salidas dependen de estado actual y también
+    de entradas (transferencia directa)
+
+    Salidas pueden cambiar en forma
+    inmediata con cambio de entradas
+    (asincrónicas con cambio en estados)
+Ver: https://www.mathworks.com/help/stateflow/ug/design-considerations-for-mealy-charts.html
+ UNCUYO    Ingeniería Mecatrónica             317 AyCD   AUTÓMATAS Y CONTROL DISCRETO          Unidad 1   Gabriel L. Julián   11/08/2026   54
+
+
+=== pág 55 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                     B. Fundamentos: Teoría de Autómatas (Automata Theory)
+
+
+AUTÓMATA de Estados Finitos Determinístico (FSA / FSM):
+SD SIMBÓLICOS: Estados DISCRETOS, activados x EVENTOS (DEDS)                                                           “JUMP Variables”
+
+FSM  STATECHARTS: FSM Jerárquicos y Concurrentes
+ver Documentos:
+1. AyCD_01a_DEDS_Autómatas_FSM_STATEFLOW.pdf (11 págs.) 
+Nota: Resumen extractado principalmente de Manual de Ayuda (online Help) de Simulink / Stateflow
+Contenido:
+Discrete event dynamic systems (DEDS)
+Stateflow
+Finite State Machine (FSM) Concepts
+      • FSM concept, representation, notation, semantics.
+      • STATE concept, hierarchy, decomposition & concurrency, notation.
+      • State ACTIONS, options.
+      • TRANSITION concept, hierarchy, notation.
+      • Transition EVENTS or CONDITIONS.
+
+
+2. AyCD_01a_ Harel D_STATECHARTS - Visual Formalism for Complex Systems.pdf 
+Paper, Fundamentos sobre los que se basa en parte STATEFLOW.
+
+
+
+ UNCUYO   Ingeniería Mecatrónica          317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1      Gabriel L. Julián     11/08/2026   55
+
+
+=== pág 56 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. Fundamentos: FSM / STATECHART: Introducción
+
+
+STATECHARTS: FSM jerárquicos y concurrentes
+Discrete-State, Event-driven Dynamic Systems (DEDS)
+• ESTADOS (Etapas) DISCRETOS (contables) de duración variable, cuya evolución secuencial (mecanismo de
+   TRANSICIONES hacia Nuevo/s Estado/s) depende de validación según Estado/s Activo (Memoria) y la
+   ocurrencia o activación de EVENTOS discretos asincrónicos en el tiempo (entradas discretas).
+• ACCIONES = salidas dependen solo de Estados [Paradigma MOORE]
+                      o de Estados y/o Transiciones [Paradigma MEALY]
+STATECHART:
+Ref. inicial: AyCD_01a_ Harel D_STATECHARTS - Visual Formalism for Complex Systems.pdf 
+Paper, Fundamentos sobre los que se basa en parte STATEFLOW
+• Modelo de comportamiento de DEDS: Transiciones entre Estados Discretos.
+• Generalización de FSM (Finite-State Machine): jerarquía (encapsulamiento), concurrencia (paralelismo),
+   operadores temporales y eventos, semántica de ejecución determinística (Similar o alternativa a GRAFCET / SFC).
+Stateflow (Simulink):
+• Entorno de Desarrollo para modelado, diseño y simulación (con animación) de Sistemas lógicos
+   combinacionales y secuenciales complejos (DEDS, control supervisor, sistemas reactivos a eventos, condiciones
+   temporales y entradas externas.
+• Basado en Flow charts y FSM  STATECHARTs (Classic, Moore, Mealy), etc.
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1    Gabriel L. Julián   11/08/2026   56
+
+
+=== pág 57 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. Fundamentos: FSM / STATECHART: Introducción
+
+
+STATECHARTS: FSM jerárquicos y concurrentes
+Notación, Sintaxis o ESTRUCTURA:
+define conjunto de Objetos + Reglas que controlan las relaciones entre tales Objetos.
+
+Stateflow chart notation:
+Provides a way to communicate the design information in a Stateflow chart (modelo de comportamiento).
+It consists of these elements:
+• A set of graphical objects
+• A set of nongraphical text‐based objects
+• Defined relationships between those objects
+
+Semántica o INTERPRETACIÓN:
+• describe significado o cómo interpretar la notación del Statechart.
+• A typical Stateflow chart contains actions associated with transitions and states.
+• The semantics describe the sequence of these actions during chart execution.
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1    Gabriel L. Julián   11/08/2026   57
+
+
+=== pág 58 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. Fundamentos: FSM / STATECHART: Introducción
+
+
+STATECHARTS: FSM jerárquicos y concurrentes
+JERARQUÍA de Estados:                                        DESCOMPOSICIÓN de Estados:
+                                                             a) OR: Exclusiva o Excluyente (NO concurrente)
+
+
+
+
+                                                             b) AND: Concurrente o Paralelo (Simultáneo)
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1    Gabriel L. Julián   11/08/2026   58
+
+
+=== pág 59 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. Fundamentos: FSM / STATECHART: Introducción
+
+
+STATECHARTS: FSM jerárquicos y concurrentes
+Etiquetas de Estados y Acciones:
+
+•   name/
+•   entry: entry actions
+•   during: during actions
+•   exit: exit actions
+•   on event_name: on event_name actions
+•   bind: events, data
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1    Gabriel L. Julián   11/08/2026   59
+
+
+=== pág 60 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. Fundamentos: FSM / STATECHART: Introducción
+
+
+STATECHARTS: FSM jerárquicos y concurrentes
+Etiquetas de Estados: ejemplo de nombres internos “repetidos” sin conflicto
+(datos “Locales” o internos vs “Globales”)
+
+Nombres completos (estructura de datos):
+• PowerOn.FAN1.On
+• PowerOn.FAN1.Off
+• PowerOn.FAN2.On
+• PowerOn.FAN2.Off
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1    Gabriel L. Julián   11/08/2026   60
+
+
+=== pág 61 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. Fundamentos: FSM / STATECHART: Introducción
+
+
+STATECHARTS: FSM jerárquicos y concurrentes
+Transiciones entre Estados:                                             Uniones (Junctions) y
+                                                                        Segmentos de Transición
+                                                                        Prioridades de Transición (1, 2)
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1    Gabriel L. Julián   11/08/2026   61
+
+
+=== pág 62 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. Fundamentos: FSM / STATECHART: Introducción
+
+
+STATECHARTS: FSM jerárquicos y concurrentes
+JERARQUÍA de Transiciones:
+
+
+
+
+Parentesco de Transiciones:
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1    Gabriel L. Julián   11/08/2026   62
+
+
+=== pág 63 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. Fundamentos: FSM / STATECHART: Introducción
+
+
+STATECHARTS: FSM jerárquicos y concurrentes
+Notación de ETIQUETAS de Transición:
+
+Formato general
+event[condition]{condition_action} /
+transition_action
+
+Etiquetas de transición válidas:
+Combinaciones posibles
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1    Gabriel L. Julián   11/08/2026   63
+
+
+=== pág 64 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                                       B. EJERCICIO DE APLICACIÓN: HDS Autómata HÍBRIDO Simple
+
+
+TERMOSTATO para Calefacción
+Esquema general y componentes del Sistema:
+
+                                                 Señal de     Caudal de combustible temperatura
+                                                   Salida del manipulado al       interior
+                                   error           controlador calefactor
+
+                           Consigna                                               Proceso de
+                                      +          Termostato       Válvula
+                                          -                                       Calefacción
+
+
+                                                                            Perturbación
+                                              Señal de                    Pérdida de calor
+                                                medición
+                                                    De temperatura interior
+
+
+                                                                  Sensor/Transmisor
+                                                                  de Temperatura
+
+Objetivo de Control:
+Regular la temperatura ambiente interior alrededor de un valor de consigna seleccionable,
+frente a bajas temperaturas invernales, mediante Control Discreto ON/OFF con Termostato.
+ UNCUYO   Ingeniería Mecatrónica                      317 AyCD   AUTÓMATAS Y CONTROL DISCRETO          Unidad 1    Gabriel L. Julián   11/08/2026   64
+
+
+=== pág 65 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                                B. EJERCICIO DE APLICACIÓN: HDS Autómata HÍBRIDO Simple
+
+
+TERMOSTATO para Calefacción
+Modelo simplificado de Planta: Sistema Térmico (SDCTC)
+
+Circuito térmico equivalente:
+                                                                           PDisipada(t)
+                                                                TAmb(t)                   TExt(t)
+                                                                           RTAmb-Ext
+
+
+
+
+                                                           PTAmb(t)
+                                   PCalefactor(t)                         CTAmb
+
+
+                                                                      T0 ≡ 0 (Ref.)
+Modelo dinámico (Ec. Estado):
+                    𝑃𝐶𝑎𝑙𝑒𝑓𝑎𝑐𝑡𝑜𝑟 𝑡 𝑊 = 𝑃𝑇𝐴𝑚𝑏 𝑡 + 𝑃𝐷𝑖𝑠𝑖𝑝𝑎𝑑𝑎 𝑡 𝑊
+                                  𝑑𝑇𝐴𝑚𝑏 (𝑡)       1
+       𝑃𝐶𝑎𝑙𝑒𝑓𝑎𝑐𝑡𝑜𝑟 𝑡 𝑊 = 𝐶𝑇𝐴𝑚𝑏 .            +           . 𝑇𝐴𝑚𝑏 𝑡 − 𝑇𝐸𝑥𝑡 𝑡                                                            𝑊
+                                     𝑑𝑡       𝑅𝑇𝐴𝑚𝑏−𝐸𝑥𝑡
+Diagrama de bloques de Estado: Hacer  Implementar en Simulink  Simular!
+ UNCUYO   Ingeniería Mecatrónica                317 AyCD   AUTÓMATAS Y CONTROL DISCRETO             Unidad 1   Gabriel L. Julián   11/08/2026   65
+
+
+=== pág 66 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. EJERCICIO DE APLICACIÓN: HDS Autómata HÍBRIDO Simple
+
+
+TERMOSTATO para Calefacción
+Modelo simplificado del Controlador: Termostato (DEDS)
+Ley de Control Básica (Control Discreto ON/OFF Automático):
+𝑠𝑖 𝑇𝐴𝑚𝑏 < 𝑇𝐶𝑜𝑛𝑠𝑖𝑔𝑛𝑎 − 𝑇𝐷𝑒𝑙𝑡𝑎 ⇒ 𝐶𝑡𝑟𝑙 𝑂𝑁 ⇒
+                         ⇒ 𝑃𝐶𝑎𝑙𝑒𝑓𝑎𝑐𝑡𝑜𝑟 𝑡 = 𝑃𝑂𝑁 𝑊 ;
+𝑠𝑖 𝑇𝐴𝑚𝑏 > 𝑇𝐶𝑜𝑛𝑠𝑖𝑔𝑛𝑎 + 𝑇𝐷𝑒𝑙𝑡𝑎 ⇒ 𝐶𝑡𝑟𝑙 𝑂𝐹𝐹 ⇒
+                         ⇒ 𝑃𝐶𝑎𝑙𝑒𝑓𝑎𝑐𝑡𝑜𝑟 𝑡 = 0 𝑊 ;
+Implementación: Relé (Histéresis)
+Hacer (agregar a Diagrama de Bloques de Estado);
+Implementar en Simulink  Simular!
+Agregar interruptor Manual de encendido/apagado;
+Plantear Diagrama de Transición de Estados
+(Autómata o Máquina de Estados Finitos);
+Implementar en Stateflow  Simular!  Identificar Características
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1    Gabriel L. Julián   11/08/2026   66
+
+
+=== pág 67 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. Práctica: MATLAB / Simulink
+
+
+Introducción a MATLAB / Simulink
+MATLAB and Simulink free online Tutorials (requiere registrar cuenta propia libre)
+https://www.mathworks.com/support/learn-with-matlab-tutorials.html
+
+
+
+
+1. MATLAB Onramp (ver video introd.: 1:18 min.  tutorial: 2 hs., a ritmo propio)
+https://www.mathworks.com/learn/tutorials/matlab-onramp.html
+
+2. Simulink Onramp (ver video introd.: 1:41 min.  tutorial: 3 hs., a ritmo propio)
+https://www.mathworks.com/learn/tutorials/simulink-onramp.html
+
+3. Stateflow Onramp (ver video introd.: 1:23 min.  tutorial: 2:25 hs., a ritmo propio)
+https://www.mathworks.com/learn/tutorials/stateflow-onramp.html
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1      Gabriel L. Julián   11/08/2026   67
+
+
+=== pág 68 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. Práctica: MATLAB / Simulink  Stateflow
+
+
+Introducción a Stateflow
+MATLAB and Simulink free online Tutorials (requiere registrar cuenta propia libre)
+https://www.mathworks.com/support/learn-with-matlab-tutorials.html
+
+Stateflow Onramp (ver video introd.: 1:23 min.  tutorial: 2:25 hs., a ritmo propio)
+https://www.mathworks.com/learn/tutorials/stateflow-onramp.html
+STATEFLOW Tutorials:
+https://www.mathworks.com/help/stateflow/getting-started.html
+Videos:
+Getting Started with Stateflow, E. Marquez (Mathworks) 2021-01-26
+https://www.youtube.com/watch?v=cXnT5-zY3YI (13 min.)
+Getting Started with Stateflow, M. Carone (Mathworks) 2017
+Part 1: States, Transitions, flow charts.
+https://www.youtube.com/watch?v=thBxzulFuyg (28 min.)
+Part 2: Parallel States (Concurrency), Truth Tables, Temporal logic.
+https://www.youtube.com/watch?v=jvSjBDnvbxE (27 min.)
+Part 3: Embedded MATLAB, Simulink functions, Events.
+https://www.youtube.com/watch?v=64iuG25g-Og (26 min.)
+Introduction to Stateflow (versión compacta y revisada, 2017)
+https://www.youtube.com/watch?v=xWWDeYYix1I (55 min.)
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1     Gabriel L. Julián   11/08/2026   68
+
+
+=== pág 69 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                B. Práctica: MATLAB / Simulink  Stateflow
+
+
+STATEFLOW Getting Started and User’s Guide
+STATEFLOW Getting Started Guide: https://it.mathworks.com/help/pdf_doc/stateflow/stateflow_gs.pdf
+STATEFLOW User’s Guide:          https://www.mathworks.com/help/pdf_doc/stateflow/stateflow_ug.pdf
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1     Gabriel L. Julián   11/08/2026   69
+
+
+=== pág 70 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                  B. Práctica: MATLAB / Simulink  Stateflow
+
+
+Introducción a Stateflow
+MathWorks Advisory Board (MAB) Guidelines:
+https://www.mathworks.com/solutions/mab-guidelines.html
+MAB Modeling Guidelines: https://www.mathworks.com/help/simulink/mab-modeling-guidelines.html
+Best practices for
+• developing,
+• maintaining and
+• documenting
+control algorithm models
+used in the development of production software.
+STATEFLOW:
+
+
+
+
+https://www.mathworks.com/help/simulink/stateflow.html
+
+
+ UNCUYO   Ingeniería Mecatrónica       317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1     Gabriel L. Julián   11/08/2026   70
+
+
+=== pág 71 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                  B. Práctica: MATLAB / Simulink  Stateflow
+
+
+Introducción a Stateflow
+MathWorks Advisory Board (MAB) Guidelines:
+https://www.mathworks.com/solutions/mab-guidelines.html
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica       317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1     Gabriel L. Julián   11/08/2026   71
+
+
+=== pág 72 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                  B. Práctica: MATLAB / Simulink  Stateflow
+
+
+Introducción a Stateflow
+MathWorks Advisory Board (MAB) Guidelines:
+https://www.mathworks.com/solutions/mab-guidelines.html
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica       317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1     Gabriel L. Julián   11/08/2026   72
+
+
+=== pág 73 ===
+                                                                                       Carrera: Ingeniería Mecatrónica
+
+
+
+                         Unidad 1
+               Autómatas, Sistemas Discretos
+                   y Sistemas Híbridos
+
+
+
+UNCUYO   Ingeniería Mecatrónica   317 AyCD   AUTÓMATAS Y CONTROL DISCRETO   Unidad 1    Gabriel L. Julián   18/08/2026   73
+
+
+=== pág 74 ===
+                                                                                          Carrera: Ingeniería Mecatrónica
+
+
+
+         AUTÓMATAS y CONTROL DISCRETO
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos
+A.       Concepto y Aplicaciones
+           • Automatización y Control Industrial: Concepto y esquema general. Componentes y estructura.
+           • Aplicaciones Mecatrónicas  Control automático secuencial + control de tiempo discreto.
+B.       Fundamentos de Autómatas Secuenciales de Control
+           • Sistemas secuenciales: estados discretos activados por eventos. Conceptos.
+           • Autómatas finitos. Modelado y representación. FSM. STATECHARTS.
+           • Simulación. STATEFLOW.
+C.       GRAFCET (IEC 60848)
+           • Metodologías de representación y diseño.
+           • Lenguaje GRAFCET. Estructuras Jerarquizadas.
+D.       Sistemas Híbridos. Práctica de Modelado y Simulación
+           • Modelado y Simulación en STATEFLOW. Representación en GRAFCET.
+
+UNCUYO    Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO   Unidad 1    Gabriel L. Julián   18/08/2026   74
+
+
+=== pág 75 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                C. Autómatas y Control Supervisor
+
+
+AUTÓMATA de Control: Control Lógico Secuencial
+Subsistema de Control Lógico Secuencial
+(ej. Nivel de Control Supervisor)
+• Representación Gráfica: Diagrama de Bloques
+• Lógica Secuencial (Memoria  Estados Discretos: Etapas, Modos;
+  Transiciones entre Etapas: Eventos (Dinámica=evolución)
+
+ESPECIFICACIÓN de Comportamiento lógico secuencial
+(Estados Discretos activados por Eventos):
+• Autómata Finito (FSM)  STATE CHART
+• GRAFCET (IEC 60848)
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO     Unidad 1     Gabriel L. Julián   18/08/2026   75
+
+
+=== pág 76 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                           C. IEC STANDARDS
+
+
+IEC: International Electrotechnical Commission
+• The world of IEC: An animated video that shows the breadth and scope of
+       IEC work. The crucial role of International standards and Conformity assessment in
+       making the world safer and more efficient.
+       https://youtu.be/mrh3gnHBo9Y (Video 1:27 min - 2020-08)
+• The importance of IEC International Standards:
+       A look at the importance of IEC standards throughout "The Electric Century".
+       https://www.youtube.com/watch?v=0Byh7VLHGDY (Video 6:38 min)
+
+IEC 60050 - ELECTROPEDIA: Electrotechnical Vocabulary
+https://www.electropedia.org/
+
+Algunas Normas IEC (IEC Standards) de aplicación en AyCD:
+• IEC 60848: GRAFCET Specification Language for Sequential Function Charts.
+    Preparado por IEC Technical Committee TC 3 Documentation, graphical symbols and representations of technical information
+• IEC 61131: Programmable Controllers (Parts 1, 2, 3, 4, 5, 6, 7, 8, 9, 10).
+    Preparado por IEC Technical Committee TC 65/SC 65B Measurement and control devices
+Etc…
+ UNCUYO    Ingeniería Mecatrónica             317 AyCD   AUTÓMATAS Y CONTROL DISCRETO            Unidad 1         Gabriel L. Julián   18/08/2026   76
+
+
+=== pág 77 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                C. GRAFCET: Introducción
+
+
+GRAFCET: diagrama funcional secuencial
+GRAFCET: ( Graphe Fonctionnel de Commande Étape-Transition =
+           Grafo Funcional de Control Etapa-Transición ):
+Lenguaje gráfico de ESPECIFICACIÓN para descripción funcional (= modelo) del
+comportamiento lógico determinista de la parte secuencial de sistemas de
+automatización y control.
+IEC 60848 Ed. 3.0 (2013-02): GRAFCET Specification Language for Sequential Function Charts
+            (STABILITY: 2028)
+
+ IEC 61131-3: SFC (Sequential Function Chart): Lenguaje gráfico de Programación
+
+
+GRAFCET: Componentes Básicos
+          Estructura                                         Interpretación
+     •    ETAPAS o PASOS (E)                                Acciones (A)
+     •    TRANSICIONES (T)                                  Condiciones de Transición (C)
+     •    Enlaces dirigidos (ET ; TE)
+           Evolución secuencial de Etapa activa
+          (desde Etapa Inicial)
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1       Gabriel L. Julián   18/08/2026   77
+
+
+=== pág 78 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                C. GRAFCET: Introducción
+
+
+GRAFCET: diagrama funcional secuencial
+IEC 60848 Ed. 3.0 (2013-02):
+GRAFCET Specification Language for Sequential Function Charts
+
+
+
+Componentes básicos
+Estructura
+• ETAPAS o Pasos (E)
+• TRANSICIONES (T)
+• Enlaces dirigidos (ET ; TE)
+Evolución secuencial
+  de Etapa activa (desde Etapa Inicial)
+
+Interpretación
+• E  Acciones (A)
+• T  Condiciones de Transición (C)
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1       Gabriel L. Julián   18/08/2026   78
+
+
+=== pág 79 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                C. GRAFCET: Introducción
+
+
+GRAFCET: conceptos y componentes
+Estructura: describe las evoluciones posibles de la situación del sistema.
+• (E) Etapa o Paso (Step)=Estado Discreto (Inactivo ó Activo): define la Situación
+  (Estado o Modo de Operación) actual de parte secuencial del sistema.
+  (Concurrencia ⟺ 2 o más etapas activas simultáneamente = Situación)
+• (T) Transición (invalidada ó validada = habilitada  ejecutable = despejable =
+  franqueable): indica la posibilidad de evolución entre dos o más etapas.
+• Enlace dirigido: indica el camino de evolución posible E (1 ó +) T ó TE (1 ó +)
+  [Regla de SINTAXIS].
+Interpretación: relaciona variables entrada (C)  Estructura  (A) var. salida.
+• Evento de entrada: cambio de estado lógico = flanco (↑ o ↓) de
+  al menos una de las variables de entrada booleanas.
+• Evento interno: cambio en la situación del sistema:
+  activación/desactivación de etapa, despeje de transición.
+• (C) Condición de Transición (Falsa ó Verdadera; asociada a cada Transición):
+  evento, o resultado lógico de expression booleana (variables de entrada o internas).
+• (A) Acción sobre variable de salida o variable interna (asociada a una Etapa):
+  asignación s/estado (acción continua) o asignación s/evento (acción memorizada).
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1       Gabriel L. Julián   18/08/2026   79
+
+
+=== pág 80 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                C. GRAFCET: Introducción
+
+
+GRAFCET: Reglas de EVOLUCIÓN
+Regla 1: Situación inicial
+Situación (= conjunto de Etapas activas) en instante inicial, i.e. al energizar
+el controlador secuencial  elegir Situación inicial SEGURA.
+Regla 2: Ejecución = Despeje = Franqueamiento de una Transición
+Transición validada = habilitada ⟺ todas las Etapas inmediatas precedentes activas.
+Si Transición validada = habilitada y Condición de Transición Verdadera ⇒
+⇒ Transición ejecutada = despejada inmediatamente (tiempo nulo).
+Regla 3: Evolución de Etapas activas
+Ejecución = despeje de una Transición ⇒ simultáneamente:
+activación de todas las Etapas inmediatamente siguientes y
+desactivación de todas las Etapas inmediatamente precedentes.
+Regla 4: Evoluciones simultáneas (consistencia en t)
+Varias Transiciones ejecutables simultáneamente son ejecutadas simultáneamente
+(cambio instantáneo completo de situación original a nueva situación, sin intermedios).
+Regla 5: Activación y desactivación simultánea de una Etapa
+Si una Etapa activa es simultáneamente desactivada y activada  permanece activa.
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1       Gabriel L. Julián   18/08/2026   80
+
+
+=== pág 81 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                                              C. GRAFCET: Simbología
+
+
+GRAFCET: símbolos, representación gráfica
+(E) Etapas o Pasos                                                          (T) Transiciones
+  desde Transiciones precedentes                                                  desde Etapas precedentes
+
+
+
+
+                                                                                  hacia Etapas posteriores
+  hacia Transiciones posteriores
+                                                                                                             Transición: línea perpendicular
+                                                                                                             (Label) : marcador opcional (izquierda)
+                        Etapa:
+                        XLabel : variable de estado booleano
+                        (0: inactivo; 1: activo)
+                                                                                                             Concurrencia:
+                                                                                                             Activación de secuencias paralelas
+                         Etapa con estado activo
+                         (XLabel = 1)                                                                        Sincronización de secuencias paralelas
+
+                                                                                                             Sincronización y activación de secuencias
+                        Etapa inicial                                                                        paralelas
+                        (participa de la Situación inicial)
+                                                                                                             Enlace dirigido u orientado:
+                         Etapa encapsulante                                                                  Camino de evolución entre etapas (ET;
+                         (contiene otras etapas «encapsuladas»)                                              TE)
+
+                        Etapa encapsulante inicial                                                           Enlace vertical invertido
+                         Macro-Etapa
+                         (representa parte detallada de GRAFCET:                                             Marcador de Enlace
+                         «expansión» de la Macro-Etapa)                                                      (si enlace debe interrumpirse)
+
+ UNCUYO       Ingeniería Mecatrónica                           317 AyCD   AUTÓMATAS Y CONTROL DISCRETO                      Unidad 1                   Gabriel L. Julián   18/08/2026   81
+
+
+=== pág 82 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                                   C. GRAFCET: Simbología
+
+
+GRAFCET: símbolos, representación gráfica
+(C) Condiciones ( Transiciones)                                                (A) Acciones ( Etapas)
+             Condición de Transición:                                                             Acción continua: (default)
+                                                                                                  Siempre asociada a una etapa
+             Proposición lógica (V / F): expresión o
+                                                                                                  Acción (en gral.) : asignación de una salida
+             variable booleana  condición de despeje
+                                                                                                  (mientras la etapa esté activa)
+             de transición  evolución
+
+
+             Condición siempre V
+                                                                                                  Varias acciones
+             Flanco ascendente                                                                    asociadas a una misma etapa
+             (01) de variable o expresión lógica
+             Flanco descendente
+             (10) de variable o expresión lógica                                                 Condición de asignación (estable)
+                                                                                                  Proposición lógica  condiciona la ejecución de acción.
+             Flancos no simultáneos
+             Condición temporizada                                                                Acción dependiente de Evento
+             Condición: V después de t1 desde que var ↑V                                         Si Etapa activa y ocurre evento  ejecución de acción.
+             F después de t2 desde que var ↓F
+                                                                                                  Acción temporizada
+                                                                                                  Si Etapa activa y temp. V  ejecución de acción.
+
+             Simplificación usual                                                                 Acción retardada
+             Condición: F cuando var ↓F                                                           Si Etapa activa y t1 después de activación  ejecución.
+
+             Valor booleano de un predicado                                                       Acción limitada en tiempo
+             Ej. [3.25 < Pos < 5.84]                                                              Si Etapa activa y t1 después de activación  ejecución.
+
+                                                                                                  Afectación o memorización de valor a var.
+                                                                                                  Ej. C:= C + 1 (ante evento)
+
+ UNCUYO   Ingeniería Mecatrónica                        317 AyCD   AUTÓMATAS Y CONTROL DISCRETO               Unidad 1                  Gabriel L. Julián   18/08/2026   82
+
+
+=== pág 83 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                                   C. GRAFCET: Estructuración
+
+
+GRAFCET: estructuras de secuencias
+Estructuras básicas
+                     Secuencia: Sucesión de etapas                                          Salto de etapas
+                     Cada etapa: una sola transición posterior                              Caso particular de Selección de secuencias (en general,
+                     (excepto la última); y una sola transición                             exclusivas para funcionamiento correcto)
+                     precedente (excepto la primera).
+
+
+
+
+                     Ciclo de una sola Secuencia
+                                                                                            Repetición de secuencia parcial
+                                                                                            Caso particular de Selección de secuencias (en general,
+                                                                                            exclusivas para funcionamiento correcto)
+
+
+
+
+                     Selección de Secuencias: Elección de
+                     caminos de evolución NO CONCURRENTES
+                     (selección inclusiva o exclusiva,
+                                                                                            Activación de secuencias paralelas
+                                                                                            Ejecución simultánea (concurrencia) de varias secuencias a
+                     dependiendo de definición de Condiciones y
+                                                                                            partir de una sola transición.
+                     posible simultaneidad  priorizar)
+
+
+                     Reagrupamiento de Secuencias:                                          Sincronización de secuencias
+                     Secuencia única luego de selección de
+                     secuencias NO CONCURRENTES                                             CONCURRENTES
+                     (en general exclusivas)                                                Transición validada ↔ todas las etapas de entrada están
+                                                                                            activas.
+
+
+ UNCUYO   Ingeniería Mecatrónica                        317 AyCD   AUTÓMATAS Y CONTROL DISCRETO             Unidad 1                 Gabriel L. Julián   18/08/2026   83
+
+
+=== pág 84 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                                   C. GRAFCET: Estructuración
+
+
+GRAFCET: estructuras de secuencias
+Estructuras básicas                                                  Estructuras particulares
+                    Sincronización seguida de
+                                                                                         Etapa fuente
+                    activación de secuencias                                             No la precede ninguna transición
+                    paralelas:                                                           - Etapa inicial de GRAFCET (activada al energizar)
+                    Una sola transición, validada cuando todos                           - Etapa inicial dentro de Macroetapa.
+                    las etapas anteriores activas.
+
+
+                    Sincronización seguida de                                            Etapa final
+                    selección de secuencias:                                             No la sucede ninguna transición.
+                    Etapa intermedia E13 obligatoria.                                    Se desactiva mediante
+                                                                                         - Orden forzada
+                                                                                         - Etapa final dentro de Macroetapa.
+
+
+
+                                                                                         Transición fuente
+                                                                                         No la precede ninguna etapa.
+                                                                                         Siempre está validada.
+                    Reagrupamiento seguido de
+                    activación de secuencias
+                    paralelas:
+                    Etapa intermedia E13 obligatoria.                                    Transición final
+                                                                                         No la sucede ninguna etapa.
+                                                                                         Despeje causa únicamente la desactivación de la
+                                                                                         etapa precedente.
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica                        317 AyCD   AUTÓMATAS Y CONTROL DISCRETO              Unidad 1                 Gabriel L. Julián   18/08/2026   84
+
+
+=== pág 85 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                C. GRAFCET: Estructuración
+
+
+GRAFCET: estructuras jerarquizadas
+Automatismos complejos  especificación estructurada por niveles:
+1. Partición del diagrama GRAFCET (Macro-etapas)
+2. Jerarquización de tareas (Forzamiento y Encapsulamiento)
+                                                             Estructuración por MACRO-ETAPA
+                                                                               Macro-Etapa M*
+                                                                               Representa parte detallada: expansión de macro-etapa
+
+
+                                                                               Expansión de la Macro-Etapa M*
+                                                                               Partición de GRAFCET con:
+                                                                               E*: etapa de entrada (se activa simultáneamente con la
+                                                                               activación de M*
+                                                                               S*: etapa de salida (la transición posterior a M* es
+                                                                               validada cuando S* activa  despeje de dicha
+                                                                               transición produce desactivación simultánea de M* y
+                                                                               S*
+
+
+
+
+                                                                               Variable de Macro-Etapa
+                                                                               XM# =1: M* activa, y al menos una etapa de su
+                                                                               expansión está activa
+                                                                               XM# =0: M* inactiva y todas las etapas de su
+                                                                               expansión inactivas
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO             Unidad 1                Gabriel L. Julián      18/08/2026   85
+
+
+=== pág 86 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                                     C. GRAFCET: Estructuración
+
+
+GRAFCET: estructuras jerarquizadas
+Automatismos complejos  especificación estructurada por niveles:
+1. Partición del diagrama GRAFCET (Macro-etapas)
+2. Jerarquización de tareas (Forzamiento y Encapsulamiento)
+                           GRAFCET parcial
+                           #: etiqueta o nombre
+                                                                              Estructuración por FORZAMIENTO
+                                                                                               de GRAFCET parcial
+                           Variable del GRAFCET parcial
+                           XG# =1: al menos una etapa está activa
+                           XG# =0: todas las etapas inactivas  GRAFCET                                 Acción de forzamiento
+                           parcial inactivo                                                             Orden interna que permite imponer
+                                                                                                        una situación particular a un GRAFCET
+                                                                                                        parcial jerárquicamente inferior (al
+                                                                                                        estar activa la etapa correspondiente
+                           Situación del GRAFCET parcial                                                del GRAFCET superior).
+                           Conjunto de sus etapas activas actuales                                      El GRAFCET parcial forzado no puede
+                                                                                                        evolucionar mientras dure la orden de
+                                                                                                        forzado (está congelado)
+                           Situación actual
+                           del GRAFCET parcial
+                           En la que se encuentra en un instante dado
+
+                           Situación vacía del GRAFCET
+                           parcial
+                           Ninguna de sus etapas está activa
+
+                           Situación inicial del GRAFCET
+                           parcial
+                           En instante de energización
+
+ UNCUYO   Ingeniería Mecatrónica                         317 AyCD    AUTÓMATAS Y CONTROL DISCRETO    Unidad 1              Gabriel L. Julián    18/08/2026   86
+
+
+=== pág 87 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                                     C. GRAFCET: Estructuración
+
+
+GRAFCET: estructuras jerarquizadas
+Automatismos complejos  especificación estructurada por niveles:
+1. Partición del diagrama GRAFCET (Macro-etapas)
+2. Jerarquización de tareas (Forzamiento y Encapsulamiento)
+                           GRAFCET parcial
+                           #: etiqueta o nombre
+                                                                              Estructuración por ENCAPSULAMIENTO
+                                                                                                  de GRAFCET parcial
+                           Variable del GRAFCET parcial                                         Etapa Encapsulante
+                                                                                                Contiene otras etapas «encapsuladas»
+                           XG# =1: al menos una etapa está activa
+                           XG# =0: todas las etapas inactivas  GRAFCET
+                           parcial inactivo                                                     Encapsulamiento X*/G#
+                                                                                                etapa encapsulante X*
+                                                                                                GRAFCET parcial Encapsulado G#
+                                                                                                (G# podría contener una sola etapa: encapsulamiento
+                           Situación del GRAFCET parcial                                        elemental)
+                           Conjunto de sus etapas activas actuales
+                                                                                                Activación interna:
+                           Situación actual                                                     Etapa encapsulada inicial (* a la izquierda) se activa
+                                                                                                inmediatamente a la activación de X*.
+                           del GRAFCET parcial                                                  Desactivación interna:
+                           En la que se encuentra en un instante dado
+                                                                                                Desactivación de X* implica desactivación de G#
+                           Situación vacía del GRAFCET
+                           parcial
+                           Ninguna de sus etapas está activa
+
+                           Situación inicial del GRAFCET
+                           parcial
+                           En instante de energización
+
+ UNCUYO   Ingeniería Mecatrónica                         317 AyCD    AUTÓMATAS Y CONTROL DISCRETO            Unidad 1                  Gabriel L. Julián   18/08/2026   87
+
+
+=== pág 88 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                  C. GRAFCET: Norma IEC 60848
+
+
+GRAFCET: Norma IEC 60848
+• IEC 60848: GRAFCET Specification Language
+  for Sequential Function Charts (SFC)
+ver Documento de la Norma Ed. 3.0:
+AyCD_01b_IEC 60848_Ed3.0_2013-02_
+    GRAFCET Specification Language for Sequential Function Charts.pdf
+    (114 págs.: 54 en inglés – 55 en francés)
+IEC 60848 Ed. 3.0 :2013:
+• Defines the GRAFCET specification language for the functional description of the behavior
+   of the sequential part of a control system.
+• Specifies the symbols and rules for the graphical representation (structure) of this language,
+   as well as for its interpretation.
+• Has been prepared for automated production systems of industrial applications.
+This edition 3.0 cancels and replaces the second edition published in 2002 and
+constitutes a global technical revision with the extended definition of the concept of
+variables introducing: internal variable, input variable and output variable.
+ UNCUYO   Ingeniería Mecatrónica       317 AyCD   AUTÓMATAS Y CONTROL DISCRETO    Unidad 1    Gabriel L. Julián   18/08/2026   88
+
+
+=== pág 89 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                          C. GRAFCET: Norma IEC 60848 - Grafcet-Studio
+
+
+GRAFCET: Norma IEC 60848
+• IEC 60848: GRAFCET Specification Language
+  for Sequential Function Charts (SFC)
+Herramienta de Software (a explorar)
+Grafcet-Studio
+(basado en Grafcet DIN EN 60848)
+MHJ Software for Automation Technology
+https://www.mhj-tools.com/
+https://www.mhj-tools.com/?page=grafcet-studio
+(Versión de prueba 30 días disponible a pedido)
+https://www.tia-expert.com/grafcet-studio/version-demo/
+
+MANUALES, etc.: Wiki MHJ software
+https://www.mhj-wiki.de/de/mhj/handbuecher/
+https://www.mhj-wiki.de/de/grafcet-studio/
+
+
+ Explorar y comparar con CODESYS - SFC
+(lenguaje de PROGRAMACIÓN IEC 61131-3)
+ UNCUYO    Ingeniería Mecatrónica             317 AyCD    AUTÓMATAS Y CONTROL DISCRETO    Unidad 1     Gabriel L. Julián   18/08/2026   89
+
+
+=== pág 90 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                C. FSM / GRAFCET: APLICACIÓN
+
+
+Autómata simple en Sistemas Híbrido: Ejercicio
+4. Termostato para Calefacción
+Modelo simplificado del Controlador: Termostato (SDED)
+Ley de Control Básica (ON/OFF Automático):
+𝑠𝑖 𝑇𝐴𝑚𝑏 < 𝑇𝐶𝑜𝑛𝑠𝑖𝑔𝑛𝑎 − 𝑇𝐷𝑒𝑙𝑡𝑎 ⇒ 𝐶𝑡𝑟𝑙 𝑂𝑁 ⇒
+                        ⇒ 𝑃𝐶𝑎𝑙𝑒𝑓𝑎𝑐𝑡𝑜𝑟 𝑡 = 𝑃𝑂𝑁 𝑊 ;
+𝑠𝑖 𝑇𝐴𝑚𝑏 > 𝑇𝐶𝑜𝑛𝑠𝑖𝑔𝑛𝑎 + 𝑇𝐷𝑒𝑙𝑡𝑎 ⇒ 𝐶𝑡𝑟𝑙 𝑂𝐹𝐹 ⇒
+                        ⇒ 𝑃𝐶𝑎𝑙𝑒𝑓𝑎𝑐𝑡𝑜𝑟 𝑡 = 0 𝑊 ;
+Implementación: Relé (Histéresis)
+Hacer (agregar a Diagrama de Bloques de Estado);
+Implementar en Simulink  Simular!
+Agregar interruptor Manual de encendido/apagado;
+Plantear Diagrama de Transición de Estados
+(Autómata o Máquina de Estados Finitos);
+Implementar en Stateflow  Simular!  Identificar Características
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO   Unidad 1     Gabriel L. Julián   18/08/2026   90
+
+
+=== pág 91 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                C. FSM / GRAFCET: APLICACIÓN
+
+
+Autómata simple en Sistemas Híbrido: Ejercicio
+4. Termostato para Calefacción
+Modelo simplificado de Planta+Controlador: (SDH)
+Implementación FSM en Stateflow  Simulación
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO   Unidad 1     Gabriel L. Julián   18/08/2026   91
+
+
+=== pág 92 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                 C. FSM / GRAFCET: APLICACIÓN
+
+
+Autómata simple en Sistemas Híbrido: Ejercicio
+4. Termostato para Calefacción
+Modelo simplificado de Planta+Controlador: (SDH)
+Autómata Finito (FSM) en Stateflow
+                                   Representar en
+                                    GRAFCET (hacer!)
+                                     (usar Encapsulamiento)
+
+
+
+
+ UNCUYO   Ingeniería Mecatrónica      317 AyCD   AUTÓMATAS Y CONTROL DISCRETO   Unidad 1     Gabriel L. Julián   18/08/2026   92
+
+
+=== pág 93 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                C. FSM / GRAFCET: APLICACIÓN
+
+
+HDS: Autómatas Híbridos simples: Ejercicio
+1. Control discreto (ON/OFF) de Marcha / Parada de Motor Eléctrico
+Conexión Directa a Línea (DOL) 1 Cuadrante motorización FWD (Avance)
+integrando:
+- dinámica motor con arranque directo (DOL) con contactor (continuo)
+ (ej. ley torque carga cuadrática creciente, torque impulsor simplif.); Estado: velocidad
+- autómata (lógica secuencial) de control ON/OFF (conmutación)
+Evaluar proceso de aceleración – marcha – desaceleración
+HACER!
+
+
+
+
+                                                                                    Modelo HÍBRIDO: SÍ considera
+                                                                                    Dinámica Continua de Motor
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO   Unidad 1       Gabriel L. Julián    18/08/2026   93
+
+
+=== pág 94 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                C. FSM / GRAFCET: APLICACIÓN
+
+
+HDS: Autómatas Híbridos simples: Ejercicio
+1. Control discreto (ON/OFF) de Marcha / Parada de Motor Eléctrico
+Conexión Directa a Línea (DOL) 1 Cuadrante motorización FWD (Avance)
+integrando:
+- dinámica motor con arranque directo (DOL) con contactor (continuo)
+ (ej. ley torque carga cuadrática creciente, torque impulsor simplif.); Estado: velocidad
+- autómata (lógica secuencial) de control ON/OFF (conmutación)
+Evaluar proceso de aceleración – marcha – desaceleración
+HACER!
+
+
+
+ Incluir MODELO TÉRMICO (Imagen Térmica)  Protección
+ Parada por sobretemp. e inhibición hasta enfriamiento +
+ alarma (Control Híbrido) (interacción estados discretos y
+ continuos)                                                                         Modelo HÍBRIDO: SÍ considera
+                                                                                    Dinámica Continua de Motor
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO   Unidad 1       Gabriel L. Julián    18/08/2026   94
+
+
+=== pág 95 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                C. FSM / GRAFCET: APLICACIÓN
+
+
+DEDS: Autómatas simples: Ejercicio
+2. Control discreto (ON/OFF) de Marcha / Parada de Motor Eléctrico
+Conexión Directa a Línea (DOL) con INVERSIÓN: 2 Cuadrantes motorización FWD / REV (Avance / Retroceso)
+Entradas/Salidas (I/O) del controlador:
+• 4 Entradas discretas: Relé TÉRMICO / Pulsadores FWD / REV / PARADA
+• 2 Salidas discretas: Contactores FWD / REV de alimentación Motor
+Especificación de Operación:
+• Relé TÉRMICO activado  desconecta el motor [prioridad 1].
+• Pulsador PARADA  desconecta el motor [prioridad 2].
+• Pulsadores FWD / REV  conectan el motor FWD ó REV
+   mutuamente excluyentes! [prioridad 3] (si está desconectado
+   y no está activado simultáneamente el Relé Térmico
+    o el Pulsador de Parada)
+ Hacer:
+1.Implementar en papel, en formas convencionales conocidas:
+          - lógica cableada  lógica de contactos (ladder)
+          - bloques de funciones lógicas                                      Diagrama Unifilar  Trifilar
+          - Pseudocódigo informático de alto nivel (similar a Basic, Pascal, etc.)
+2.Hacer: Tabla de Verdad y Diagrama de Tiempos                                Modelo DISCRETO: NO considera
+3.Plantear Diagrama de Estados Discretos y Transiciones                       Dinámica Continua de Motor
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO   Unidad 1     Gabriel L. Julián   18/08/2026   95
+
+
+=== pág 96 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                C. FSM / GRAFCET: APLICACIÓN
+
+
+DEDS: Autómatas simples: Ejercicio
+2. Control discreto (ON/OFF) de Marcha / Parada de Motor Eléctrico
+Conexión Directa a Línea (DOL) con INVERSIÓN: 2 Cuadrantes motorización FWD / REV (Avance / Retroceso)
+Entradas/Salidas (I/O) del controlador:
+• 4 Entradas discretas: Relé TÉRMICO / Pulsadores FWD / REV / PARADA
+• 2 Salidas discretas: Contactores FWD / REV de alimentación Motor
+Especificación de Operación:
+• Relé TÉRMICO activado  desconecta el motor [prioridad 1].
+• Pulsador PARADA  desconecta el motor [prioridad 2].
+• Pulsadores FWD / REV  conectan el motor FWD ó REV
+   mutuamente excluyentes! [prioridad 3] (si está desconectado
+   y no está activado simultáneamente el Relé Térmico
+    o el Pulsador de Parada)
+ Hacer:
+1.Implementar en papel, en formas convencionales conocidas:
+          - lógica cableada  lógica de contactos (ladder)
+          - bloques de funciones lógicas                                      Diagrama Unifilar  Trifilar
+          - Pseudocódigo informático de alto nivel (similar a Basic, Pascal, etc.)
+2.Hacer: Tabla de Verdad y Diagrama de Tiempos                                Modelo HÍBRIDO: SÍ considera
+3.Plantear Diagrama de Estados Discretos y Transiciones                       Dinámica Continua de Motor
+ UNCUYO   Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO   Unidad 1     Gabriel L. Julián   18/08/2026   96
+
+
+=== pág 97 ===
+                                                                                       Carrera: Ingeniería Mecatrónica
+
+
+
+                         Unidad 1
+               Autómatas, Sistemas Discretos
+                   y Sistemas Híbridos
+
+
+
+UNCUYO   Ingeniería Mecatrónica   317 AyCD   AUTÓMATAS Y CONTROL DISCRETO   Unidad 1    Gabriel L. Julián   25/08/2026   97
+
+
+=== pág 98 ===
+                                                                                          Carrera: Ingeniería Mecatrónica
+
+
+
+         AUTÓMATAS y CONTROL DISCRETO
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos
+A.       Concepto y Aplicaciones
+           • Automatización y Control Industrial: Concepto y esquema general. Componentes y estructura.
+           • Aplicaciones Mecatrónicas  Control automático secuencial + control de tiempo discreto.
+B.       Fundamentos de Autómatas Secuenciales de Control
+           • Sistemas secuenciales: estados discretos activados por eventos. Conceptos.
+           • Autómatas finitos. Modelado y representación. FSM. STATECHARTS.
+           • Simulación. STATEFLOW.
+C.       GRAFCET (IEC 60848)
+           • Metodologías de representación y diseño.
+           • Lenguaje GRAFCET. Estructuras Jerarquizadas.
+D.       Sistemas Híbridos. Práctica de Modelado y Simulación
+           • Modelado y Simulación en STATEFLOW. Representación en GRAFCET.
+
+UNCUYO    Ingeniería Mecatrónica     317 AyCD   AUTÓMATAS Y CONTROL DISCRETO   Unidad 1    Gabriel L. Julián   25/08/2026   98
+
+
+=== pág 99 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                          D. FSM / GRAFCET: APLICACIÓN
+
+
+Ejemplo: Control de una Prensa de Moldeo
+Ref.: Example in Annex A, IEC 60848 Ed. 3.0 2013 GRAFCET
+AyCD_01b_IEC 60848_Ed3.0_2013-02_GRAFCET specification language for sequential function charts.pdf
+
+Molding Press – Especificación de Requisitos:
+A molding press for compressed powders works as shown on the Grafcet
+chart of Figure A.1.
+When the press is in stand-by at step 1, the stamp and the die are in
+high position and a "ready" signal is lighted to indicate to the operator
+to put in a new charge.
+The actions are successively performed as shown on the Grafcet chart.
+
+
+
+
+Modelar Control Discreto en Simulink / STATEFLOW (Statechart)  Simular
+agregando 2 Actuadores Continuos de Traslación Vertical (Stamp + Die).
+ UNCUYO    Ingeniería Mecatrónica             317 AyCD   AUTÓMATAS Y CONTROL DISCRETO         Unidad 1   Gabriel L. Julián   25/08/2026   99
+
+
+=== pág 100 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos               D. FSM / GRAFCET: APLICACIÓN
+
+
+Ejercicio: Máquina Herramienta Taladradora
+Especificaciones de Requisitos de Funcionamiento:
+
+
+
+
+Diseñar un autómata híbrido de control coordinado de movimientos Giro y Axial + toma/liberación de pieza a
+mecanizar (a partir de especificación)
+Especificar Comportamiento de Control Discreto en GRAFCET  Modelar Control Discreto en Simulink /
+STATEFLOW (Statechart)  Simular agregando 2 Actuadores Continuos: Traslación Vertical y Giro.
+ UNCUYO   Ingeniería Mecatrónica    317 AyCD   AUTÓMATAS Y CONTROL DISCRETO   Unidad 1    Gabriel L. Julián   25/08/2026   100
+
+
+=== pág 101 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                          D. FSM / GRAFCET: APLICACIÓN
+
+
+Ejemplo: Pesaje-Mezclado Automático
+Ref.: Example in Annex B, IEC 60848 Ed. 3.0 2013 GRAFCET
+AyCD_01b_IEC 60848_Ed3.0_2013-02_GRAFCET specification language for sequential function charts.pdf
+
+Automatic Weighing-Mixer - Especificación de Requisitos:
+Products A and B, previously weighed on a weighing unit C, and
+soluble bricks, brought one by one on a belt, are fed into a mixer N.
+The automatic system described in Figure B.1 allows a mixture of
+these three components to be obtained.
+Cycle
+Actuating the push-button "cycle start" (CS) causes the simultaneous
+weighing of products and the transport of bricks as follows:
+• weighing product A up to the mark "a" of the weighing unit, and
+then dosing product B up to the mark "b" followed by emptying
+weighing unit C into the mixer;
+• transport of two bricks.
+The cycle ends with the mixer rotation (MR) and its final tipping (TM)
+after time "t1". The rotation of the mixer continues during emptying.
+SOLUCIÓN (Diferentes Opciones posibles con mismo resultado externo):
+a) PLANA (con Acciones Continuas o Acciones Memorizadas) vs
+b) ESTRUCTURADA (con Macroetapas, Forzamiento o Etapas Encapsulantes).
+ UNCUYO    Ingeniería Mecatrónica            317 AyCD   AUTÓMATAS Y CONTROL DISCRETO          Unidad 1   Gabriel L. Julián   25/08/2026   101
+
+
+=== pág 102 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                          D. FSM / GRAFCET: APLICACIÓN
+
+
+Ejemplo: Pesaje-Mezclado Automático
+Ref.: Example in Annex B, IEC 60848 Ed. 3.0 2013 GRAFCET
+AyCD_01b_IEC 60848_Ed3.0_2013-02_GRAFCET specification language for sequential function charts.pdf
+a) SOLUCIÓN PLANA:
+   1. Acciones Continuas
+   2. Acciones Memorizadas
+
+
+
+
+ Modelar
+Control Discreto
+en Simulink /
+STATEFLOW
+(Statechart) 
+Simular
+agregando
+Actuadores
+Continuos.
+
+
+ UNCUYO    Ingeniería Mecatrónica            317 AyCD   AUTÓMATAS Y CONTROL DISCRETO          Unidad 1   Gabriel L. Julián   25/08/2026   102
+
+
+=== pág 103 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                          D. FSM / GRAFCET: APLICACIÓN
+
+
+Ejemplo: Pesaje-Mezclado Automático
+Ref.: Example in Annex B, IEC 60848 Ed. 3.0 2013 GRAFCET
+AyCD_01b_IEC 60848_Ed3.0_2013-02_GRAFCET specification language for sequential function charts.pdf
+b) SOLUCIÓN ESTRUCTURADA
+   1. Macroetapas
+
+
+
+
+ Modelar
+Control Discreto
+en Simulink /
+STATEFLOW
+(Statechart) 
+Simular
+agregando
+Actuadores
+Continuos.
+
+
+ UNCUYO    Ingeniería Mecatrónica            317 AyCD   AUTÓMATAS Y CONTROL DISCRETO          Unidad 1   Gabriel L. Julián   25/08/2026   103
+
+
+=== pág 104 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                          D. FSM / GRAFCET: APLICACIÓN
+
+
+Ejemplo: Pesaje-Mezclado Automático
+Ref.: Example in Annex B, IEC 60848 Ed. 3.0 2013 GRAFCET
+AyCD_01b_IEC 60848_Ed3.0_2013-02_GRAFCET specification language for sequential function charts.pdf
+b) SOLUCIÓN ESTRUCTURADA
+   2. Modos de Operación y Forzamiento
+
+
+
+
+ Modelar
+Control Discreto
+en Simulink /
+STATEFLOW
+(Statechart) 
+Simular
+agregando
+Actuadores
+Continuos.
+ UNCUYO    Ingeniería Mecatrónica            317 AyCD   AUTÓMATAS Y CONTROL DISCRETO          Unidad 1   Gabriel L. Julián   25/08/2026   104
+
+
+=== pág 105 ===
+1. Autómatas, Sistemas Discretos y Sistemas Híbridos                          D. FSM / GRAFCET: APLICACIÓN
+
+
+Ejemplo: Pesaje-Mezclado Automático
+Ref.: Example in Annex B, IEC 60848 Ed. 3.0 2013 GRAFCET
+AyCD_01b_IEC 60848_Ed3.0_2013-02_GRAFCET specification language for sequential function charts.pdf
+b) SOLUCIÓN ESTRUCTURADA
+   3. Modos de Operación y Etapa Encapsulante
+
+
+
+
+                                                 Modelar
+                                                Control Discreto
+                                                en Simulink /
+                                                STATEFLOW
+                                                (Statechart) 
+                                                Simular
+                                                agregando
+                                                Actuadores
+                                                Continuos.
+ UNCUYO    Ingeniería Mecatrónica            317 AyCD   AUTÓMATAS Y CONTROL DISCRETO          Unidad 1   Gabriel L. Julián   25/08/2026   105

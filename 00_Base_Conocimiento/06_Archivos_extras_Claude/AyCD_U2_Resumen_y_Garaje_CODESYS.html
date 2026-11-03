@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AyCD U2 y Garaje</title>
+<style>
+:root{
+  --bg:#f7f6f2; --card:#ffffff; --ink:#1d1f23; --muted:#5d6470; --line:#e2e0d8;
+  --acc:#1f5fbf; --acc-soft:#e7eefb; --warn:#9a5b00; --warn-soft:#fdf1dc; --ok:#1f7a4d; --ok-soft:#e3f4ea;
+  --code:#f1efe8;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#15171b; --card:#1d2026; --ink:#e7e8ea; --muted:#9aa1ad; --line:#2e323a;
+    --acc:#7fb0ff; --acc-soft:#1f2b40; --warn:#f0b35a; --warn-soft:#3a2d17; --ok:#6fd49f; --ok-soft:#173226;
+    --code:#252930;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#15171b; --card:#1d2026; --ink:#e7e8ea; --muted:#9aa1ad; --line:#2e323a;
+  --acc:#7fb0ff; --acc-soft:#1f2b40; --warn:#f0b35a; --warn-soft:#3a2d17; --ok:#6fd49f; --ok-soft:#173226;
+  --code:#252930;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:920px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:1.7rem;margin:.2em 0 .1em;line-height:1.2}
+h2{font-size:1.25rem;margin:2.2em 0 .6em;padding-bottom:.3em;border-bottom:2px solid var(--line)}
+h3{font-size:1.02rem;margin:1.4em 0 .4em;color:var(--acc)}
+p{margin:.5em 0}
+.sub{color:var(--muted);margin:0 0 1em}
+nav{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin:16px 0}
+nav a{color:var(--acc);text-decoration:none;margin-right:14px;white-space:nowrap;line-height:1.9}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:12px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px}
+.grid .card{margin:0}
+.note{background:var(--acc-soft);border-left:4px solid var(--acc);border-radius:6px;padding:10px 14px;margin:12px 0}
+.warn{background:var(--warn-soft);border-left:4px solid var(--warn);border-radius:6px;padding:10px 14px;margin:12px 0}
+.ok{background:var(--ok-soft);border-left:4px solid var(--ok);border-radius:6px;padding:10px 14px;margin:12px 0}
+.warn b,.warn strong{color:var(--warn)}
+ul,ol{margin:.4em 0;padding-left:1.3em}
+li{margin:.15em 0}
+table{border-collapse:collapse;width:100%;font-size:.93rem}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--code)}
+.tw{overflow-x:auto;margin:10px 0}
+code,pre{font-family:ui-monospace,Consolas,"Cascadia Mono",monospace;font-size:.88rem}
+code{background:var(--code);padding:1px 5px;border-radius:4px}
+pre{background:var(--code);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;line-height:1.45}
+pre code{background:none;padding:0}
+.kw{color:var(--acc);font-weight:600}
+.cm{color:var(--muted)}
+.tag{display:inline-block;font-size:.75rem;padding:1px 7px;border-radius:99px;background:var(--acc-soft);color:var(--acc);margin-left:6px;vertical-align:middle}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0}
+.flow span{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:4px 9px;font-size:.9rem}
+.flow i{color:var(--muted);font-style:normal}
+footer{margin-top:40px;color:var(--muted);font-size:.85rem}
+footer a{color:var(--acc)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<h1>Unidad 2: Autómatas programables (IEC 61131) y ejercicio del garaje en CODESYS</h1>
+<p class="sub">AyCD 317-MEC · resumen para ponerse al día y resolver el Ejemplo 5.3 de Mandado (2009)</p>
+
+<div class="warn"><b>Qué ejercicio es.</b> La página 309 del PDF es la <b>página 296 del libro</b> y trae el <b>Ejemplo 5.3, "Sistema de control automático de un garaje"</b> (el enunciado empieza en la pág. 295 y la solución llega hasta la 303). La página 286 impresa (PDF 299) solo abre el apartado 5.3, "Métodos clásicos de diseño", y no trae ningún ejercicio. Este resumen trabaja sobre el garaje. Si el profe se refería a otro ejemplo, avisame.</div>
+
+<nav>
+<a href="#u2a">A · El PLC</a><a href="#u2b">B · Seguridad</a><a href="#u2c">C · IEC 61131-3</a><a href="#u2d">D · CODESYS</a><a href="#metodo">Método RS</a><a href="#ej">Ejercicio</a><a href="#ld">Ladder</a><a href="#st">Código ST</a><a href="#prueba">Prueba</a>
+</nav>
+
+<!-- ================= U2 ================= -->
+<h2 id="u2a">A · Arquitectura y funciones del PLC (IEC 61131-1)</h2>
+<div class="grid">
+  <div class="card"><b>Qué es un PLC</b><br>Controlador digital con memoria programable, pensado para el ambiente industrial: grado IP, vibración, EMI/EMC. Resuelve lógica combinacional y secuencial, temporización, conteo y cálculo.</div>
+  <div class="card"><b>Compacto o modular</b><br><b>Máquina</b> (producto seriado, cambia poco): PLC compacto o embebido.<br><b>Proceso</b> (a medida, cambia durante su vida útil): PLC modular. También existe el <i>Soft-PLC</i> sobre una PC industrial.</div>
+  <div class="card"><b>Estructura funcional</b><br>CPU · interfaz de E/S (acondicionamiento de señales) · comunicaciones (SCADA) · HMI · programación y depuración · fuente de alimentación.</div>
+  <div class="card"><b>Arranques</b><br><b>Cold</b>: reinicializa todo. <b>Warm</b>: arranca con los datos remanentes. <b>Hot</b>: no reinicializa nada.</div>
+</div>
+
+<h3>Ciclo de ejecución (scan). Es clave para el ejercicio.</h3>
+<div class="flow"><span>Leer entradas → imagen de E (PAE)</span><i>→</i><span>¿primer ciclo? → inicialización (OB100)</span><i>→</i><span>Ejecutar programa (OB1 / PLC_PRG)</span><i>→</i><span>Imagen de S (PAA) → salidas</span><i>↺</i></div>
+<p>El programa trabaja sobre una <b>foto</b> de las entradas y ejecuta las redes <b>de arriba hacia abajo</b>. Por eso el orden de las redes cambia el comportamiento: un "pulso de flanco" dura exactamente <b>un ciclo</b>. Las tareas (<i>tasks</i>) pueden ser cíclicas (periódicas, Ts ≥ 1 ms), libres o por evento. Una tarea de mayor prioridad interrumpe a las demás.</p>
+
+<h2 id="u2b">B · Seguridad en sistemas de automatización</h2>
+<div class="grid">
+  <div class="card"><b>Confiabilidad (dependability)</b><br>Busca que el sistema funcione bien: detectar y mitigar fallas, agregar redundancia.<br><b>Seguridad</b>: evitar los efectos de un mal funcionamiento.<br>· <b>Safety</b> (funcional): protege frente a fallas y lleva a un estado seguro (fail-safe).<br>· <b>Security</b>: protege frente a sabotajes (ciberseguridad, contraseñas, control de acceso).</div>
+  <div class="card"><b>Cadena de imperfecciones</b><br><b>Defecto</b> (parámetro fuera de lo previsto) → <b>Fallo</b> (el componente pierde su aptitud) → <b>Error</b> (desvío detectado respecto de la especificación) → <b>Avería</b> (el sistema no cumple su función).<br><i>Ejemplo: contacto gastado → no cierra → el contactor no responde → la bomba no arranca.</i></div>
+  <div class="card"><b>Medidas contra averías</b><br>Watchdog con señal de "pulso de vida", CPU redundante, E/S redundantes y diagnóstico.<br>1) <b>SIS</b> independiente: cadena cableada o relé maestro que lleva a parada de emergencia.<br>2) <b>PLC de seguridad</b> (IEC 61508, IEC 61131-6): control y seguridad en un mismo equipo.</div>
+  <div class="card"><b>Convencional o integrada</b><br><b>Convencional</b>: un PLC de control y otro de seguridad, con redes separadas. Da independencia, pero duplica cableado y coordinación.<br><b>Integrada</b>: un solo PLC de seguridad y una red compartida (p. ej. PROFIsafe). Es más barata y simple. En accionamientos se aplica la IEC 61800-5-2 (parada, freno, movimiento y posición seguros).</div>
+</div>
+
+<h2 id="u2c">C · Programación normalizada (IEC 61131-3)</h2>
+<h3>Modelo de software</h3>
+<div class="flow"><span>Configuración</span><i>⊃</i><span>Recurso (CPU)</span><i>⊃</i><span>Tareas</span><i>ejecutan</i><span>Programas</span><i>llaman a</i><span>FB / FUN</span></div>
+<div class="tw"><table>
+<tr><th>POU</th><th>Memoria</th><th>Uso</th><th>Ejemplo</th></tr>
+<tr><td><b>FUNCTION</b> (FC)</td><td>No: con la misma entrada devuelve la misma salida</td><td>Cálculo puro</td><td><code>ADD</code>, <code>AND</code>, <code>MAX</code></td></tr>
+<tr><td><b>FUNCTION_BLOCK</b> (FB)</td><td>Sí: se <b>instancia</b> y cada instancia guarda su propio estado</td><td>Lógica con estado</td><td><code>TON</code>, <code>CTUD</code>, <code>R_TRIG</code>, <code>RS</code></td></tr>
+<tr><td><b>PROGRAM</b></td><td>Sí</td><td>Nivel superior, lo llama una tarea</td><td><code>PLC_PRG</code></td></tr>
+</table></div>
+<p><b>Elementos comunes:</b> tipos de datos elementales (<code>BOOL</code>, <code>INT</code>, <code>WORD</code>, <code>REAL</code>, <code>TIME</code>…) y derivados (<code>STRUCT</code>, enumeraciones, arreglos). Hay variables locales (<code>VAR</code>), de interfaz (<code>VAR_INPUT</code>/<code>VAR_OUTPUT</code>) y globales (<code>VAR_GLOBAL</code>). Las variables se asignan al hardware con <code>AT %IX0.0</code> (entrada bit), <code>%QX</code> (salida bit), <code>%IW</code>/<code>%QW</code> (palabras) y <code>%MX</code> (marcas).</p>
+
+<div class="tw"><table>
+<tr><th>Lenguaje</th><th>Tipo</th><th>Cuándo conviene</th></tr>
+<tr><td><b>LD</b>: Ladder o esquema de contactos</td><td>Gráfico</td><td>Lógica booleana y enclavamientos. Es el que usa el libro.</td></tr>
+<tr><td><b>FBD</b>: diagrama de bloques</td><td>Gráfico</td><td>Flujo de señales y bloques encadenados</td></tr>
+<tr><td><b>ST</b>: texto estructurado</td><td>Textual (tipo Pascal)</td><td>Cálculos, <code>IF/CASE/FOR/WHILE</code>, lógica compleja</td></tr>
+<tr><td><b>IL</b>: lista de instrucciones</td><td>Textual (tipo ensamblador)</td><td>Obsoleto según PLCopen (lo que muestra la Tabla 5.7 del libro es IL de STEP 7)</td></tr>
+<tr><td><b>SFC</b>: diagrama funcional secuencial</td><td>Estructurador</td><td>Secuencias por etapas y transiciones, al estilo GRAFCET (tema de la U3)</td></tr>
+</table></div>
+<p><b>Ediciones de la norma:</b> la Ed. 2 (2003) es programación estructurada. La <b>Ed. 3 (2013)</b> suma programación orientada a objetos: clases, métodos, herencia, interfaces y polimorfismo. La Ed. 4 salió en 2025-04. Criterio de la cátedra: <i>usar el paradigma más adecuado para el problema.</i></p>
+
+<h2 id="u2d">D · CODESYS: lo mínimo para arrancar</h2>
+<ol>
+<li><b>File → New Project → Standard project</b>. Nombre: <code>Garaje</code>.</li>
+<li>Device: <b>CODESYS Control Win V3 (x64)</b>. Lenguaje de <code>PLC_PRG</code>: <b>ST</b> o <b>LD</b>, según la versión que vayas a hacer.</li>
+<li>El árbol queda así: <code>Device → PLC Logic → Application → PLC_PRG</code> + <code>Task Configuration → MainTask</code> + <code>Library Manager</code>. La <i>Standard.library</i> trae <code>R_TRIG</code>, <code>F_TRIG</code>, <code>CTUD</code>, <code>TON</code>, etc.</li>
+<li>Compilá con <b>Build → Build (F11)</b> y revisá que no haya errores.</li>
+<li><b>Sin PLC real:</b> activá <b>Online → Simulation</b> (el dispositivo aparece en cursiva) → <b>Online → Login</b> → <b>Debug → Start (F5)</b>.</li>
+<li>Para mover entradas: en modo online, clic en la columna <b>Prepared value</b> de la variable (en un BOOL, cada clic alterna el valor) y después <b>Debug → Write Values (Ctrl+F7)</b>. <b>F7</b> es <i>Force</i>: mantiene el valor forzado hasta que lo liberes.</li>
+</ol>
+<div class="note">Con un PLC real o con el runtime de Windows, hay que iniciar <i>CODESYS Control Win V3</i> desde la bandeja del sistema (Start PLC) y usar <i>Scan Network</i> en <i>Communication Settings</i>. Para simular no hace falta nada de eso.</div>
+
+<!-- ================= Método ================= -->
+<h2 id="metodo">Puente a la U3: método de emulación de biestables R-S</h2>
+<p>Mandado (§5.3.2.1) lo presenta como un método <b>de prueba y error</b>: partís del enunciado y agregás condiciones de a poco. Hay dos enfoques:</p>
+<ul>
+<li><b>Orientado a las salidas</b> (el que usa el garaje): una salida que depende solo de las entradas actuales se resuelve con una <b>ecuación combinacional</b>. Si depende de lo que pasó antes, lleva un <b>biestable R-S</b>. Si hace falta recordar algo más, se crean <b>estados internos</b> (marcas), también con biestables R-S.</li>
+<li><b>Orientado a los estados internos</b>: se usa en el Ejemplo 5.4, el tren de lavado.</li>
+</ul>
+<div class="grid">
+<div class="card"><b>Biestable con enclavamiento (auto-retención)</b><br><code>Q := (SET OR Q) AND NOT RESET;</code><br>Es de <b>reset prioritario</b>: si SET y RESET llegan juntos, gana RESET. Es lo que pide el enunciado para P y M.</div>
+<div class="card"><b>Flanco = pulso de 1 ciclo</b><br>En STEP 7 el libro lo arma con dos marcas (M0.1 y M0.2), y ahí importa el orden de las redes. En CODESYS se usan los FB estándar: <code>R_TRIG</code> (subida, 0→1) y <code>F_TRIG</code> (bajada, 1→0). Su salida <code>.Q</code> vale TRUE durante un solo ciclo.</div>
+</div>
+
+<!-- ================= Ejercicio ================= -->
+<h2 id="ej">Ejemplo 5.3: control de un garaje</h2>
+<h3>Enunciado resumido</h3>
+<ul>
+<li>Capacidad de <b>10</b> vehículos. <b>Entrada</b>: barrera con motor M1 y sensores S1 (antes) y S2 (después). <b>Salida</b>: barrera con motor M2, sensores S3 (antes) y S4 (después), y S5 para detectar la ficha.</li>
+<li>La barrera de entrada <b>abre</b> con un <b>flanco de subida de S1</b> si hay menos de 10 autos y <b>cierra</b> con un <b>flanco de bajada de S2</b>.</li>
+<li>La barrera de salida <b>abre</b> si hubo ficha (S5) y llega un <b>flanco de subida de S3</b>, y <b>cierra</b> con un <b>flanco de bajada de S4</b>.</li>
+<li>Luz verde <b>LV</b> si hay plazas libres. Luz roja <b>LR</b> si el garaje está completo.</li>
+<li>Pulsador <b>M</b> (marcha): al energizar el PLC no se permite el paso hasta que se pulse M. Pulsador <b>P</b> (paro): bloquea el paso y <b>tiene prioridad sobre M</b>. Pulsador <b>R</b>: pone el contador en 10 al energizar.</li>
+<li>Por la disposición física, nunca están activos a la vez S1 y S2, ni S3 y S4.</li>
+</ul>
+
+<h3>Tabla de E/S (tabla 5.6 del libro → CODESYS)</h3>
+<div class="tw"><table>
+<tr><th>Señal</th><th>STEP 7 (libro)</th><th>CODESYS</th><th>Señal</th><th>STEP 7</th><th>CODESYS</th></tr>
+<tr><td>S1</td><td>E0.0</td><td><code>%IX0.0</code></td><td>M1 (barrera entrada)</td><td>A1.0</td><td><code>%QX0.0</code></td></tr>
+<tr><td>S2</td><td>E0.1</td><td><code>%IX0.1</code></td><td>M2 (barrera salida)</td><td>A1.1</td><td><code>%QX0.1</code></td></tr>
+<tr><td>S3</td><td>E0.2</td><td><code>%IX0.2</code></td><td>LV (verde)</td><td>A1.2</td><td><code>%QX0.2</code></td></tr>
+<tr><td>S4</td><td>E0.3</td><td><code>%IX0.3</code></td><td>LR (roja)</td><td>A1.3</td><td><code>%QX0.3</code></td></tr>
+<tr><td>S5 (ficha)</td><td>E0.4</td><td><code>%IX0.4</code></td><td colspan="3" rowspan="4"><span class="cm">Sintaxis de STEP 7 (alemana): E = entrada, A = salida, M = marca, U = AND, O = OR, UN = AND NOT, Z = contador, ZV/ZR = contar arriba/abajo, S = cargar valor.</span></td></tr>
+<tr><td>M (marcha)</td><td>E0.5</td><td><code>%IX0.5</code></td></tr>
+<tr><td>P (paro)</td><td>E0.6</td><td><code>%IX0.6</code></td></tr>
+<tr><td>R (carga 10)</td><td>E0.7</td><td><code>%IX0.7</code></td></tr>
+</table></div>
+<p class="cm">En simulación no hace falta asignar direcciones <code>%I/%Q</code>: alcanza con declarar variables BOOL comunes. Las direcciones solo sirven para mapear a un hardware real.</p>
+
+<h3>Planteo: qué hay que construir (en orden)</h3>
+<div class="tw"><table>
+<tr><th>#</th><th>Bloque</th><th>Marca en el libro → nombre propuesto</th><th>Lógica</th></tr>
+<tr><td>1</td><td>Marcha/paro con paro prioritario</td><td>M0.0 → <code>Marcha</code></td><td><code>(M OR Marcha) AND NOT P</code></td></tr>
+<tr><td>2</td><td>Pulso "entró un auto"</td><td>M0.1, M0.2 → <code>ftS2</code>, <code>EntraCoche</code></td><td>flanco de bajada de S2 <b>y</b> M1 abierta</td></tr>
+<tr><td>3</td><td>Pulso "salió un auto"</td><td>M0.4, M0.5 → <code>ftS4</code>, <code>SaleCoche</code></td><td>flanco de bajada de S4 <b>y</b> M2 abierta</td></tr>
+<tr><td>4</td><td>Contador reversible de <b>plazas libres</b></td><td>Z45 → <code>Plazas : CTUD</code></td><td>LOAD = R·Marcha (PV = 10), CD = EntraCoche, CU = SaleCoche</td></tr>
+<tr><td>5</td><td>Luz roja / completo</td><td>A1.3 → <code>LR</code></td><td><code>Plazas.QD</code> (CV = 0). El libro usa NOT Q del contador de S7, que es lo mismo.</td></tr>
+<tr><td>6</td><td>Luz verde</td><td>A1.2 → <code>LV</code></td><td><code>Marcha AND NOT LR</code></td></tr>
+<tr><td>7</td><td>Barrera de entrada (R-S)</td><td>A1.0 → <code>M1</code></td><td>SET: flanco de subida de S1 · RESET: EntraCoche, NOT Marcha o LR</td></tr>
+<tr><td>8</td><td>Memoria de ficha (R-S)</td><td>M0.3 → <code>Ficha</code></td><td>SET: S5 · RESET: SaleCoche o NOT Marcha</td></tr>
+<tr><td>9</td><td>Barrera de salida (R-S)</td><td>A1.1 → <code>M2</code></td><td>SET: flanco de subida de S3 con Ficha · RESET: SaleCoche</td></tr>
+</table></div>
+<div class="note"><b>Por qué el contador cuenta plazas libres y no autos:</b> así lo resuelve el libro. R carga 10, cada entrada <b>resta</b> y cada salida <b>suma</b>, y "completo" equivale a CV = 0. En CODESYS eso sale directo con <code>CTUD</code>: <code>LOAD</code> carga <code>PV</code>, <code>CU</code> y <code>CD</code> cuentan por <b>flanco de subida</b>, y <code>QD</code> vale TRUE cuando <code>CV = 0</code>. Consecuencia: al energizar, CV vale 0 y LR queda encendida hasta que pulses R. Es el comportamiento que pide el enunciado.</div>
+
+<h3 id="ld">Versión LD en CODESYS (equivale a la Fig. 5.25 del libro)</h3>
+<p>Cada fila es una <b>red</b> (<i>network</i>). <code>[X]</code> es un contacto NA, <code>[/X]</code> un contacto NC, <code>(Y)</code> una bobina y <code>∥</code> una rama en paralelo. Los FB se insertan con <b>Insert box</b>.</p>
+<pre><code>Red 1  ( [M] ∥ [Marcha] ) ── [/P] ─────────────────────────── (Marcha)
+Red 2  Box R_TRIG rtS1 (CLK := S1)      Red 3  Box F_TRIG ftS2 (CLK := S2)
+Red 4  Box R_TRIG rtS3 (CLK := S3)      Red 5  Box F_TRIG ftS4 (CLK := S4)
+Red 6  [ftS2.Q] ── [M1] ──────────────────────────────────── (EntraCoche)
+Red 7  [ftS4.Q] ── [M2] ──────────────────────────────────── (SaleCoche)
+Red 8  [R] ── [Marcha] ───────────────────────────────────── (CargaPlazas)
+Red 9  Box CTUD Plazas: CU := SaleCoche, CD := EntraCoche,
+                        RESET := FALSE, LOAD := CargaPlazas, PV := 10
+                        QD ──────────────────────────────── (LR)
+Red 10 [Marcha] ── [/LR] ─────────────────────────────────── (LV)
+Red 11 ( [rtS1.Q] ∥ [M1] ) ── [/EntraCoche] ── [Marcha] ── [/LR] ── (M1)
+Red 12 ( [S5] ∥ [Ficha] ) ── [/SaleCoche] ── [Marcha] ─────── (Ficha)
+Red 13 ( [rtS3.Q]──[Ficha] ∥ [M2] ) ── [/SaleCoche] ───────── (M2)</code></pre>
+<p class="cm">Tenés que respetar el orden: los pulsos (redes 6 y 7) se calculan antes que las redes que los usan. Si invertís las redes del flanco, el pulso no aparece nunca (Mandado lo muestra en las figuras 5.11 y 5.12).</p>
+
+<h3 id="st">Versión ST (para pegar en <code>PLC_PRG</code>)</h3>
+<pre><code><span class="kw">PROGRAM</span> PLC_PRG
+<span class="kw">VAR</span>
+    <span class="cm">// Entradas (con hardware real: S1 AT %IX0.0 : BOOL; etc.)</span>
+    S1, S2, S3, S4, S5 : BOOL;   <span class="cm">// sensores de presencia y ficha</span>
+    M, P, R            : BOOL;   <span class="cm">// marcha, paro, carga del contador</span>
+    <span class="cm">// Salidas</span>
+    M1, M2 : BOOL;               <span class="cm">// motores de las barreras</span>
+    LV, LR : BOOL;               <span class="cm">// luces verde y roja</span>
+    <span class="cm">// Estados internos</span>
+    Marcha     : BOOL;           <span class="cm">// M0.0</span>
+    Ficha      : BOOL;           <span class="cm">// M0.3</span>
+    EntraCoche : BOOL;           <span class="cm">// M0.2 (pulso de 1 ciclo)</span>
+    SaleCoche  : BOOL;           <span class="cm">// M0.5 (pulso de 1 ciclo)</span>
+    rtS1, rtS3 : R_TRIG;         <span class="cm">// flancos de subida</span>
+    ftS2, ftS4 : F_TRIG;         <span class="cm">// flancos de bajada</span>
+    Plazas     : CTUD;           <span class="cm">// Z45: plazas libres</span>
+<span class="kw">END_VAR</span>
+
+<span class="cm">// 1) Marcha/paro con paro prioritario</span>
+Marcha := (M <span class="kw">OR</span> Marcha) <span class="kw">AND NOT</span> P;
+
+<span class="cm">// 2) Detección de flancos</span>
+rtS1(CLK := S1);   ftS2(CLK := S2);
+rtS3(CLK := S3);   ftS4(CLK := S4);
+
+<span class="cm">// 3) Pulsos de entrada y salida de un vehículo</span>
+EntraCoche := ftS2.Q <span class="kw">AND</span> M1;
+SaleCoche  := ftS4.Q <span class="kw">AND</span> M2;
+
+<span class="cm">// 4) Contador de plazas libres (entra: -1, sale: +1)</span>
+Plazas(CU := SaleCoche, CD := EntraCoche, RESET := FALSE,
+       LOAD := R <span class="kw">AND</span> Marcha, PV := 10);
+
+<span class="cm">// 5) Señalización</span>
+LR := Plazas.QD;                  <span class="cm">// 0 plazas: completo</span>
+LV := Marcha <span class="kw">AND NOT</span> LR;
+
+<span class="cm">// 6) Barrera de entrada (R-S)</span>
+M1 := (rtS1.Q <span class="kw">OR</span> M1) <span class="kw">AND NOT</span> EntraCoche <span class="kw">AND</span> Marcha <span class="kw">AND NOT</span> LR;
+
+<span class="cm">// 7) Memoria de ficha (R-S)</span>
+Ficha := (S5 <span class="kw">OR</span> Ficha) <span class="kw">AND NOT</span> SaleCoche <span class="kw">AND</span> Marcha;
+
+<span class="cm">// 8) Barrera de salida (R-S)</span>
+M2 := ((rtS3.Q <span class="kw">AND</span> Ficha) <span class="kw">OR</span> M2) <span class="kw">AND NOT</span> SaleCoche;</code></pre>
+
+<div class="warn"><b>Dos detalles para discutir en clase (diferencias con el libro):</b>
+<ul>
+<li>En el libro, el pulso de salida (M0.5, red 7) también exige <b>M0.0</b>. Si se pulsa P mientras un auto está saliendo, la barrera M2 no cierra nunca y el contador no suma ese auto. Por eso acá <code>SaleCoche</code> no depende de <code>Marcha</code>.</li>
+<li>El libro abre M1 por <b>nivel</b> de S1 (E0.0 en la red 2), mientras que el enunciado pide <b>flanco</b>. Acá se usa <code>rtS1.Q</code>. Efecto: si un auto espera con el garaje lleno y se libera una plaza, la barrera no abre hasta que S1 vuelva a activarse.</li>
+</ul></div>
+
+<h2 id="prueba">Prueba en simulación (secuencia sugerida)</h2>
+<p>Cada paso "pulsar X" significa: preparar TRUE → Ctrl+F7 → preparar FALSE → Ctrl+F7.</p>
+<div class="tw"><table>
+<tr><th>#</th><th>Acción</th><th>Resultado esperado</th></tr>
+<tr><td>1</td><td>Login + Start</td><td>LR = 1, LV = 0, <code>Plazas.CV</code> = 0, no abre nada</td></tr>
+<tr><td>2</td><td>S1 = 1 sin haber pulsado M</td><td>M1 sigue en 0</td></tr>
+<tr><td>3</td><td>Pulsar M y luego R</td><td>Marcha = 1, CV = 10, LV = 1, LR = 0</td></tr>
+<tr><td>4</td><td>S1 ↑ → S1 ↓ → S2 ↑ → S2 ↓</td><td>M1 = 1 al subir S1 y vuelve a 0 al bajar S2. CV = 9</td></tr>
+<tr><td>5</td><td>Repetir el paso 4 hasta completar 10 entradas</td><td>CV = 0, LR = 1, LV = 0</td></tr>
+<tr><td>6</td><td>S1 ↑ con el garaje lleno</td><td>M1 no abre</td></tr>
+<tr><td>7</td><td>S3 ↑ sin ficha</td><td>M2 no abre</td></tr>
+<tr><td>8</td><td>Pulsar S5 → S3 ↑ → S3 ↓ → S4 ↑ → S4 ↓</td><td>Ficha = 1, M2 abre con S3 y cierra al bajar S4. CV = 1, LV = 1</td></tr>
+<tr><td>9</td><td>P y M a la vez</td><td>Marcha = 0 (gana P). No abre ninguna barrera.</td></tr>
+</table></div>
+<div class="ok">Antes de armar este resumen, la lógica ST se verificó con una simulación ciclo a ciclo que reproduce esta secuencia, y dio los resultados de la tabla.</div>
+
+<footer>
+<p><b>Fuentes</b></p>
+<ul>
+<li>Mandado Pérez, E. et al., <i>Autómatas programables y sistemas de automatización</i>, 2.ª ed., Marcombo 2009: §5.2 (ciclo S7), §5.3.2.1 y Ejemplo 5.3, págs. 286 y 292–303.</li>
+<li>Julián, G. L., <i>AyCD_02_2026 – Controladores Programables, IEC 61131: Arquitecturas y Lenguajes</i> (UNCuyo, 01/09/2026).</li>
+<li>CODESYS Group, <i>CODESYS V3: Installation and Getting Started</i>, V18.0.</li>
+<li><a href="https://content.helpme-codesys.com/en/libs/Standard/Current/Counter/CTUD.html">CODESYS Online Help – CTUD</a> · <a href="https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_testing_in_simulation_mode.html">Testing in Simulation Mode</a> · <a href="https://content.helpme-codesys.com/en/CODESYS%20Development%20System/_cds_cmd_write_values.html">Command: Write Values</a></li>
+</ul>
+</footer>
+</div>
+</body>
+</html>
