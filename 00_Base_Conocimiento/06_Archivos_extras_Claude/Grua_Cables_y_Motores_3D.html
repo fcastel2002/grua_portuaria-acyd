@@ -172,11 +172,11 @@ input[type=range]::-moz-range-thumb{width:18px;height:18px;border-radius:50%;bac
  <div id="indice" hidden></div>
  <details id="sup"><summary>Qué sale de la consigna y qué elegí para dibujar</summary>
   <p><b>De la consigna:</b> cuántas piezas hay y en qué orden, recorridos, alturas, radios de tambor, relaciones de los reductores, masas, los 110 m de cable fijo y las velocidades y aceleraciones máximas de las demostraciones.</p>
-  <p><b>Elegido para poder dibujar:</b> dónde está la casa de máquinas, dónde terminan las vigas (−35 y +55 m, así el tramo fijo da los 110 m), dónde están las patas y el tamaño de motores, reductores y poleas. Las dos poleas del carro de cada cable están una delante de la otra; en la Figura 2.f están una al lado de la otra.</p>
+  <p><b>Elegido para poder dibujar:</b> dónde está la casa de máquinas, dónde terminan las vigas (−35 y +55 m, así el tramo fijo da los 110 m), dónde están las patas y el tamaño de motores, reductores y poleas. Cuáles cables de izaje se cruzan y por qué lado entra y sale cada uno está tomado de la Figura 2.f; las distancias entre ellos las elegí yo.</p>
   <p><b>Exagerado a propósito:</b> el grosor de los cables (los reales son de 28 y 19 mm) y la separación entre vueltas en los tambores.</p>
   <p><b>Diferencias que vas a notar:</b> cada lazo de carro mide acá unos 177 m; la consigna usa 160 m para calcular <span class="mt"><i>K</i><sub>tw</sub></span>. La consigna mide <span class="mt"><i>l</i><sub>h</sub></span> hasta la base del spreader; los ramales dibujados llegan a las poleas del headblock, 1,95 m más arriba. La tira de abajo del modelo no cuenta el cable que rodea cada polea ni las vueltas que quedan siempre en el tambor.</p>
   <p><b>Supuestos de lectura:</b> “hacia adelante” en el LIDAR lo tomé como hacia el barco. Las fuerzas de la tabla de izaje son con la carga quieta o a velocidad constante y sin rozamientos.</p>
-  <p><b>Agregado de afuera de la consigna:</b> por qué se levanta la viga móvil (<a href="https://porteconomicsmanagement.org/portainers-ship-to-shore-container-cranes/" target="_blank" rel="noopener">Port Economics</a>), para qué sirven el tensor, el sistema TLS y el tercer tambor, y las potencias de una grúa real (<a href="https://www.konecranes.com/system/files/2024-04/7593_sts_monobox_technical_doc_v2.pdf" target="_blank" rel="noopener">ficha técnica de Konecranes, PDF</a>). El lazo continuo del carro también está descrito en la <a href="https://patents.google.com/patent/US6250486B1/en" target="_blank" rel="noopener">patente US6250486B1</a>.</p>
+  <p><b>Agregado de afuera de la consigna:</b> por qué se levanta la viga móvil (<a href="https://porteconomicsmanagement.org/portainers-ship-to-shore-container-cranes/" target="_blank" rel="noopener">Port Economics</a>), para qué se cruzan los ramales de izaje (patentes <a href="https://patents.google.com/patent/US4953721A/en" target="_blank" rel="noopener">US4953721A</a> y <a href="https://patents.google.com/patent/US4949855A/en" target="_blank" rel="noopener">US4949855A</a>, de grúas pórtico), para qué sirven el tensor, el sistema TLS y el tercer tambor, y las potencias de una grúa real (<a href="https://www.konecranes.com/system/files/2024-04/7593_sts_monobox_technical_doc_v2.pdf" target="_blank" rel="noopener">ficha técnica de Konecranes, PDF</a>). El lazo continuo del carro también está descrito en la <a href="https://patents.google.com/patent/US6250486B1/en" target="_blank" rel="noopener">patente US6250486B1</a>.</p>
   <p>Fuente del texto: Guía de Trabajo del Proyecto Global Integrador, AyCD 2026, revisión preliminar del 03/11/2026.</p>
  </details>
 </section>
@@ -196,7 +196,10 @@ const mt=s=>s.replace(/\{([^}]+)\}/g,(_,e)=>'<span class="mt">'+e.replace(/([A-Z
 /* Datos de la consigna (Secciones 3.3 y 3.5) */
 const C={Yt0:45,x0:-30,x1:50,y0:-20,y1:40,vt:4,at:.8,vh:1.5,ah:.75,Ysb:5,Hc:2.59,Wc:2.44,g:9.80665,ml:65000,rhd:.75,ih:22,rtd:.5,it:30,Lh0:110,khwu:237.76e6};
 /* Medidas elegidas para dibujar */
-const RS=.5,RF=.5,RT=.6,DX=.8,HB=1.95,AC=3.1,XF=-35,XP=55,YH=C.Yt0+RS,YA=46.05,ZT=3.3,ZP=2.7,ZD=2.15;
+const RS=.5,RF=.5,RT=.6,DX=.8,HB=1.95,AC=3.1,XF=-35,XP=55,YH=C.Yt0+RS,YA=46.05,ZT=3.3;
+/* Los 4 cables de izaje como en la Figura 2.f. Cada uno entra al carro por un carril (e) y sale por otro (s): sus dos poleas van una al lado de la otra.
+   d: atrás o adelante en el headblock, h: carril de la polea del headblock, g: −1 ramales derechos, +1 ramales cruzados */
+const CAB=[1,-1].flatMap(q=>[[-DX,2.85,2.05,-1],[DX,1.65,2.45,1]].map(([d,e,s,g])=>({d,e:q*e,s:q*s,h:q*(e+s)/2,g})));
 const TH={x:0,y:51,r:C.rhd},TT={x:-10.2,y:49.6,r:C.rtd};
 TH.x=XF+Math.sqrt(20**2+(TH.r+RF)**2-(TH.y-YH-RF)**2);      /* deja 20 m justos entre tambor y polea del fondo */
 
@@ -205,32 +208,33 @@ function tang(a,b){
  const dx=b.x-a.x,dy=b.y-a.y,D=Math.hypot(dx,dy),sa=a.d*a.r,sb=b.d*b.r,f=Math.atan2(dy,dx)-Math.asin((sb-sa)/D),nx=-Math.sin(f),ny=Math.cos(f);
  return{f,p:[a.x-sa*nx,a.y-sa*ny],q:[b.x-sb*nx,b.y-sb*ny]};
 }
-/* Recorrido completo del cable: puntos con largo acumulado s y número de tramo g */
-function camino(N,seg,flojo=0){
+/* Recorrido completo del cable: puntos con largo acumulado s y número de tramo g. lado: hacia dónde se panza si está flojo */
+function camino(N,seg,flojo=0,lado=1){
  const R=[],P=[];let s=0;
  for(let i=0;i<N.length-1;i++)R.push(tang(N[i],N[i+1]));
- const pon=(x,y,ds,g)=>{s+=ds;P.push({x,y,s,g})};
+ const pon=(x,y,ds,g,z)=>{s+=ds;P.push({x,y,s,g,z})};
  R.forEach((t,i)=>{
-  const g=seg[i];
-  if(!i)pon(t.p[0],t.p[1],0,g);
+  const g=seg[i],za=N[i].z,zb=N[i+1].z;
+  if(!i)pon(t.p[0],t.p[1],0,g,za);
   else{
    const n=N[i],a=R[i-1].f,c=n.d*n.r;let d=t.f-a;
    if(n.d>0){while(d<-1e-9)d+=TAU;while(d>=TAU-1e-9)d-=TAU}else{while(d>1e-9)d-=TAU;while(d<=1e-9-TAU)d+=TAU}
    const k=Math.max(2,Math.ceil(Math.abs(d)/.26));
-   for(let j=1;j<=k;j++){const f=a+d*j/k;pon(n.x+c*Math.sin(f),n.y-c*Math.cos(f),Math.abs(d)*n.r/k,seg[i-1])}
+   for(let j=1;j<=k;j++){const f=a+d*j/k;pon(n.x+c*Math.sin(f),n.y-c*Math.cos(f),Math.abs(d)*n.r/k,seg[i-1],za)}
   }
   const dx=t.q[0]-t.p[0],dy=t.q[1]-t.p[1],L=Math.hypot(dx,dy);
   if(flojo>.002&&g===2){                                       /* sobra cable: el ramal se panza hacia afuera */
-   const m=24,nx=Math.sin(t.f),ny=-Math.cos(t.f),q=A=>{const o=[];for(let j=1;j<=m;j++){const u=j/m,w=A*Math.sin(Math.PI*u);o.push([t.p[0]+dx*u+nx*w,t.p[1]+dy*u+ny*w])}return o};
+   const m=24,nx=Math.sin(t.f),ny=-Math.cos(t.f),q=A=>{const o=[];for(let j=1;j<=m;j++){const u=j/m,w=A*lado*Math.sin(Math.PI*u);o.push([t.p[0]+dx*u+nx*w,t.p[1]+dy*u+ny*w])}return o};
    const lg=o=>{let z=0,p=t.p;for(const e of o){z+=Math.hypot(e[0]-p[0],e[1]-p[1]);p=e}return z};
    let a=0,b=L+flojo;for(let j=0;j<22;j++){const c=(a+b)/2;lg(q(c))>L+flojo?b=c:a=c}
-   let p=t.p;for(const e of q(a)){pon(e[0],e[1],Math.hypot(e[0]-p[0],e[1]-p[1]),g);p=e}
-  }else pon(t.q[0],t.q[1],L,g);
+   let p=t.p;q(a).forEach((e,j)=>{pon(e[0],e[1],Math.hypot(e[0]-p[0],e[1]-p[1]),g,za+(zb-za)*(j+1)/m);p=e});
+  }else pon(t.q[0],t.q[1],L,g,zb);
  });
  return P;
 }
-/* Izaje, abierto: tambor → polea del fondo → carro → headblock → carro → punta */
-const cIzaje=(x,xl,yl,dx,fl)=>camino([{...TH,d:-1},{x:XF,y:YH+RF,r:RF,d:1},{x:x+dx-2*RS,y:C.Yt0,r:RS,d:-1},{x:xl+dx,y:yl+HB,r:RS,d:1},{x:x+dx+2*RS,y:C.Yt0,r:RS,d:-1},{x:XP,y:YH,r:0,d:0}],[0,1,2,2,3],fl);
+/* Izaje, abierto: tambor → polea del fondo → carro → headblock → carro → punta.
+   Sin c es el cable equivalente, con las poleas del carro una delante de la otra; con c, uno de los cuatro reales (k lo acerca al plano medio) */
+const cIzaje=(x,xl,yl,dx,fl,c,k=0)=>{const a=c?0:2*RS,z=q=>c&&c[q]*(1-k);return camino([{...TH,d:-1},{x:XF,y:YH+RF,r:RF,d:1,z:z('e')},{x:x+dx-a,y:C.Yt0,r:RS,d:-1,z:z('e')},{x:xl+dx,y:yl+HB,r:RS,d:c?c.g:1,z:z('h')},{x:x+dx+a,y:C.Yt0,r:RS,d:-1,z:z('s')},{x:XP,y:YH,r:0,d:0,z:z('s')}],[0,1,2,2,3],fl,c?-1:1)};
 /* Carro, cerrado: un ramal va por la punta y el otro por el fondo */
 const cPunta=x=>camino([{...TT,d:1},{x:4,y:YA+.3,r:.3,d:1},{x:XP+.9,y:YA-RT,r:RT,d:-1},{x:x+AC,y:YA-2*RT,r:0,d:0}],[0,0,1]);
 const cFondo=x=>camino([{...TT,d:-1},{x:XF-.9,y:YA-RT,r:RT,d:1},{x:x-AC,y:YA-2*RT,r:0,d:0}],[2,3]);
@@ -257,11 +261,12 @@ const GUION={
  punta:[{x:46,y:14,p:4},{x:14,y:14,p:4}],
  flojo:[{x:-12,y:8,p:1},{x:-12,y:1.1,p:10},{x:-12,y:8,p:3}],
  vaiven:[{x:20,y:10,p:24},{x:-14,y:10,p:24}],
- lidar:[{x:38,y:20,p:4},{x:-8,y:20,p:4}]
+ lidar:[{x:38,y:20,p:4},{x:-8,y:20,p:4}],
+ cruce:[{x:-12,y:32,p:18},{x:-7,y:32,p:18}]
 };
 
 /* Encuadres: desde dónde se mira y qué caja tiene que entrar en pantalla */
-const V={                                                        /* oc: sacar el pórtico, que tapa */
+const V={                                                        /* oc: sacar el pórtico, que tapa; sv: sacar también las vigas */
  todo:{d:[.42,.24,1],b:()=>[[-42,-22,-8],[60,63,8]]},
  izaje:{d:[.3,.22,1],b:()=>[[-38,-4,-6],[58,55,6]]},
  lazo:{d:[.16,.6,1],b:()=>[[-38,43,-5],[58,51,5]]},
@@ -270,6 +275,7 @@ const V={                                                        /* oc: sacar el
  carro:{d:[.5,.42,1],b:()=>[[S.x-7.5,43,-5],[S.x+7.5,47,5]],sig:1,oc:1},
  fondo:{d:[.12,.42,1],b:()=>[[-38,44.4,-5],[-12.6,53,6]],oc:1},
  ramales:{d:[.5,.2,1],b:()=>[[S.x-5,Math.min(S.yl-3.4,26.5),-6.5],[S.x+5,47.5,6.5]],sig:1,oc:1},
+ cruce:{d:[.17,.12,1],b:()=>[[S.x-3.6,S.yl+.6,-3.2],[S.x+3.6,46.4,3.2]],sig:1,oc:1,sv:1},
  punta:{d:[.35,.36,1],b:()=>[[Math.min(S.x-4,30),42,-5],[58,48,5]],sig:1,oc:1},
  alto:{d:[.3,.16,1],b:()=>[[-22,-2,-6.5],[-2,48,6.5]]},
  eqv:{d:[1,.5,.8],b:()=>[[-19,Math.min(S.yl-1,32),-5.4],[-6,54,3]],oc:1},
@@ -346,9 +352,14 @@ const TEXTO=[
  {t:'de modo tal que no varía la posición o altura de izaje al desplazarse el carro',
   h:'El carro corre por el cable sin tironearlo.',p:'Con los tambores frenados, si el carro avanza 10 m, el tramo de atrás se alarga 10 y el de adelante se acorta 10. Lo que cuelga queda igual. Además, los dos tramos horizontales tiran del carro con la misma fuerza para lados opuestos y se anulan: por eso en la Ec. 7.a del izaje solo aparece {2·F_hw·sin θ_l}.',
   v:'izaje',on:['cable_h','carro','headblock','spreader','container','ancla_h','polea_hf'],r:['crece','achica','carga'],c:['yh'],m:'carro',s:'h'},
- {t:'y hay relación de transmisión o ventaja 2:1 en cables (hoist ropes reeving, Figura 2.f).',
+ {t:'y hay relación de transmisión o ventaja 2:1 en cables',
   h:'Para subir 1 m hay que enrollar 2.',p:'La carga cuelga de dos ramales del mismo cable y hay que acortar los dos. Mirá las marcas: el ramal que va a la punta está quieto y el otro sube al doble que la carga. A cambio, cada ramal hace la mitad de la fuerza.',eq:['{2·v_h = r_hd·ω_hd}, con {r_hd} = 0,75 m (Ec. 6.b)','De la carga tiran {2·F_hw} (Ec. 4.b)'],
   v:'ramales',on:['cable_h','polea_hc','polea_hh','headblock','spreader','container'],solo:0,cad:1,r:['r_doble','r_quieto','r_sube'],m:'arriba',s:'h'},
+ {t:'(hoist ropes reeving, Figura 2.f).',
+  h:'Dos de los cuatro cables bajan cruzados, para frenar el balanceo.',p:'El texto no lo nombra: está solo en el dibujo. En los dos cables del lado barco, el ramal que baja y el que sube forman una X antes de la polea del headblock. Cuando la carga se hamaca un ángulo {θ_l}, esa X obliga al cable a correr por la polea, que gira el doble: {2·θ_l}. Cada giro roza, y ese rozamiento le va sacando energía al vaivén. En los dos cables de atrás, que bajan derechos, el balanceo no hace girar la polea y ahí no se frena nada.',
+  eq:['{y_h = Y_t0 − l_h} y {2·v_h = r_hd·ω_hd} quedan igual: el cruce no cambia el largo ni el 2:1'],
+  fig:'El para qué no lo dice la consigna. Sale de dos patentes de grúas pórtico (<a href="https://patents.google.com/patent/US4953721A/en" target="_blank" rel="noopener">US4953721A</a> y <a href="https://patents.google.com/patent/US4949855A/en" target="_blank" rel="noopener">US4949855A</a>); el giro doble lo calculé con la geometría de este modelo. Es un freno chico: suponiendo 2 % de rozamiento por polea, estimo que quita unos 0,06° por vaivén con 20 m de cable. Por eso el balanceo lo corrige el control del carro (Sección 4.2), y este rozamiento no está en tu modelo. En la figura también se ve que los dos cables de cada costado cambian de carril al pasar por el carro: el que entra por adentro sale por afuera, y al revés.',
+  v:'cruce',on:['cable_h','polea_hc','polea_hh','headblock'],solo:[1,3],ten:.6,sway:1,r:['cruz1','cruz3','recto','carr_e','carr_s'],m:'cruce',s:'h'},
  {t:'Se asume mecanismo equivalente (1 tambor con 1 freno de emergencia, 1 reductor, 1 motor con 1 freno) con transmisión rígida y 1 cable de acero equivalente de izaje',
   h:'Lo que está repetido se junta en uno.',p:'Los dos motores, los dos tambores y los cuatro cables se mueven siempre igual. Entonces el modelo usa uno de cada uno con todo sumado: torque, inercia y rigidez. Lo que no se junta es el 2:1, que sigue estando en las ecuaciones.',
   eq:['{k_hwu} = 4 cables × 59,44 = 237,76 kN/mm·m','{K_hw = k_hwu / (2·l_h + L_h0)} (Ec. 5.a): <b id="vk"></b>'],
@@ -406,11 +417,11 @@ const PIEZAS={
  reductor_h:{n:'Reductor de izaje',en:'gearbox',c:1,g:'h',f:'izaje-1',d:'Entran dos motores y salen dos tambores. Es lo que obliga a que todo gire junto.',v:['{i_h} = 22 : 1'],p:()=>[TH.x+1,52,0],z:5},
  tambor_h:{n:'Tambor de izaje',en:'hoist drum',c:2,g:'h',f:'izaje-1',d:'Cada uno enrolla dos de los cuatro cables, en una sola capa.',v:['{r_hd} = 0,75 m','25,5 vueltas para los 60 m de altura'],p:()=>[TH.x,51.7,3.8],z:7},
  freno_e:{n:'Freno de emergencia',en:'emergency brake',c:2,g:'h',f:'izaje-1',d:'Agarra un disco del propio tambor, en el eje lento. Sostiene la carga aunque falle el reductor o el eje del motor.',v:['{T_hEb~Max} = 1100 kN·m el equivalente'],p:()=>[TH.x,51.6,6.05],z:4},
- cable_h:{n:'Cable de izaje',en:'hoist rope',c:4,g:'h',f:'izaje-2',d:'Sale del tambor, da la vuelta en el fondo, pasa por el carro, baja a la carga, vuelve a subir y termina en la punta. Las marcas están pintadas cada 5 m sobre el cable.',v:['28 mm de diámetro, 6x36+IWRC','desplegado: {2·l_h} + 110 m'],p:()=>[S.x-6,45.36,2.7],z:12},
- polea_hf:{n:'Polea del fondo',en:'rear return sheave',c:4,g:'h',f:'izaje-3',d:'Una por cable, en el extremo posterior de la viga principal. Recibe el cable del tambor y lo manda hacia el carro.',v:[],p:()=>[XF,45.9,2.7],z:4},
- polea_hc:{n:'Polea de izaje del carro',en:'trolley hoist sheave',c:8,g:'h',f:'izaje-4',d:'Dos por cable: una dobla el cable hacia abajo y la otra lo recibe de vuelta.',v:['centro a {Y_t0} = +45 m'],p:()=>[S.x-DX-2*RS,45,ZP],z:4},
- polea_hh:{n:'Polea del headblock',en:'headblock sheave',c:4,g:'h',f:'izaje-4',d:'El cable la rodea por abajo. Es la que hace que la carga cuelgue de dos ramales.',v:[],p:()=>[S.xl+DX,S.yl+HB,ZD],z:4},
- ancla_h:{n:'Anclaje en la punta',en:'dead end',c:4,g:'h',f:'izaje-5',d:'Final del cable, fijo en el extremo de la viga móvil. No se mueve nunca.',v:[],p:()=>[XP,YH,2.7],z:4},
+ cable_h:{n:'Cable de izaje',en:'hoist rope',c:4,g:'h',f:'izaje-2',d:'Sale del tambor, da la vuelta en el fondo, pasa por el carro, baja a la carga, vuelve a subir y termina en la punta. Las marcas están pintadas cada 5 m sobre el cable.',v:['28 mm de diámetro, 6x36+IWRC','desplegado: {2·l_h} + 110 m'],p:()=>[S.x-6,45.36,CAB[0].e],z:12},
+ polea_hf:{n:'Polea del fondo',en:'rear return sheave',c:4,g:'h',f:'izaje-3',d:'Una por cable, en el extremo posterior de la viga principal. Recibe el cable del tambor y lo manda hacia el carro.',v:[],p:()=>[XF,45.9,CAB[0].e],z:4},
+ polea_hc:{n:'Polea de izaje del carro',en:'trolley hoist sheave',c:8,g:'h',f:'izaje-4',d:'Dos por cable, una al lado de la otra: una lo dobla hacia abajo y la otra lo recibe de vuelta.',v:['centro a {Y_t0} = +45 m'],p:()=>[S.x-DX,45,CAB[0].e],z:4},
+ polea_hh:{n:'Polea del headblock',en:'headblock sheave',c:4,g:'h',f:'izaje-4',d:'El cable la rodea por abajo. Es la que hace que la carga cuelgue de dos ramales. En las dos del lado barco los ramales llegan cruzados.',v:[],p:()=>[S.xl+DX,S.yl+HB,CAB[1].h],z:4},
+ ancla_h:{n:'Anclaje en la punta',en:'dead end',c:4,g:'h',f:'izaje-5',d:'Final del cable, fijo en el extremo de la viga móvil. No se mueve nunca.',v:[],p:()=>[XP,YH,CAB[0].s],z:4},
  headblock:{n:'Headblock',en:'headblock',c:1,g:'c',f:'carga-1',d:'Travesaño con las cuatro poleas donde se cuelga la carga.',v:['con el spreader: {M_s} = 15 t'],p:()=>[S.xl,S.yl+1.4,2.9],z:7},
  spreader:{n:'Spreader',en:'spreader',c:1,g:'c',f:'carga-1',d:'Marco que agarra el container por las cuatro esquinas con los twistlocks. La altura {y_h} se mide en su base.',v:['{y_h} entre −20 y +40 m'],p:()=>[S.xl,S.yl+.4,5.6],z:8},
  container:{n:'Container',en:'container',c:1,g:'c',f:'carga-1',d:'Entre 2 t vacío y 50 t lleno.',v:['alto 2,59 m, ancho 2,44 m'],p:()=>[S.xl,S.yl-1.3,6.1],z:9},
@@ -425,13 +436,13 @@ const PIEZAS={
  fin_t:{n:'Fines de carrera del carro',en:'limit switches',c:4,g:'s',f:'sensores-2',d:'Fijos en la viga, dos por extremo: el normal y, 0,50 m más afuera, el de emergencia.',v:['normales: −30 y +50 m','de emergencia: −30,5 y +50,5 m'],p:()=>[53.4,44.5,4.5],z:4},
  fin_h:{n:'Fin de carrera rotativo',en:'rotary limit switch',c:2,g:'s',f:'sensores-2',d:'Montado en el eje del tambor: convierte vueltas en altura.',v:[],p:()=>[TH.x,51.2,7.05],z:3},
  os:{n:'Detector de sobrevelocidad',en:'overspeed switch',c:3,g:'s',f:'sensores-3',d:'En los ejes de los tambores. Salta al 115 % de la velocidad máxima.',v:['88 rpm en cualquiera de los tambores'],p:()=>[TH.x,51.2,7.35],z:3},
- celda:{n:'Celda de carga',en:'load cell',c:1,g:'s',f:'sensores-4',d:'En el eje de una polea del headblock. Mide {F_hw}.',v:[],p:()=>[S.xl+DX,S.yl+HB,ZD+.3],z:3},
+ celda:{n:'Celda de carga',en:'load cell',c:1,g:'s',f:'sensores-4',d:'En el eje de una polea del headblock. Mide {F_hw}.',v:[],p:()=>[S.xl+DX,S.yl+HB,CAB[1].h+.3],z:3},
  camara:{n:'Cámara de balanceo',en:'sway camera',c:1,g:'s',f:'sensores-5',d:'En el carro, mirando hacia abajo.',v:[],p:()=>[S.x,44.7,0],z:4},
  emisor:{n:'Emisor infrarrojo',en:'IR beacon',c:1,g:'s',f:'sensores-5',d:'La luz que sigue la cámara, arriba del headblock.',v:[],p:()=>[S.xl,S.yl+1.7,0],z:4},
  lidar:{n:'LIDAR',en:'laser scanner',c:1,g:'s',f:'sensores-6',d:'En el carro, 3 m por delante del spreader. Mide hacia abajo.',v:[],p:()=>[S.x+3,44.4,0],z:5},
  desvio:{n:'Polea de desvío',en:'deflector sheave',c:2,g:'f',d:'Baja el cable de carro desde la casa de máquinas hasta la altura de la viga. Figura 2.e.',v:[],p:()=>[4,46.35,3.3],z:4},
  tensor:{n:'Tensor del cable de carro',en:'rope tensioner',c:2,g:'f',d:'Tensa la polea del fondo para que el lazo no se afloje. Es lo que hace razonable la hipótesis de “siempre tensado”. Figura 2.e.',v:[],p:()=>[-37.2,45.45,3.3],z:4},
- tls:{n:'Sistema TLS',en:'trim, list, skew',c:4,g:'f',d:'Corre un poco cada polea del fondo: alarga un cable respecto de los otros y así inclina o gira la carga. En el modelo de la consigna no existe. Figura 2.f.',v:[],p:()=>[-36.4,45.9,2.7],z:4},
+ tls:{n:'Sistema TLS',en:'trim, list, skew',c:4,g:'f',d:'Corre un poco cada polea del fondo: alarga un cable respecto de los otros y así inclina o gira la carga. En el modelo de la consigna no existe. Figura 2.f.',v:[],p:()=>[-36.4,45.9,CAB[0].e],z:4},
  rodillo:{n:'Rodillos guía',en:'guide rollers',c:4,g:'f',d:'Sostienen los cables de izaje donde entran y salen del carro. Figura 2.f.',v:[],p:()=>[S.x+2.9,45.2,2.4],z:4},
  boom:{n:'Tambor de la viga móvil',en:'boom hoist',c:1,g:'f',d:'El tercer mecanismo que se ve en la Figura 2.b y el texto no nombra. Sus cables suben al tope del pórtico y levantan la viga móvil. No trabaja durante el ciclo y no entra en el modelo.',v:[],p:()=>[-5.4,51,-1],z:7}
 };
@@ -661,22 +672,22 @@ caja(real,'reductor_t',[2.9,1.9,.85],[x+.7,49.3,3.45],Kc.red);caja(real,'reducto
 freno(real,'freno_t',xm,ym,4.25,.34,Kc.freno,fm);cil(real,'freno_t',.06,.9,[xm,ym,4.25],Kc.osc);motor(real,'motor_t',xm,ym,4.62,1,.38,1.35);}
 
 /* --- Poleas fijas y anclajes --- */
-const lanes=[[-DX,ZP],[DX,ZD],[-DX,-ZP],[DX,-ZD]];             /* [adelante/atrás, costado]: una esquina por cable */
-for(const[,z]of lanes){polea(real,'polea_hf',RF,XF,YH+RF,z,()=>-2*S.y/RF);caja(real,'ancla_h',[.55,.5,.34],[XP+.2,YH,z],Kc.freno)}
+for(const c of CAB){polea(real,'polea_hf',RF,XF,YH+RF,c.e,()=>-2*S.y/RF);caja(real,'ancla_h',[.55,.5,.34],[XP+.2,YH,c.s],Kc.freno)}
 caja(real,'ancla_h',[.4,.5,7.9],[XP+.62,YH-.1,0],Kc.movil);
 const fx=r=>()=>S.x/r;
 for(const s of[-1,1]){polea(real,'polea_t',RT,XP+.9,YA-RT,s*ZT,fx(RT));polea(real,'polea_t',RT,XF-.9,YA-RT,s*ZT,fx(RT));polea(real,'desvio',.3,4,YA+.3,s*ZT,()=>-S.x/.3);caja(real,'desvio',[.2,2.2,.2],[4,45.3,s*3.75],Kc.movil)}
 
 /* --- Carro --- */
 const gc=grupo(esc),gcR=grupo(gc),gcE=grupo(gc),kc=Kc.carro;
-for(const s of[-1,1]){caja(gc,'carro',[.4,.42,8.9],[s*2.85,44.74,0],kc);caja(gc,'carro',[6.1,.5,.4],[0,44.95,s*3.95],kc);for(const z of[1.72,3.05])caja(gc,'carro',[5.7,.3,.16],[0,44.8,s*z],kc);
+for(const s of[-1,1]){caja(gc,'carro',[.4,.42,8.9],[s*2.85,44.74,0],kc);caja(gc,'carro',[6.1,.5,.4],[0,44.95,s*3.95],kc);for(const z of[1.38,3.05])caja(gc,'carro',[5.7,.3,.16],[0,44.8,s*z],kc);
  for(const z of[-4.5,4.5])polea(gc,'rueda',.32,s*2.4,44.64,z,()=>-S.x/.32,Kc.osc);for(const z of[-ZT,ZT])caja(gcR,'punta_t',[.35,.42,.42],[s*(AC+.02),YA-2*RT,z],Kc.freno)}
 caja(gc,'carro',[2.4,.25,2.2],[-4,44.7,0],kc);caja(gc,'cabina',[2.3,2.2,2.2],[-4.7,43.3,0],'#cfe6ea');caja(gc,'cabina',[.06,1.2,1.8],[-3.52,43.4,0],Kc.osc);
-for(const[d,z]of lanes){polea(gcR,'polea_hc',RS,d-2*RS,C.Yt0,z,()=>(2*S.y+S.x)/RS);polea(gcR,'polea_hc',RS,d+2*RS,C.Yt0,z,()=>S.x/RS)}
+for(const c of CAB){polea(gcR,'polea_hc',RS,c.d,C.Yt0,c.e,()=>(2*S.y+S.x)/RS);polea(gcR,'polea_hc',RS,c.d,C.Yt0,c.s,()=>S.x/RS)}
 /* --- Carga --- */
 const gl=grupo(esc),glR=grupo(gl),glE=grupo(gl),gm=grupo(esc);
 caja(glR,'headblock',[2.7,.3,6.2],[0,1.2,0],Kc.head);for(const s of[-1,1])caja(glR,'headblock',[.3,.6,.3],[0,.85,s*2],Kc.head);
-for(const[d,z]of lanes){polea(glR,'polea_hh',RS,d,HB,z,()=>-(S.x+S.yl)/RS);for(const k of[-.2,.2])caja(glR,'headblock',[.24,.75,.05],[d,1.68,z+k],Kc.head)}
+/* con ramales cruzados la polea gira además 2·θ al hamacarse la carga; con ramales derechos, nada */
+for(const c of CAB){polea(glR,'polea_hh',RS,c.d,HB,c.h,()=>(c.g>0?2*S.th:0)-c.g*(S.x+C.Yt0-(C.Yt0-S.yl)/Math.cos(S.th))/RS);for(const k of[-.2,.2])caja(glR,'headblock',[.24,.75,.05],[c.d,1.68,c.h+k],Kc.head)}
 caja(gl,'spreader',[1,.45,11.6],[0,.38,0],Kc.spr);for(const s of[-1,1]){caja(gl,'spreader',[2.44,.4,.4],[0,.22,s*5.9],Kc.spr);for(const k of[-1,1])caja(gl,'spreader',[.2,.34,.2],[k*1.1,-.02,s*5.95],Kc.freno)}
 caja(gl,'container',[C.Wc,C.Hc,12.19],[0,-C.Hc/2,0],Kc.cont);for(let k=-9;k<=9;k++)for(const s of[-1,1])caja(gl,'container',[.05,C.Hc-.4,.22],[s*1.23,-C.Hc/2,k*.62],'#7da39d');
 pon(gm,'masa',new T.SphereGeometry(.85,28,18),'#ff7a2f',Mx());
@@ -697,14 +708,14 @@ polea(glE,'eq_h',RS,0,HB,0,()=>-(S.x+S.yl)/RS);barra(glE,'eq_h',[0,HB,0],[0,.3,0
 const sc=grupo(sens),sl=grupo(sens),ys=Kc.sen;
 for(const s of[-1,1]){cil(sens,'encoder',.16,.34,[TH.x+1.95,50.55,s*3.56],ys);cil(sens,'fin_h',.24,.24,[TH.x,TH.y,s*7.15],ys);cil(sens,'os',.3,.12,[TH.x,TH.y,s*7.42],'#ffb52e');for(const x of[-30,-30.5,50,50.5]){const q=x<0?x-AC:x+AC;caja(sens,'fin_t',[.16,.5,.3],[q,44.55,s*3.95],Math.abs(x%1)?'#ff6a5c':ys)}}
 cil(sens,'encoder',.13,.3,[TT.x+1.5,49.3,6.24],ys);cil(sens,'os',.26,.14,[TT.x,TT.y,-3.45],'#ffb52e');
-cil(sl,'celda',.17,.5,[DX,HB,ZD],ys);caja(sl,'emisor',[.4,.3,.4],[0,1.55,0],ys);caja(sc,'camara',[.45,.45,.45],[0,44.55,0],ys);caja(sc,'lidar',[.5,.5,.5],[3,44.35,0],ys);
+cil(sl,'celda',.17,.5,[DX,HB,CAB[1].h],ys);caja(sl,'emisor',[.4,.3,.4],[0,1.55,0],ys);caja(sc,'camara',[.45,.45,.45],[0,44.55,0],ys);caja(sc,'lidar',[.5,.5,.5],[3,44.35,0],ys);
 const rayo=(id,c)=>{const g=new T.BufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute(6,3));const l=new T.Line(g,new T.LineBasicMaterial({color:c}));l.frustumCulled=false;sens.add(l);return(a,b)=>{g.attributes.position.array.set([...a,...b]);g.attributes.position.needsUpdate=true}};
 const rLid=rayo('lidar','#ffe45c'),rCam=rayo('camara','#ffe45c');
 const huella=[],gH=new T.BufferGeometry();gH.setAttribute('position',new T.Float32BufferAttribute(3*400,3));const lH=new T.Points(gH,new T.PointsMaterial({color:'#ffe45c',size:4,sizeAttenuation:false}));lH.frustumCulled=false;sens.add(lH);
 
 /* --- Piezas que solo aparecen en las figuras --- */
-const xc=grupo(extra);for(const[,z]of lanes)barra(extra,'tls',[XF-.1,YH+RF,z],[XF-1.7,YH+RF,z],.13,Kc.extra,14);
-for(const s of[-1,1]){barra(extra,'tensor',[XF-.9,YA-RT,s*ZT],[XF-2.7,YA-RT,s*ZT],.16,Kc.extra,14);for(const k of[-1,1])cil(xc,'rodillo',.12,1.3,[k*2.85,YH-.14,s*2.42],Kc.extra)}
+const xc=grupo(extra);for(const{e}of CAB)barra(extra,'tls',[XF-.1,YH+RF,e],[XF-1.7,YH+RF,e],.13,Kc.extra,14);
+for(const s of[-1,1]){barra(extra,'tensor',[XF-.9,YA-RT,s*ZT],[XF-2.7,YA-RT,s*ZT],.16,Kc.extra,14);for(const k of[-1,1])cil(xc,'rodillo',.12,1.6,[k*2.85,YH-.14,s*2.25],Kc.extra)}
 {const g=grupo(extra,-5.4,50.5,0);bridas(g,'boom',.5,-2.6,.6,Kc.extra);caja(extra,'boom',[1.9,1.6,.8],[-5.4,50.3,1.3],Kc.red);motor(extra,'boom',-4.9,50.3,1.9,1,.38,1.3);for(const z of[-2,-.6])barra(extra,'boom',[-5,50.8,z],[-1.2,61.4,z+.9],.05,Kc.extra,6)}
 cerrar();
 
@@ -723,17 +734,17 @@ class Cable{
    vertexShader:'attribute vec3 nr;attribute float s,sg;uniform float uPx,uW,uR;uniform vec3 uC[4];uniform float uE[4];varying vec3 vN,vC;varying float vS,vE;void main(){int i=int(sg+.5);vC=uC[i];vE=uE[i];vec4 c=modelViewMatrix*vec4(position,1.);float r=max(uR,-c.z*uPx*uW*(.55+.45*vE));vN=normalMatrix*nr;vS=s;gl_Position=projectionMatrix*modelViewMatrix*vec4(position+nr*r,1.);}',
    fragmentShader:'uniform vec3 uB;varying vec3 vN,vC;varying float vS,vE;void main(){float l=.8+.28*max(0.,dot(normalize(vN),normalize(vec3(-.25,.8,.55))));float k=fract(vS/5.);vec3 c=mix(vC*l,vec3(.02,.1,.12),step(k,.14));gl_FragColor=vec4(mix(uB,c,vE),1.);}'});
   this.m=new T.Mesh(g,m);this.m.frustumCulled=false;esc.add(this.m)}
- poner(P,z0,z1){const n=Math.min(P.length,this.N),K=this.K,a=this.p.array,b=this.n.array,s=this.s.array,q=this.k.array,L=P[P.length-1].s;this.P=P;P.forEach((p,i)=>p.z=i?z1:z0);
+ poner(P,z0,z1){const n=Math.min(P.length,this.N),K=this.K,a=this.p.array,b=this.n.array,s=this.s.array,q=this.k.array,L=P[P.length-1].s;this.P=P;P.forEach((p,i)=>p.z=i?z1??p.z:z0);
   for(let i=0;i<n;i++){const A=P[Math.max(0,i-1)],B=P[Math.min(n-1,i+1)],p=P[i];let tx=B.x-A.x,ty=B.y-A.y,tz=B.z-A.z,l=Math.hypot(tx,ty,tz)||1;tx/=l;ty/=l;tz/=l;const h=Math.hypot(tx,ty)||1,ux=-ty/h,uy=tx/h,vx=-tz*uy,vy=tz*ux,vz=tx*uy-ty*ux;
    for(let j=0;j<K;j++){const f=j/K*TAU,c=Math.cos(f),d=Math.sin(f),o=(i*K+j)*3;a[o]=p.x;a[o+1]=p.y;a[o+2]=p.z;b[o]=c*ux+d*vx;b[o+1]=c*uy+d*vy;b[o+2]=d*vz;s[i*K+j]=L-p.s;q[i*K+j]=p.g}}
   this.g.setDrawRange(0,(n-1)*K*6);for(const x of[this.p,this.n,this.s,this.k])x.needsUpdate=true}
 }
 const colH=['#d17a34','#ff9a4a','#ffd9ae','#ff6338'],colT=['#6fcbff','#a8e4ff','#3f97e3','#2f6fc4'];
-const cabH=lanes.map(()=>new Cable('cable_h',colH,2)),cabT=[-1,-1,1,1].map(()=>new Cable('cable_t',colT,2)),eH=new Cable('cable_eh',colH,3),eT=[0,0].map(()=>new Cable('cable_et',colT,2.8));
+const cabH=CAB.map(()=>new Cable('cable_h',colH,2)),cabT=[-1,-1,1,1].map(()=>new Cable('cable_t',colT,2)),eH=new Cable('cable_eh',colH,3),eT=[0,0].map(()=>new Cable('cable_et',colT,2.8));
 const todos=[...cabH,...cabT,eH,...eT],mez=(a,b,k)=>a+(b-a)*k;
 function cables(){
  const k=S.m,v=k<.98,h=nH(),p=nP(),f=nF();
- if(v){lanes.forEach(([d,z],i)=>{const e=i%2?Math.sign(z)*(1.75+.07*h):Math.sign(z)*(5.75-.07*h);cabH[i].poner(cIzaje(S.x,S.xl,S.yl,d*(1-k),S.fl),mez(e,-.78+.055*h,k),mez(z,0,k))});
+ if(v){CAB.forEach((c,i)=>{const e=Math.sign(c.e)*(i%2?1.75+.07*h:5.75-.07*h);cabH[i].poner(cIzaje(S.x,S.xl,S.yl,c.d*(1-k),S.fl,k<.5&&c,k),mez(e,-.78+.055*h,k),k<.5?null:0)});
   const P=cPunta(S.x),F=cFondo(S.x);[-1,1].forEach((s,i)=>{cabT[2*i].poner(P.map(q=>({...q})),mez(s*(2.45-.062*p),2.18-.055*p,k),mez(s*ZT,1.3,k));cabT[2*i+1].poner(F.map(q=>({...q})),mez(s*(.25+.062*f),.42+.055*f,k),mez(s*ZT,1.3,k))})}
  else{eH.poner(cIzaje(S.x,S.xl,S.yl,0,S.fl),-.78+.055*h,0);eT[0].poner(cPunta(S.x),2.18-.055*p,1.3);eT[1].poner(cFondo(S.x),.42+.055*f,1.3)}
  for(const c of[...cabH,...cabT])c.m.visible=v;for(const c of[eH,...eT])c.m.visible=!v;
@@ -741,9 +752,9 @@ function cables(){
 
 /* --- Rótulos: [texto, punto, pieza, hacia dónde ponerlo (opcional)] --- */
 const enCable=(c,i,u)=>{const a=c.P[i],b=c.P[i+1];return a&&b?[mez(a.x,b.x,u),mez(a.y,b.y,u),mez(a.z,b.z,u)]:[0,45,0]};
-/* Punto del ramal que cuelga a la altura y, de un lado (-1) o del otro (+1); sirve también cuando está flojo */
-const enRamal=(c,l,u,dx,z)=>{const y=mez(45,S.yl,u);let b=null;if(S.fl>.02)for(const p of c.P)if(p.g===2&&(p.x-(S.x+S.xl)/2-dx)*l>0&&(!b||Math.abs(p.y-y)<Math.abs(b.y-y)))b=p;return b?[b.x,b.y,b.z]:[S.x+dx+l*RS,y,z]};
-const hx=()=>TH.x+1.95,ROT={
+/* Punto del ramal que baja (sube=0) o del que sube (sube=1), a una fracción u de la altura; sirve también cuando está flojo */
+const enRamal=(c,sube,u)=>{const y=mez(45,S.yl+HB,u);for(let i=1;i<c.P.length;i++){const a=c.P[i-1],b=c.P[i];if(b.g===2&&(b.y>a.y)==sube&&(a.y-y)*(b.y-y)<=0){const v=(y-a.y)/(b.y-a.y||1);return[mez(a.x,b.x,v),y,mez(a.z,b.z,v)]}}return[S.x,45,0]};
+const enCruce=i=>[S.x+CAB[i].d+(S.xl-S.x)/2,(45+S.yl+HB)/2,CAB[i].h],hx=()=>TH.x+1.95,ROT={
  casa:['Casa de máquinas: acá están los motores',()=>[-11.5,50.6,7.8],'casa'],viga_p:['Viga principal, fija',()=>[-29,43,5],'viga_p'],viga_m:['Viga móvil, se levanta',()=>[35,43,5],'viga_m'],bisagra:['Bisagra',()=>[1.4,43.1,5.2],'viga_m'],
  portico:['Pórtico',()=>[-24,26,9.8],'portico'],ruedas_p:['Ruedas sobre rieles de muelle',()=>[-24,.6,11],'portico'],testera:['Viga testera',()=>[0,4.6,9.6],'testera'],
  carro:['Carro',()=>[S.x,45.1,4.2],'carro'],ruedas:['Rueda libre, son 4',()=>[S.x+2.4,44.6,4.75],'rueda'],riel:['Riel',()=>[S.x-6,44.3,4.6],'viga_p'],carga:['Carga',()=>[S.xl,S.yl-1.4,6.1],'container'],
@@ -752,23 +763,24 @@ const hx=()=>TH.x+1.95,ROT={
  ram_p:['Ramal de la punta: lo lleva al barco',()=>[S.x+6.2,44.85,ZT],'cable_t'],ram_f:['Ramal del fondo: lo trae al muelle',()=>[S.x-6.2,44.85,ZT],'cable_t'],ata_p:['Atado adelante',()=>[S.x+AC,44.9,-ZT],'punta_t'],ata_f:['Atado atrás',()=>[S.x-AC,44.9,-ZT],'punta_t'],
  mh1:['Motor 1',()=>[hx(),51,2.6],'motor_h',[-1,.7]],mh2:['Motor 2',()=>[hx(),51,-2.6],'motor_h',[1,.5]],fh1:['Freno 1',()=>[hx(),51,1.12],'freno_h',[.3,1]],fh2:['Freno 2',()=>[hx(),51,-1.12],'freno_h',[.4,1]],reductor_h:['Reductor 22 : 1',()=>[TH.x+.4,52,0],'reductor_h',[0,-1]],
  th1:['Tambor 1',()=>[TH.x,51.7,3.8],'tambor_h',[-.2,-1]],th2:['Tambor 2',()=>[TH.x,51.7,-3.8],'tambor_h',[-.2,-1]],fe1:['Freno de emergencia 1',()=>[TH.x,51.95,6.12],'freno_e',[-1,-.4]],fe2:['Freno de emergencia 2',()=>[TH.x,51.95,-6.12],'freno_e',[1,-.5]],
- tambor_h:['Tambores de izaje',()=>[TH.x,51.7,3.8],'tambor_h'],fondo_h:['Poleas de reenvío del fondo, una por cable',()=>[XF,46.3,ZP],'polea_hf'],sale:['Sale hacia atrás',()=>enCable(cabH[0],0,.55),'cable_h'],tamb_dos:[()=>S.vx>.05?'Enrolla el ramal de la punta y suelta el del fondo':S.vx<-.05?'Enrolla el ramal del fondo y suelta el de la punta':'Tambor de carro, quieto',()=>[-10.2,50.1,0],'tambor_t'],
- cab1:['Cable 1',()=>[S.xl-DX,S.yl+HB,ZP],'cable_h'],cab2:['Cable 2',()=>[S.xl+DX,S.yl+HB,ZD],'cable_h'],cab3:['Cable 3',()=>[S.xl-DX,S.yl+HB,-ZP],'cable_h'],cab4:['Cable 4',()=>[S.xl+DX,S.yl+HB,-ZD],'cable_h'],headblock:['Headblock',()=>[S.xl,S.yl+1.25,3],'headblock',[-1,-.5]],
- baja:['Ramal que baja',()=>[S.x-DX-RS,mez(45,S.yl,.42),ZP],'cable_h',[-1,-.1]],sube:['Ramal que sube',()=>[S.x-DX+RS,mez(45,S.yl,.6),ZP],'cable_h',[1,.1]],pol_e:['Polea de entrada',()=>[S.x-DX-2*RS,45.1,ZP],'polea_hc',[-1,-.8]],pol_s:['Polea de salida',()=>[S.x-DX+2*RS,45.1,ZP],'polea_hc',[1,-.8]],pol_h1:['Polea del headblock',()=>[S.xl-DX,S.yl+HB-.1,ZP],'polea_hh',[-1,.6]],pol_hh:['Polea del headblock',()=>[S.xl+DX,S.yl+HB-.1,ZD],'polea_hh',[1,.2]],
- ancla:['Anclaje: el cable termina acá',()=>[XP,YH,ZP],'ancla_h'],crece:[()=>`Atrás: ${fmt(S.x-XF)} m`,()=>[(S.x+XF)/2,YH,ZP],'cable_h'],achica:[()=>`Adelante: ${fmt(XP-S.x)} m`,()=>[(S.x+XP)/2,YH,ZP],'cable_h'],
- r_doble:['Va al tambor: se mueve a {2·v_h}',()=>[S.x-DX-RS,mez(45,S.yl,.36),ZP],'cable_h',[-1,0]],r_quieto:['Va a la punta: está quieto',()=>[S.x-DX+RS,mez(45,S.yl,.66),ZP],'cable_h',[1,0]],r_sube:['La carga se mueve a {v_h}',()=>[S.xl+1.2,S.yl-1.3,5],'container',[1,.6]],
+ tambor_h:['Tambores de izaje',()=>[TH.x,51.7,3.8],'tambor_h'],fondo_h:['Poleas de reenvío del fondo, una por cable',()=>[XF,46.3,CAB[0].e],'polea_hf'],sale:['Sale hacia atrás',()=>enCable(cabH[0],0,.55),'cable_h'],tamb_dos:[()=>S.vx>.05?'Enrolla el ramal de la punta y suelta el del fondo':S.vx<-.05?'Enrolla el ramal del fondo y suelta el de la punta':'Tambor de carro, quieto',()=>[-10.2,50.1,0],'tambor_t'],
+ cab1:['Cable 1',()=>[S.xl-DX,S.yl+HB,CAB[0].h],'cable_h'],cab2:['Cable 2',()=>[S.xl+DX,S.yl+HB,CAB[1].h],'cable_h'],cab3:['Cable 3',()=>[S.xl-DX,S.yl+HB,CAB[2].h],'cable_h'],cab4:['Cable 4',()=>[S.xl+DX,S.yl+HB,CAB[3].h],'cable_h'],headblock:['Headblock',()=>[S.xl,S.yl+1.25,3],'headblock',[-1,-.5]],
+ baja:['Ramal que baja',()=>enRamal(cabH[0],0,.42),'cable_h',[1,.1]],sube:['Ramal que sube',()=>enRamal(cabH[0],1,.6),'cable_h',[-1,-.1]],pol_e:['Polea de entrada',()=>[S.x-DX,45.1,CAB[0].e+.1],'polea_hc',[1,-.3]],pol_s:['Polea de salida',()=>[S.x-DX,45.3,CAB[0].s+.1],'polea_hc',[-1,-.8]],pol_h1:['Polea del headblock',()=>[S.xl-DX,S.yl+HB-.1,CAB[0].h],'polea_hh',[-1,.6]],pol_hh:['Polea del headblock',()=>[S.xl+DX,S.yl+HB-.1,CAB[1].h],'polea_hh',[1,.2]],
+ ancla:['Anclaje: el cable termina acá',()=>[XP,YH,CAB[0].s],'ancla_h'],crece:[()=>`Atrás: ${fmt(S.x-XF)} m`,()=>[(S.x+XF)/2,YH,CAB[0].e],'cable_h'],achica:[()=>`Adelante: ${fmt(XP-S.x)} m`,()=>[(S.x+XP)/2,YH,CAB[0].s],'cable_h'],
+ cruz1:['Acá se cruzan',()=>enCruce(1),'polea_hh',[1,.1]],cruz3:['Acá también, del otro lado',()=>enCruce(3),'polea_hh',[1,-.6]],recto:['Este baja derecho',()=>enRamal(cabH[0],1,.55),'cable_h',[-1,.1]],carr_e:['Entra por adentro',()=>[S.x+DX-.35,45.35,CAB[1].e],'polea_hc',[-.6,-1]],carr_s:['Sale por afuera',()=>[S.x+DX+1.3,YH,CAB[1].s],'cable_h',[1,-.8]],
+ r_doble:['Va al tambor: se mueve a {2·v_h}',()=>enRamal(cabH[0],0,.36),'cable_h',[1,0]],r_quieto:['Va a la punta: está quieto',()=>enRamal(cabH[0],1,.66),'cable_h',[-1,0]],r_sube:['La carga se mueve a {v_h}',()=>[S.xl+1.2,S.yl-1.3,5],'container',[1,.6]],
  e_tm:['Motor: {T_tm}, {ω_tm}',()=>[-8.7,49.7,-2.2],'eq_t',[.4,-1]],e_td:['Tambor: {r_td}, recogió {x_td}',()=>[-10.2,50.1,1.3],'eq_t',[-.6,-1]],e_ftw:['Cable: {F_tw}, {K_tw}, {b_tw}',()=>[S.x+12,44.85,1.3],'cable_et'],e_mt:['Carro: {M_t}, {x_t}',()=>[S.x,45,4],'carro'],
  e_hm:['Motor: {T_hm}, {ω_hm}',()=>[hx(),51.1,-4.2],'eq_h',[1,-.3]],e_hb:['Freno: {T_hb}',()=>[hx(),51,-2.8],'eq_h',[.8,1]],e_ih:['Reductor: {i_h} = 22',()=>[TH.x+1,51.8,-1.9],'eq_h',[.3,-1]],e_hd:['Tambor: {r_hd}, {ω_hd}',()=>[TH.x,51.7,0],'eq_h',[-.5,-1]],e_heb:['Freno de emergencia: {T_hEb}',()=>[TH.x,51.8,1.25],'eq_h',[-1,.1]],e_fhw:['Cable: {F_hw}, {K_hw}, {b_hw}',()=>[S.x-RS,mez(45,S.yl,.5),0],'cable_eh',[-1,0]],e_ml:['Carga: {m_l}',()=>[S.xl,S.yl,.8],'masa',[1,.3]],
- estado:[()=>S.fl>.02?`Cable flojo: sobran ${fmt(S.fl,2)} m por ramal`:'Cable tenso',()=>enRamal(eH,1,.45,0,0),'cable_eh',[.25,-1]],estado4:[()=>S.fl>.02?'Cables flojos: todo el peso va al piso':'Cables tensos: sostienen todo el peso',()=>enRamal(cabH[0],-1,.5,-DX,ZP),'cable_h',[-1,-.2]],
+ estado:[()=>S.fl>.02?`Cable flojo: sobran ${fmt(S.fl,2)} m por ramal`:'Cable tenso',()=>enRamal(eH,1,.45),'cable_eh',[.25,-1]],estado4:[()=>S.fl>.02?'Cables flojos: todo el peso va al piso':'Cables tensos: sostienen todo el peso',()=>enRamal(cabH[0],1,.5),'cable_h',[-1,-.2]],
  spreader:['Spreader',()=>[S.xl,S.yl+.5,4.6],'spreader',[-1,.1]],twist:['Twistlock, en las 4 esquinas',()=>[S.xl+1.1,S.yl,5.95],'spreader',[-1,.7]],container:['Container',()=>[S.xl+1.2,S.yl-1.6,3],'container',[1,.6]],masa:['Acá se concentra la masa {m_l}',()=>[S.xl,S.yl+.6,.6],'masa',[1,-.6]],
  ang:[()=>mt('{θ_l} = ')+sig(S.th*180/Math.PI)+'°',()=>[(S.x+S.xl)/2,(45+S.yl)/2,2.7],'cable_h',[1,0]],peso:['Peso {m_l·g}, siempre',()=>[S.xl+1.2,S.yl-1.3,4],'container',[1,-.2]],reac:[()=>S.fl>.001?'Reacción del piso: sostiene la carga':'Sin contacto: el piso no hace fuerza',()=>[S.xl+1.2,Math.max(0,piso(S.x)),6],'container',[1,.6]],
  enc_t:['Encoder del motor de carro',()=>[-8.7,49.3,6.4],'encoder'],enc_h1:['Encoder del motor 1',()=>[hx(),50.6,3.7],'encoder'],enc_h2:['Encoder del motor 2',()=>[hx(),50.6,-3.7],'encoder'],
  fin_m:['Muelle: −30 m y emergencia a −30,5',()=>[-33.3,44.7,3.95],'fin_t'],fin_b:['Barco: +50 m y emergencia a +50,5',()=>[53.3,44.7,3.95],'fin_t'],fin_h:['Izaje: rotativo en el eje del tambor',()=>[TH.x,51.2,7.2],'fin_h'],
- os_t:['Sobrevelocidad del carro',()=>[TT.x,49.7,-3.5],'os'],os_h:['Sobrevelocidad del izaje',()=>[TH.x,51.2,7.5],'os'],celda:['Celda de carga: mide {F_hw}',()=>[S.xl+DX,S.yl+HB,ZD+.3],'celda',[-1,.5]],camara:['Cámara, en el carro',()=>[S.x,44.5,.2],'camara',[1,-.8]],emisor:['Emisor infrarrojo, en el headblock',()=>[S.xl,S.yl+1.6,.2],'emisor',[1,.6]],lidar:['LIDAR, 3 m adelante',()=>[S.x+3,44.4,.2],'lidar'],lidar_d:[()=>`Mide ${fmt(44.35-perfil(S.x+3))} m`,()=>[S.x+3,mez(44.35,perfil(S.x+3),.6),0],'lidar',[1,0]]
+ os_t:['Sobrevelocidad del carro',()=>[TT.x,49.7,-3.5],'os'],os_h:['Sobrevelocidad del izaje',()=>[TH.x,51.2,7.5],'os'],celda:['Celda de carga: mide {F_hw}',()=>[S.xl+DX,S.yl+HB,CAB[1].h+.3],'celda',[-1,.5]],camara:['Cámara, en el carro',()=>[S.x,44.5,.2],'camara',[1,-.8]],emisor:['Emisor infrarrojo, en el headblock',()=>[S.xl,S.yl+1.6,.2],'emisor',[1,.6]],lidar:['LIDAR, 3 m adelante',()=>[S.x+3,44.4,.2],'lidar'],lidar_d:[()=>`Mide ${fmt(44.35-perfil(S.x+3))} m`,()=>[S.x+3,mez(44.35,perfil(S.x+3),.6),0],'lidar',[1,0]]
 };
 const COT={
  Yt0:['{Y_t0} = 45 m, fija',()=>[-40,0,9],()=>[-40,45,9]],xt:[()=>mt('{x_t} = ')+sig(S.x)+' m',()=>[0,40.6,5.2],()=>[S.x,40.6,5.2]],yh:[()=>mt('{y_h} = ')+sig(S.y)+' m',()=>[S.x+4,0,6.2],()=>[S.x+4,S.y,6.2]],
- lh:[()=>mt('{l_h} = ')+fmt(45-S.y)+' m',()=>[S.x-4.4,45,ZP],()=>[S.x-4.4,S.y,ZP]],lh2:[()=>'Soltó el tambor: '+mt('{l_h} = ')+fmt(45-S.y,2)+' m',()=>[S.x+8,45,0],()=>[S.x+8,S.y,0],.74],l:[()=>'Distancia real: '+mt('{l} = ')+fmt(45-S.yl,2)+' m',()=>[S.x-8,45,0],()=>[S.x-8,S.yl,0],.6]
+ lh:[()=>mt('{l_h} = ')+fmt(45-S.y)+' m',()=>[S.x-4.4,45,CAB[0].e],()=>[S.x-4.4,S.y,CAB[0].e]],lh2:[()=>'Soltó el tambor: '+mt('{l_h} = ')+fmt(45-S.y,2)+' m',()=>[S.x+8,45,0],()=>[S.x+8,S.y,0],.74],l:[()=>'Distancia real: '+mt('{l} = ')+fmt(45-S.yl,2)+' m',()=>[S.x-8,45,0],()=>[S.x-8,S.yl,0],.6]
 };
 let rots=[],cots=[],nombres=true;const svg=$('#guias'),NS='http://www.w3.org/2000/svg',cr=(t,c)=>{const e=document.createElementNS(NS,t);if(c)e.setAttribute('class',c);svg.append(e);return e};
 function rotulos(p){
@@ -817,8 +829,9 @@ let cuadros=0,verExtra=false,sobre=null;
 function foco(){
  const on=ficha?[ficha]:paso.on;for(const i in parte)parte[i].o=!on||on.includes(i)?0:i==='suelo'?.45:.8;
  if(on)parte.desvio.o=on.includes('cable_t')||on.includes('desvio')?0:.8;if(paso.E&&!ficha)for(const i of['headblock','spreader','container'])if(!on.includes(i))parte[i].o=.72;
- const tapa=ficha?!['portico','testera','viga_p','viga_m'].includes(ficha):V[paso.v].oc;for(const m of parte.portico.m)m.visible=!tapa;
- todos.forEach((c,i)=>{const b=!on||on.includes(c.id),iz=c.id==='cable_h'&&!ficha;c.solo=iz&&i===paso.solo;c.o=!b||(iz&&paso.solo!=null&&!c.solo)?[.18,.18,.18,.18]:iz&&paso.sh||[1,1,1,1]});
+ const tapa=ficha?!['portico','testera','viga_p','viga_m'].includes(ficha):V[paso.v].oc;for(const m of parte.portico.m)m.visible=!tapa;for(const i of['viga_p','viga_m'])for(const m of parte[i].m)m.visible=!!ficha||!V[paso.v].sv;
+ const uno=paso.solo==null?null:[].concat(paso.solo);
+ todos.forEach((c,i)=>{const b=!on||on.includes(c.id),iz=c.id==='cable_h'&&!ficha;c.solo=iz&&!!uno&&uno.includes(i);c.o=!b||(iz&&uno&&!c.solo)?Array(4).fill(b&&paso.ten||.18):iz&&paso.sh||[1,1,1,1]});
 }
 window.alPaso=p=>{foco();for(const i of p.on||[])if(parte[i])parte[i].g.value=1;rotulos(p);mirar(V[p.v]);sens.visible=!!p.sen;huella.length=0};
 window.alFicha=(id,volar)=>{foco();if(id){if(PIEZAS[id].g==='f'&&id!=='desvio')ponExtra(true);sens.visible=!!paso.sen||PIEZAS[id].g==='s';if(id==='masa')gm.visible=true;if(parte[id])parte[id].g.value=1;rotulos({});if(volar){const p=PIEZAS[id],z=p.z;mirar({d:[.6,.5,1],sig:1,b:()=>{const c=p.p();return[[c[0]-z,c[1]-z*.55,c[2]-z*.5],[c[0]+z,c[1]+z*.55,c[2]+z*.5]]}})}}else{sens.visible=!!paso.sen;rotulos(paso)}};
